@@ -12,8 +12,8 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
-import at.orchaldir.ofws.utils.DeleteButton
-import at.orchaldir.ofws.utils.EditButton
+import at.orchaldir.ofws.utils.DeleteIconButton
+import at.orchaldir.ofws.utils.EditIconButton
 import at.orchaldir.ofws.utils.SpacedColumn
 import com.mamon.tablekmp.component.Table
 import com.mamon.tablekmp.model.TableColors
@@ -37,12 +37,12 @@ fun StatisticScreen(
         TableColumn("Unit") { DisplayUnitOfMeasurement(it.data.unit(), false) },
         TableColumn("Actions") { statistic ->
             Row {
-                EditButton {
+                EditIconButton {
                     scope.launch {
                         onEdit(statistic)
                     }
                 }
-                DeleteButton {
+                DeleteIconButton {
                     scope.launch {
                         statisticClient.deleteStatistic(statistic)
                         statistics = statisticClient.getAllStatistics()

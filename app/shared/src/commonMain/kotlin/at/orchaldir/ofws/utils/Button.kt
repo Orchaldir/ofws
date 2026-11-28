@@ -13,7 +13,6 @@ import com.hyperether.resources.stringResource
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.button_cancel
 import ofws.app.shared.generated.resources.button_update
-import ofws.app.shared.generated.resources.element_plural_statistic
 
 @Composable
 fun CancelButton(
@@ -27,7 +26,7 @@ fun CancelButton(
 }
 
 @Composable
-fun DeleteButton(
+fun DeleteIconButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) = IconButton(
@@ -38,7 +37,7 @@ fun DeleteButton(
 }
 
 @Composable
-fun EditButton(
+fun EditIconButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) = IconButton(

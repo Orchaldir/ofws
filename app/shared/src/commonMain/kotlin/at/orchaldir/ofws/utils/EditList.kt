@@ -27,7 +27,7 @@ fun <T> EditList(
             { _, entry -> entry.index }
         ) { index, entry ->
             SpacedRow {
-                DeleteButton(canDelete) {
+                DeleteIconButton(canDelete) {
                     current.removeAt(index)
 
                     update()
