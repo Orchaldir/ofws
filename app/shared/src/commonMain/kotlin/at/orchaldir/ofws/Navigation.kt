@@ -16,12 +16,15 @@ import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.UserScreen
 import at.orchaldir.ofws.ui.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.rpg.StatisticScreen
+import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.SpacedColumn
 import kotlinx.serialization.Serializable
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.element_plural_statistic
 import ofws.app.shared.generated.resources.element_plural_user
 import com.hyperether.resources.stringResource
+import com.hyperether.resources.AppLocale
+import com.hyperether.resources.currentLanguage
 
 @Serializable
 sealed interface NavRoute
@@ -61,6 +64,12 @@ fun BasicNavigation() {
                             },
                             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
                         )
+                    }
+                    SelectValue(
+                        AppLocale.entries,
+                        AppLocale.DEFAULT,
+                    ) {
+                        currentLanguage.value = it
                     }
                 }
             }
