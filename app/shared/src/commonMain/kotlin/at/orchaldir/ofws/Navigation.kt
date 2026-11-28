@@ -18,6 +18,10 @@ import at.orchaldir.ofws.ui.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.rpg.StatisticScreen
 import at.orchaldir.ofws.utils.SpacedColumn
 import kotlinx.serialization.Serializable
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.element_plural_statistic
+import ofws.app.shared.generated.resources.element_plural_user
+import org.jetbrains.compose.resources.stringResource
 
 @Serializable
 sealed interface NavRoute
@@ -39,9 +43,9 @@ fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute) }
     val httpClient = createHttpClient()
     val navRoutes = listOf(
-        Pair(StatisticNavRoute.All, "Statistics"),
-        Pair(UserNavRoute, "Users"),
-    )
+        Pair(StatisticNavRoute.All, stringResource(Res.string.element_plural_statistic)),
+        Pair(UserNavRoute, stringResource(Res.string.element_plural_user)),
+    ).sortedBy { it.second }
 
     PermanentNavigationDrawer(
         drawerContent = {
