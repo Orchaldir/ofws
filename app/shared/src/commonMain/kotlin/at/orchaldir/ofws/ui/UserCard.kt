@@ -12,6 +12,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.orchaldir.ofws.model.user.User
+import at.orchaldir.ofws.utils.DeleteButton
+import at.orchaldir.ofws.utils.EditButton
+import at.orchaldir.ofws.utils.SpacedRow
+import kotlinx.coroutines.launch
 
 @Composable
 fun UserCard(
@@ -30,13 +34,12 @@ fun UserCard(
                 fontWeight = FontWeight.Bold
             )
 
-            Row {
-                OutlinedButton(onClick = { onDelete(user) }) {
-                    Text("Delete")
+            SpacedRow {
+                EditButton {
+                    onUpdate(user)
                 }
-                Spacer(Modifier.width(8.dp))
-                OutlinedButton(onClick = { onUpdate(user) }) {
-                    Text("Update")
+                DeleteButton {
+                    onDelete(user)
                 }
             }
         }
