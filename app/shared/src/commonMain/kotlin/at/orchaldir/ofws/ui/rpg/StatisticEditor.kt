@@ -1,6 +1,10 @@
 package at.orchaldir.ofws.ui.rpg
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -34,7 +38,11 @@ fun StatisticEditor(
         others = statistics.filter { it.id != statistic.id }
     }
 
-    SpacedColumn(modifier = Modifier.padding(20.dp)) {
+    SpacedColumn(
+        Modifier
+            .padding(20.dp)
+            .verticalScroll(rememberScrollState()),
+    ) {
         Text("Update ${name.text}", fontSize = 20.sp)
 
         SelectName(name) {
