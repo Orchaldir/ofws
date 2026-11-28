@@ -37,7 +37,7 @@ fun SelectText(
             current = it
             onChange(it)
         },
-        label = { Text("label") },
+        label = { Text(label) },
         singleLine = true,
     )
 }
