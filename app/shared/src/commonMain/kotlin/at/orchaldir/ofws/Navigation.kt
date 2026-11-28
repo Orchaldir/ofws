@@ -65,6 +65,7 @@ fun BasicNavigation() {
                             modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
                         )
                     }
+                    Spacer(modifier = Modifier.weight(1f))
                     SelectValue(
                         AppLocale.entries,
                         AppLocale.DEFAULT,
