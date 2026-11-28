@@ -13,6 +13,7 @@ material3 = "1.12.0-alpha03"
 navigation3 = "1.1.2"
 kotlinx-serialization-json = "1.11.0"
 table = "1.0.1"
+localization = "2.0.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -42,3 +43,4 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+localizationPlugin  = { id = "com.hyperether.localization", version.ref = "localization" }

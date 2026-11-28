@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.localizationPlugin)
 }
 
 kotlin {
@@ -19,6 +20,13 @@ kotlin {
         binaries.executable()
     }
     sourceSets {
+        commonMain {
+            kotlin.srcDir(
+                layout.buildDirectory.dir(
+                    "generated/compose/resourceGenerator/kotlin/commonCustomResClass"
+                )
+            )
+        }
         commonMain.dependencies {
             api(project(":core"))
             implementation(compose.components.resources)

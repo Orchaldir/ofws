@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.element_plural_statistic
 import ofws.app.shared.generated.resources.element_plural_user
-import org.jetbrains.compose.resources.stringResource
+import com.hyperether.resources.stringResource
 
 @Serializable
 sealed interface NavRoute
