@@ -68,6 +68,7 @@ fun BasicNavigation() {
                     SelectValue(
                         AppLocale.entries,
                         AppLocale.DEFAULT,
+                        { it.nativeName }
                     ) {
                         currentLanguage.value = it
                     }

@@ -23,11 +23,12 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectValue(
 fun <T : Enum<T>> SelectValue(
     values: List<T>,
     current: T,
+    getName: (T) -> String = { it.nameWithSpaces() },
     onValueChange: (T) -> Unit,
 ) = SelectValue(
     values,
     current.ordinal,
-    { it.nameWithSpaces() },
+    getName,
     onValueChange,
 )
 
