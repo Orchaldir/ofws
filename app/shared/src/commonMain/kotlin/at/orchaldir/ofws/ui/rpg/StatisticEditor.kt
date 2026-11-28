@@ -1,7 +1,6 @@
 package at.orchaldir.ofws.ui.rpg
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -9,6 +8,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.network.StatisticClient
+import at.orchaldir.ofws.utils.CancelButton
+import at.orchaldir.ofws.utils.UpdateButton
 import at.orchaldir.ofws.utils.SelectName
 import at.orchaldir.ofws.utils.SpacedColumn
 import at.orchaldir.ofws.utils.SpacedRow
@@ -45,7 +46,7 @@ fun StatisticEditor(
         }
 
         SpacedRow {
-            OutlinedButton(onClick = {
+            UpdateButton {
                 scope.launch {
                     val newStatistic = Statistic(
                         statistic.id,
@@ -57,12 +58,8 @@ fun StatisticEditor(
 
                     onBack()
                 }
-            }) {
-                Text("Update")
             }
-            OutlinedButton(onClick = onBack) {
-                Text("Cancel")
-            }
+            CancelButton(onClick = onBack)
         }
     }
 }
