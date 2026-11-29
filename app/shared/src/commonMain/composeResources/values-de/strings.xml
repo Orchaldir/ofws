@@ -20,6 +20,10 @@
         <item quantity="one">Name</item>
         <item quantity="other">Namen</item>
     </plurals>
+    <plurals name="role">
+        <item quantity="one">Rolle</item>
+        <item quantity="other">Rollen</item>
+    </plurals>
     <plurals name="type">
         <item quantity="one">Typ</item>
         <item quantity="other">Typen</item>
