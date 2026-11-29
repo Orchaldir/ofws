@@ -33,7 +33,7 @@ fun StatisticEditor(
     var data by remember { mutableStateOf(statistic.data) }
 
     LaunchedEffect(statistic.id) {
-        val statistics = statisticClient.getAllStatistics()
+        val statistics = statisticClient.getAll()
 
         others = statistics.filter { it.id != statistic.id }
     }
@@ -62,7 +62,7 @@ fun StatisticEditor(
                         data,
                     )
 
-                    statisticClient.updateStatistic(newStatistic)
+                    statisticClient.update(newStatistic)
 
                     onBack()
                 }

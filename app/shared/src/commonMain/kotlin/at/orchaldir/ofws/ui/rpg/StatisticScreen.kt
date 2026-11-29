@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.tooling.preview.Preview
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
@@ -58,8 +59,8 @@ fun StatisticScreen(
                 }
                 DeleteIconButton {
                     scope.launch {
-                        statisticClient.deleteStatistic(statistic)
-                        statistics = statisticClient.getAllStatistics()
+                        statisticClient.delete(statistic)
+                        statistics = statisticClient.getAll()
                     }
                 }
             }
@@ -67,15 +68,15 @@ fun StatisticScreen(
     )
 
     LaunchedEffect(Unit) {
-        statistics = statisticClient.getAllStatistics()
+        statistics = statisticClient.getAll()
     }
 
     SpacedColumn {
         FloatingActionButton(
             onClick = {
                 scope.launch {
-                    val id = statisticClient.createStatistic()
-                    statistics = statisticClient.getAllStatistics()
+                    val id = statisticClient.create()
+                    statistics = statisticClient.getAll()
                 }
             },
         ) {
