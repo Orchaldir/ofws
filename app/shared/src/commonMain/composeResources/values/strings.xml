@@ -3,6 +3,10 @@
         <item quantity="one">Action</item>
         <item quantity="other">Actions</item>
     </plurals>
+    <plurals name="base_value">
+        <item quantity="one">Base Value</item>
+        <item quantity="other">Base Values</item>
+    </plurals>
     <string name="button_cancel">Cancel</string>
     <string name="button_update">Update</string>
     <plurals name="cost">

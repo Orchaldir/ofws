@@ -23,6 +23,10 @@ import io.ktor.client.*
 import kotlinx.coroutines.launch
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.action
+import ofws.app.shared.generated.resources.base_value
+import ofws.app.shared.generated.resources.cost
+import ofws.app.shared.generated.resources.name
+import ofws.app.shared.generated.resources.type
 import ofws.app.shared.generated.resources.unit_of_measurement
 
 @Composable
@@ -34,6 +38,7 @@ fun StatisticScreen(
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
     val scope = rememberCoroutineScope()
     val textActions = pluralStringResource(Res.plurals.action, 2)
+    val textBaseValue = pluralStringResource(Res.plurals.base_value, 1)
     val textCost = pluralStringResource(Res.plurals.cost, 1)
     val textName = pluralStringResource(Res.plurals.name, 1)
     val textType = pluralStringResource(Res.plurals.type, 1)
@@ -42,7 +47,7 @@ fun StatisticScreen(
         TableColumn(textName) { Text(it.name.text) },
         TableColumn(textType) { Text(it.data.getType().name) },
         TableColumn(textCost) { DisplayStatisticCost(it.data.cost(), false) },
-        TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
+        TableColumn(textBaseValue) { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
         TableColumn(textUnits) { DisplayUnitOfMeasurement(it.data.unit(), false) },
         TableColumn(textActions) { statistic ->
             Row {
