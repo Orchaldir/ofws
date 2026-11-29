@@ -9,6 +9,10 @@
     <string name="element_user">Benutzer</string>
     <string name="element_plural_statistic">Eigenschaften</string>
     <string name="element_plural_user">Benutzer</string>
+    <plurals name="name">
+        <item quantity="one">Name</item>
+        <item quantity="other">Namen</item>
+    </plurals>
     <plurals name="unit_of_measurement">
         <item quantity="one">Einheit</item>
         <item quantity="other">Einheiten</item>
