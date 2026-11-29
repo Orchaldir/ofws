@@ -110,6 +110,7 @@ fun BasicNavigation() {
                     }
                     entry<UserNavRoute.Edit> { edit ->
                         UserEditor(
+                            httpClient,
                             edit.user,
                             { backStack.add(UserNavRoute.All) },
                         )
