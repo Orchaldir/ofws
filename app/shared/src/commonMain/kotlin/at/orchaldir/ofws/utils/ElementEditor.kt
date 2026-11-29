@@ -12,8 +12,11 @@ import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.ui.rpg.EditStatisticData
+import com.hyperether.resources.stringResource
 import io.ktor.client.*
 import kotlinx.coroutines.launch
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.edit_element
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
@@ -29,7 +32,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
             .padding(20.dp)
             .verticalScroll(rememberScrollState()),
     ) {
-        Text("Update ${name.text}", fontSize = 20.sp)
+        Text(stringResource(Res.string.edit_element, name.text), fontSize = 20.sp)
 
         SelectName(name) {
             name = it

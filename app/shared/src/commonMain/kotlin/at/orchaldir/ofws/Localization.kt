@@ -14,6 +14,5 @@ fun UserRole.localize(quantity: Int = 1): String {
         UserRole.Player -> Res.plurals.role_player
     }
 
-
     return pluralStringResource(key, quantity)
 }

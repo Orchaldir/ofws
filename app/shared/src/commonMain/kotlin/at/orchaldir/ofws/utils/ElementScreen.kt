@@ -51,7 +51,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
         FloatingActionButton(
             onClick = {
                 scope.launch {
-                    val id = client.create()
+                    client.create()
                     elements = client.getAll()
                 }
             },
