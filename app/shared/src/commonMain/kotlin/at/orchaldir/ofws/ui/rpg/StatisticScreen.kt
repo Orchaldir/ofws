@@ -15,11 +15,14 @@ import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.utils.DeleteIconButton
 import at.orchaldir.ofws.utils.EditIconButton
 import at.orchaldir.ofws.utils.SpacedColumn
+import com.hyperether.resources.pluralStringResource
 import com.mamon.tablekmp.component.Table
 import com.mamon.tablekmp.model.TableColors
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 import kotlinx.coroutines.launch
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.action
 
 @Composable
 fun StatisticScreen(
@@ -35,7 +38,7 @@ fun StatisticScreen(
         TableColumn("Cost") { DisplayStatisticCost(it.data.cost(), false) },
         TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
         TableColumn("Unit") { DisplayUnitOfMeasurement(it.data.unit(), false) },
-        TableColumn("Actions") { statistic ->
+        TableColumn(pluralStringResource(Res.plurals.action, 2)) { statistic ->
             Row {
                 EditIconButton {
                     scope.launch {

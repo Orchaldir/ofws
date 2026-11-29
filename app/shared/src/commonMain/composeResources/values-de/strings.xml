@@ -1,4 +1,8 @@
 <resources>
+    <plurals name="action">
+        <item quantity="one">Aktion</item>
+        <item quantity="other">Aktionen</item>
+    </plurals>
     <string name="button_cancel">Abbrechen</string>
     <string name="button_update">Update</string>
     <string name="element_statistic">Eigenschaft</string>
