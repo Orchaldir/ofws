@@ -5,6 +5,10 @@ import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.ui.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.utils.SelectValue
+import com.hyperether.resources.pluralStringResource
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.base_value
+import ofws.app.shared.generated.resources.cost
 
 // display
 
@@ -16,6 +20,8 @@ fun EditStatisticData(
     data: StatisticData,
     onChange: (StatisticData) -> Unit,
 ) {
+    val textBaseValue = pluralStringResource(Res.plurals.base_value, 1)
+    val textCost = pluralStringResource(Res.plurals.cost, 1)
     var type by remember { mutableStateOf(data.getType()) }
     var cost by remember { mutableStateOf(data.cost()) }
     var baseValue by remember { mutableStateOf(data.baseValue()) }
@@ -53,11 +59,11 @@ fun EditStatisticData(
         type = it
         update()
     }
-    EditStatisticBasedValue(statistics, baseValue, "Base Value") {
+    EditStatisticBasedValue(statistics, baseValue, textBaseValue) {
         baseValue = it
         update()
     }
-    EditStatisticCost("Cost", data.cost()) {
+    EditStatisticCost(textCost, data.cost()) {
         cost = it
         update()
     }
