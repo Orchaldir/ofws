@@ -45,7 +45,7 @@ fun Application.module() {
         Statistic(
             StatisticId(origin, 2), data = Skill(
                 SumOfValues(listOf(FixedNumber(10), FixedNumber(3))),
-                FixedStatisticCost(3)
+                LinearStatisticCost(3)
             )
         ),
         Statistic(

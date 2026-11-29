@@ -4,22 +4,21 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 enum class StatisticCostType {
-    Undefined,
-    Fixed,
     GurpsSkill,
+    Linear,
+    Undefined,
 }
 
 @Serializable
 sealed class StatisticCost {
 
     fun getType() = when (this) {
-        is FixedStatisticCost -> StatisticCostType.Fixed
         GurpsSkillCost -> StatisticCostType.GurpsSkill
+        is LinearStatisticCost -> StatisticCostType.Linear
         UndefinedStatisticCost -> StatisticCostType.Undefined
     }
 
     fun calculate(relativeLevel: Int) = when (this) {
-        is FixedStatisticCost -> relativeLevel * cost
         GurpsSkillCost -> if (relativeLevel <= 0) {
             0
         } else if (relativeLevel == 1) {
@@ -30,19 +29,20 @@ sealed class StatisticCost {
             (relativeLevel - 2) * 4
         }
 
+        is LinearStatisticCost -> relativeLevel * cost
         UndefinedStatisticCost -> 0
     }
 }
 
 @Serializable
-@SerialName("Fixed")
-data class FixedStatisticCost(
-    val cost: Int,
-) : StatisticCost()
-
-@Serializable
 @SerialName("GurpsSkill")
 data object GurpsSkillCost : StatisticCost()
+
+@Serializable
+@SerialName("Linear")
+data class LinearStatisticCost(
+    val cost: Int,
+) : StatisticCost()
 
 @Serializable
 @SerialName("Undefined")

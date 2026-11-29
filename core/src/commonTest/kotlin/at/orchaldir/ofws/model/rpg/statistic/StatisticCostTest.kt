@@ -16,7 +16,7 @@ class StatisticCostTest {
 
     @Test
     fun `The cost of an fixed cost`() {
-        val cost = FixedStatisticCost(20)
+        val cost = LinearStatisticCost(20)
 
         assertCost(cost, -1, -20)
         assertCost(cost, 0, 0)
