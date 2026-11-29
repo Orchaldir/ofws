@@ -19,7 +19,7 @@
     <string name="element_user">User</string>
     <string name="element_plural_statistic">Statistics</string>
     <string name="element_plural_user">Users</string>
-    <string name="gurps_skill">GURPS Skill</string>
+    <string name="gurps_skill">GURPS Skill Cost</string>
     <string name="linear">Linear</string>
     <plurals name="name">
         <item quantity="one">Name</item>

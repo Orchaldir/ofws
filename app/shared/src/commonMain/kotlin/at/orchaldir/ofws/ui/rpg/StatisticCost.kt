@@ -19,11 +19,12 @@ fun DisplayStatisticCost(
     cost: StatisticCost,
     showUndefined: Boolean = true,
 ) {
+    val localization = cost.getType().localize()
     val text = when (cost) {
-        is LinearStatisticCost -> "${cost.cost} per Point"
-        GurpsSkillCost -> "Gurps Skill Cost"
+        is LinearStatisticCost -> "${cost.cost} ($localization)"
+        GurpsSkillCost -> localization
         UndefinedStatisticCost -> if (showUndefined) {
-            "Undefined"
+            localization
         } else {
             return
         }
