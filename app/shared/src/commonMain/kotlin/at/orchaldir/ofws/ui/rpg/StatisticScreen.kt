@@ -23,6 +23,7 @@ import io.ktor.client.*
 import kotlinx.coroutines.launch
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.action
+import ofws.app.shared.generated.resources.unit_of_measurement
 
 @Composable
 fun StatisticScreen(
@@ -32,13 +33,15 @@ fun StatisticScreen(
     val statisticClient = remember { StatisticClient(client) }
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
     val scope = rememberCoroutineScope()
+    val textActions = pluralStringResource(Res.plurals.action, 2)
+    val textUnits = pluralStringResource(Res.plurals.unit_of_measurement, 1)
     val columns = listOf<TableColumn<Statistic>>(
         TableColumn("Name") { Text(it.name.text) },
         TableColumn("Type") { Text(it.data.getType().name) },
         TableColumn("Cost") { DisplayStatisticCost(it.data.cost(), false) },
         TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
-        TableColumn("Unit") { DisplayUnitOfMeasurement(it.data.unit(), false) },
-        TableColumn(pluralStringResource(Res.plurals.action, 2)) { statistic ->
+        TableColumn(textUnits) { DisplayUnitOfMeasurement(it.data.unit(), false) },
+        TableColumn(textActions) { statistic ->
             Row {
                 EditIconButton {
                     scope.launch {

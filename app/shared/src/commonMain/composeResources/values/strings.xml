@@ -9,4 +9,8 @@
     <string name="element_user">User</string>
     <string name="element_plural_statistic">Statistics</string>
     <string name="element_plural_user">Users</string>
+    <plurals name="unit_of_measurement">
+        <item quantity="one">Unit</item>
+        <item quantity="other">Units</item>
+    </plurals>
 </resources>
