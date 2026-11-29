@@ -13,6 +13,10 @@
         <item quantity="one">Name</item>
         <item quantity="other">Names</item>
     </plurals>
+    <plurals name="type">
+        <item quantity="one">Type</item>
+        <item quantity="other">Types</item>
+    </plurals>
     <plurals name="unit_of_measurement">
         <item quantity="one">Unit</item>
         <item quantity="other">Units</item>
