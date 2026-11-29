@@ -20,14 +20,16 @@ fun DisplayUnitOfMeasurement(
     unit: UnitOfMeasurement?,
     showUnitless: Boolean = true,
 ) {
-    when (unit) {
-        is PrefixedUnit -> Text("Prefix '${unit.prefix.text}'")
-        is SuffixedUnit -> Text("Suffix '${unit.suffix.text}'")
-        Unitless -> if (showUnitless) {
-            Text("Unitless")
-        }
+    if (unit != null) {
+        val localization = unit.getType().localize()
 
-        null -> doNothing()
+        when (unit) {
+            is PrefixedUnit -> Text("$localization='${unit.prefix.text}'")
+            is SuffixedUnit -> Text("$localization='${unit.suffix.text}'")
+            Unitless -> if (showUnitless) {
+                Text("Unitless")
+            }
+        }
     }
 }
 
