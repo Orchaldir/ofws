@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.ui
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.localize
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserRole
 import at.orchaldir.ofws.network.UserClient
@@ -36,7 +37,11 @@ fun UserEditor(
         },
         onBack,
     ) {
-        SelectValue(UserRole.entries, user.role) {
+        SelectValue(
+            UserRole.entries,
+            user.role,
+            { it.localize() }
+        ) {
             role = it
         }
     }

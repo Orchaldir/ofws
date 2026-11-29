@@ -25,6 +25,14 @@
         <item quantity="one">Role</item>
         <item quantity="other">Roles</item>
     </plurals>
+    <plurals name="role_admin">
+        <item quantity="one">Admin</item>
+        <item quantity="other">Admins</item>
+    </plurals>
+    <plurals name="role_player">
+        <item quantity="one">Player</item>
+        <item quantity="other">Players</item>
+    </plurals>
     <plurals name="type">
         <item quantity="one">Type</item>
         <item quantity="other">Types</item>

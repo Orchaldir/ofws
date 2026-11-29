@@ -23,7 +23,7 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectValue(
 fun <T : Enum<T>> SelectValue(
     values: List<T>,
     current: T,
-    getName: (T) -> String = { it.nameWithSpaces() },
+    getName: @Composable (T) -> String = { it.nameWithSpaces() },
     onValueChange: (T) -> Unit,
 ) = SelectValue(
     values,
@@ -36,7 +36,7 @@ fun <T : Enum<T>> SelectValue(
 fun <T> SelectValue(
     values: List<T>,
     currentIndex: Int,
-    getName: (T) -> String,
+    getName: @Composable (T) -> String,
     onValueChange: (T) -> Unit,
 ) {
     var selectedIndex by remember { mutableStateOf(currentIndex) }

@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import at.orchaldir.ofws.localize
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.UserClient
 import at.orchaldir.ofws.utils.ElementScreen
@@ -26,7 +27,7 @@ fun UserScreen(
     ) {
         listOf(
             TableColumn(textName) { Text(it.name.text) },
-            TableColumn(textRole) { Text(it.role.name) },
+            TableColumn(textRole) { Text(it.role.localize()) },
         )
     }
 }

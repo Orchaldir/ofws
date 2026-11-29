@@ -5,6 +5,9 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.model.utils.name.NotEmptyString
+import com.hyperether.resources.pluralStringResource
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.name
 
 @Composable
 fun SelectNotEmptyString(
@@ -19,7 +22,7 @@ fun SelectNotEmptyString(
 fun SelectName(
     name: Name,
     onChange: (Name) -> Unit,
-) = SelectText("Name", name.text) {
+) = SelectText(pluralStringResource(Res.plurals.name, 1), name.text) {
     onChange(Name.init(it))
 }
 
