@@ -7,6 +7,9 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.*
 import at.orchaldir.ofws.utils.SelectInt
 import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.ShowDetails
+import com.hyperether.resources.pluralStringResource
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.cost
 
 // display
 
@@ -32,8 +35,8 @@ fun DisplayStatisticCost(
 
 @Composable
 fun EditStatisticCost(
-    label: String,
     cost: StatisticCost,
+    label: String = pluralStringResource(Res.plurals.cost, 1),
     onChange: (StatisticCost) -> Unit,
 ) {
     var type by remember { mutableStateOf(cost.getType()) }

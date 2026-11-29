@@ -11,8 +11,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import com.hyperether.resources.stringResource
 import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.button_add
 import ofws.app.shared.generated.resources.button_cancel
 import ofws.app.shared.generated.resources.button_update
+
+@Composable
+fun AddButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = OutlinedButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Text(stringResource(Res.string.button_add))
+}
 
 @Composable
 fun CancelButton(

@@ -20,8 +20,6 @@ fun EditStatisticData(
     data: StatisticData,
     onChange: (StatisticData) -> Unit,
 ) {
-    val textBaseValue = pluralStringResource(Res.plurals.base_value, 1)
-    val textCost = pluralStringResource(Res.plurals.cost, 1)
     var type by remember { mutableStateOf(data.getType()) }
     var cost by remember { mutableStateOf(data.cost()) }
     var baseValue by remember { mutableStateOf(data.baseValue()) }
@@ -59,11 +57,11 @@ fun EditStatisticData(
         type = it
         update()
     }
-    EditStatisticBasedValue(statistics, baseValue, textBaseValue) {
+    EditStatisticBasedValue(statistics, baseValue) {
         baseValue = it
         update()
     }
-    EditStatisticCost(textCost, data.cost()) {
+    EditStatisticCost(data.cost()) {
         cost = it
         update()
     }

@@ -9,6 +9,9 @@ import at.orchaldir.ofws.utils.EditList
 import at.orchaldir.ofws.utils.SelectInt
 import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.ShowDetails
+import com.hyperether.resources.pluralStringResource
+import ofws.app.shared.generated.resources.Res
+import ofws.app.shared.generated.resources.base_value
 
 // display
 
@@ -91,7 +94,7 @@ private fun DisplayValues(
 fun EditStatisticBasedValue(
     statistics: List<Statistic>,
     value: StatisticBasedValue,
-    label: String? = null,
+    label: String? = pluralStringResource(Res.plurals.base_value, 1),
     onChange: (StatisticBasedValue) -> Unit,
 ) {
     val defaultValue = FixedNumber(1)
@@ -197,7 +200,7 @@ fun EditStatisticBasedValue(
                         defaultValue
                     },
                 ) { entry, updateEntry ->
-                    EditStatisticBasedValue(statistics, entry) { updatedEntry ->
+                    EditStatisticBasedValue(statistics, entry, null) { updatedEntry ->
                         updateEntry(updatedEntry)
                     }
                 }

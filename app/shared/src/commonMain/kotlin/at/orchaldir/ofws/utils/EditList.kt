@@ -43,13 +43,11 @@ fun <T> EditList(
     }
 
     if (current.size < maxSize) {
-        OutlinedButton(onClick = {
+        AddButton {
             val newValue = addValue(current.size)
             current += IndexedValue(next++, newValue)
 
             update()
-        }) {
-            Text("Add")
         }
     }
 }

@@ -7,6 +7,7 @@
         <item quantity="one">Base Value</item>
         <item quantity="other">Base Values</item>
     </plurals>
+    <string name="button_add">Add</string>
     <string name="button_cancel">Cancel</string>
     <string name="button_update">Update</string>
     <plurals name="cost">
