@@ -22,6 +22,10 @@
         <item quantity="one">Name</item>
         <item quantity="other">Namen</item>
     </plurals>
+    <plurals name="prefix">
+        <item quantity="one">Präfix</item>
+        <item quantity="other">Präfixe</item>
+    </plurals>
     <plurals name="role">
         <item quantity="one">Rolle</item>
         <item quantity="other">Rollen</item>
@@ -34,6 +38,10 @@
         <item quantity="one">Spieler</item>
         <item quantity="other">Spieler</item>
     </plurals>
+    <plurals name="suffix">
+        <item quantity="one">Suffix</item>
+        <item quantity="other">Suffixe</item>
+    </plurals>
     <plurals name="type">
         <item quantity="one">Typ</item>
         <item quantity="other">Typen</item>
@@ -42,4 +50,5 @@
         <item quantity="one">Einheit</item>
         <item quantity="other">Einheiten</item>
     </plurals>
+    <string name="unitless">Uinheitslos</string>
 </resources>
