@@ -5,6 +5,10 @@
     </plurals>
     <string name="button_cancel">Cancel</string>
     <string name="button_update">Update</string>
+    <plurals name="cost">
+        <item quantity="one">Cost</item>
+        <item quantity="other">Costs</item>
+    </plurals>
     <string name="element_statistic">Statistic</string>
     <string name="element_user">User</string>
     <string name="element_plural_statistic">Statistics</string>

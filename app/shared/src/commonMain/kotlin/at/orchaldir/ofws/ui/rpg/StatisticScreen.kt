@@ -34,13 +34,14 @@ fun StatisticScreen(
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
     val scope = rememberCoroutineScope()
     val textActions = pluralStringResource(Res.plurals.action, 2)
+    val textCost = pluralStringResource(Res.plurals.cost, 1)
     val textName = pluralStringResource(Res.plurals.name, 1)
     val textType = pluralStringResource(Res.plurals.type, 1)
     val textUnits = pluralStringResource(Res.plurals.unit_of_measurement, 1)
     val columns = listOf<TableColumn<Statistic>>(
         TableColumn(textName) { Text(it.name.text) },
         TableColumn(textType) { Text(it.data.getType().name) },
-        TableColumn("Cost") { DisplayStatisticCost(it.data.cost(), false) },
+        TableColumn(textCost) { DisplayStatisticCost(it.data.cost(), false) },
         TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
         TableColumn(textUnits) { DisplayUnitOfMeasurement(it.data.unit(), false) },
         TableColumn(textActions) { statistic ->
