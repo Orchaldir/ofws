@@ -2,7 +2,9 @@ package at.orchaldir.ofws.utils
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
@@ -27,10 +29,14 @@ fun SpacedColumn(
 @Composable
 fun SpacedLazyColumn(
     modifier: Modifier = Modifier,
+    maxHeight: Dp = 1000.dp,
     spacedBy: Dp = 10.dp,
     content: LazyListScope.() -> Unit,
 ) = LazyColumn(
-    modifier = modifier.fillMaxWidth(),
+    modifier = modifier
+        .fillMaxWidth()
+        // needed to avoid the exception "Vertically scrollable component was measured with an infinity maximum height constraints"
+        .heightIn(max = maxHeight),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(spacedBy),
 ) {
