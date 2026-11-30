@@ -9,8 +9,10 @@ import at.orchaldir.ofws.utils.SelectInt
 import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.ShowDetails
 import com.hyperether.resources.pluralStringResource
+import com.hyperether.resources.stringResource
 import ofws.app.shared.generated.resources.Res
 import ofws.app.shared.generated.resources.cost
+import ofws.app.shared.generated.resources.cost_per_level
 
 // display
 
@@ -70,7 +72,9 @@ fun EditStatisticCost(
         }
 
         if (type == Linear) {
-            SelectInt(cost, "Cost per Level", 1, 10) {
+            val label = stringResource(Res.string.cost_per_level)
+
+            SelectInt(cost, label, 1, 10) {
                 cost = it
                 update()
             }

@@ -13,6 +13,7 @@
     <plurals name="cost">
         <item quantity="other">Kosten</item>
     </plurals>
+    <string name="cost_per_level">%1$d pro Punkt</string>
     <string name="edit_element">Bearbeite %1$s</string>
     <string name="element_statistic">Eigenschaft</string>
     <string name="element_user">Benutzer</string>
