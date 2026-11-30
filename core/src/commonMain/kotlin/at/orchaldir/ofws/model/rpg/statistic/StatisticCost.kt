@@ -4,9 +4,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 enum class StatisticCostType {
-    Undefined,
     Fixed,
     GurpsSkill,
+    Undefined,
 }
 
 @Serializable
