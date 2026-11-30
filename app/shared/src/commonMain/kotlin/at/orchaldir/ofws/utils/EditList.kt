@@ -1,8 +1,6 @@
 package at.orchaldir.ofws.utils
 
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 
 @Composable
@@ -27,7 +25,7 @@ fun <T> EditList(
             { _, entry -> entry.index }
         ) { index, entry ->
             SpacedRow {
-                DeleteButton(canDelete) {
+                DeleteIconButton(canDelete) {
                     current.removeAt(index)
 
                     update()
@@ -43,13 +41,11 @@ fun <T> EditList(
     }
 
     if (current.size < maxSize) {
-        OutlinedButton(onClick = {
+        AddButton {
             val newValue = addValue(current.size)
             current += IndexedValue(next++, newValue)
 
             update()
-        }) {
-            Text("Add")
         }
     }
 }

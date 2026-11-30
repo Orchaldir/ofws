@@ -9,21 +9,21 @@ import io.ktor.client.plugins.resources.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 
-class StatisticClient(private val httpClient: HttpClient) {
+class StatisticClient(private val httpClient: HttpClient) : ElementClient<StatisticId, Statistic> {
 
-    suspend fun createStatistic(): StatisticId =
+    override suspend fun create(): StatisticId =
         httpClient.get(StatisticRoutes.Create()).body()
 
-    suspend fun deleteStatistic(statistic: Statistic) = deleteStatistic(statistic.id)
+    override suspend fun delete(statistic: Statistic) = delete(statistic.id)
 
-    suspend fun deleteStatistic(id: StatisticId) {
+    override suspend fun delete(id: StatisticId) {
         httpClient.get(StatisticRoutes.Delete(id))
     }
 
-    suspend fun getAllStatistics(): List<Statistic> =
+    override suspend fun getAll(): List<Statistic> =
         httpClient.get(StatisticRoutes.GetAll()).body()
 
-    suspend fun updateStatistic(statistic: Statistic) {
+    override suspend fun update(statistic: Statistic) {
         httpClient.post(StatisticRoutes()) {
             contentType(ContentType.Application.Json)
             setBody(statistic)
