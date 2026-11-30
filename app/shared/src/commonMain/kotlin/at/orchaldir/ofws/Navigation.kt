@@ -18,10 +18,8 @@ import at.orchaldir.ofws.ui.UserEditor
 import at.orchaldir.ofws.ui.UserScreen
 import at.orchaldir.ofws.ui.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.rpg.StatisticScreen
-import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.SpacedColumn
 import kotlinx.serialization.Serializable
-import ofws.app.shared.generated.resources.Res
 
 @Serializable
 sealed interface NavRoute

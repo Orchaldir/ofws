@@ -13,13 +13,12 @@ import com.mamon.tablekmp.component.Table
 import com.mamon.tablekmp.model.TableColors
 import com.mamon.tablekmp.model.TableColumn
 import kotlinx.coroutines.launch
-import ofws.app.shared.generated.resources.Res
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     client: ElementClient<ID, ELEMENT>,
     onEdit: (ELEMENT) -> Unit,
-    getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>
+    getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     val scope = rememberCoroutineScope()

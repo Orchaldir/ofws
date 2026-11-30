@@ -1,7 +1,5 @@
 package at.orchaldir.ofws.network
 
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.routes.UserRoutes
@@ -11,7 +9,7 @@ import io.ktor.client.plugins.resources.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 
-class UserClient(private val httpClient: HttpClient): ElementClient<UserId, User> {
+class UserClient(private val httpClient: HttpClient) : ElementClient<UserId, User> {
 
     override suspend fun create(): UserId =
         httpClient.get(UserRoutes.Create()).body()

@@ -1,8 +1,6 @@
 package at.orchaldir.ofws.utils
 
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 
 @Composable

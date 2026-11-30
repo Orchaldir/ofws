@@ -9,7 +9,7 @@ import io.ktor.client.plugins.resources.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 
-class StatisticClient(private val httpClient: HttpClient): ElementClient<StatisticId, Statistic> {
+class StatisticClient(private val httpClient: HttpClient) : ElementClient<StatisticId, Statistic> {
 
     override suspend fun create(): StatisticId =
         httpClient.get(StatisticRoutes.Create()).body()

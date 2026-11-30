@@ -9,14 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.orchaldir.ofws.model.utils.name.Name
-import io.ktor.client.*
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
     element: ELEMENT,
     onUpdate: (Name) -> Unit,
     onBack: () -> Unit,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     var name by remember { mutableStateOf(element.name()) }
 
