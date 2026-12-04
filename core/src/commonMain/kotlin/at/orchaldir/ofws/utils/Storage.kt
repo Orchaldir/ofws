@@ -22,11 +22,14 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
     private val type: String,
 ) {
     constructor(element: ELEMENT) : this(listOf(element), element.id().type())
+    constructor(id: ID) : this(id.type())
 
     constructor(elements: List<ELEMENT>) : this(
         elements,
         elements.first().id().type(),
     )
+
+    constructor(elements: List<ELEMENT>, id: ID) : this(elements, id.type())
 
     constructor(elements: List<ELEMENT>, type: String) : this(
         elements.associateBy { it.id() },
