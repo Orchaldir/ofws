@@ -84,6 +84,8 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun getAll() = elements.values
 
+    fun getMap() = elements
+
     fun getForOrigin(origin: String) = getAll()
         .filter { it.id().origin() == origin }
 

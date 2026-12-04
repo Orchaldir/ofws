@@ -21,7 +21,7 @@ inline fun <reified ID : Id, reified ELEMENT : Element<ID>> saveStorage(
     path: String,
     storage: Storage<ID, ELEMENT>,
 ) {
-    val data = StorageIO(VERSION, storage.getAll().associateBy { it.id() })
+    val data = StorageIO(VERSION, storage.getMap())
 
     save(path, storage.getType(), data)
 }
