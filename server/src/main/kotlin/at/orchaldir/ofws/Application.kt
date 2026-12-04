@@ -61,7 +61,7 @@ fun Application.module() {
         Storage(admin),
         Storage(statistics),
     )
-    val state = State(storages, origin)
+    val state = State(storages, modName = origin)
     state.save()
     val store = DefaultStore(state, REDUCER, listOf(LogAction()))
 
