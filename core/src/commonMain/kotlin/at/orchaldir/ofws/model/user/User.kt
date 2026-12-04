@@ -5,20 +5,20 @@ import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.DeleteResult
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
+import at.orchaldir.ofws.utils.createIdentifier
 import kotlinx.serialization.Serializable
+import kotlin.jvm.JvmInline
 
 const val USER_TYPE = "User"
 
+@JvmInline
 @Serializable
-data class UserId(
-    val origin: String,
-    val index: Int,
-) : Id {
+value class UserId(val identifier: String) : Id {
+
+    constructor(origin: String, index: Int): this(createIdentifier(origin, index))
 
     override fun type() = USER_TYPE
-    override fun origin() = origin
-    override fun index() = index
-
+    override fun identifier() = identifier
 }
 
 @Serializable

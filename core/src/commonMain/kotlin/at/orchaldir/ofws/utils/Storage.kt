@@ -5,11 +5,22 @@ import at.orchaldir.ofws.model.utils.name.Name
 
 interface Id {
     fun type(): String
+
     fun plural() = type() + "s"
-    fun origin(): String
-    fun index(): Int
-    fun print() = "${type()} ${origin()}_${index()}"
+
+    fun identifier(): String
+
+    fun origin(): String = identifier()
+        .substringBeforeLast('_')
+
+    fun index(): Int = identifier()
+        .substringAfterLast('_')
+        .toInt()
+
+    fun print() = "${type()} ${identifier()}"
 }
+
+fun createIdentifier(origin: String, index: Int) = origin + '_' + index
 
 interface Element<ID> {
     fun id(): ID
