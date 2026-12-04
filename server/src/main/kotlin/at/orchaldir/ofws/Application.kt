@@ -3,6 +3,7 @@ package at.orchaldir.ofws
 import at.orchaldir.ofws.action.REDUCER
 import at.orchaldir.ofws.model.State
 import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.model.save
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.model.user.UserRole
@@ -61,6 +62,7 @@ fun Application.module() {
         Storage(statistics),
     )
     val state = State(storages, origin)
+    state.save()
     val store = DefaultStore(state, REDUCER, listOf(LogAction()))
 
     configureStatisticRouting(store)

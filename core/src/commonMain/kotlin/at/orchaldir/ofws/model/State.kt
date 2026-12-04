@@ -16,19 +16,25 @@ val ELEMENTS =
         USER_TYPE,
     )
 
+const val DEFAULT_PATH = "data/current"
+const val DEFAULT_MOD_NAME = "unknown"
+
 data class State(
     val storageMap: Map<String, Storage<*, *>> = emptyMap(),
-    val modName: String = "unknown",
+    val path: String = DEFAULT_PATH,
+    val modName: String = DEFAULT_MOD_NAME,
 ) {
     constructor(
         storage: Storage<*, *>,
-        modName: String = "unknown",
-    ) : this(mapOf(storage.getType() to storage), modName)
+        path: String = DEFAULT_PATH,
+        modName: String = DEFAULT_MOD_NAME,
+    ) : this(mapOf(storage.getType() to storage), path, modName)
 
     constructor(
         storageList: List<Storage<*, *>>,
-        modName: String = "unknown",
-    ) : this(storageList.associateBy { it.getType() }, modName)
+        path: String = DEFAULT_PATH,
+        modName: String = DEFAULT_MOD_NAME,
+    ) : this(storageList.associateBy { it.getType() }, path, modName)
 
     fun getStatisticStorage() = getStorage<StatisticId, Statistic>(STATISTIC_TYPE)
     fun getUserStorage() = getStorage<UserId, User>(USER_TYPE)
