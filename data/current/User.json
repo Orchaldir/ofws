@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "elements": {
+  "app_0": {
+   "id": "app_0",
+   "name": "Admin",
+   "role": "Admin"
+  }
+ }
+}
