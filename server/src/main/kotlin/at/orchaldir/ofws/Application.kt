@@ -1,8 +1,9 @@
 package at.orchaldir.ofws
 
+import at.orchaldir.ofws.action.LoadDataAction
 import at.orchaldir.ofws.action.REDUCER
 import at.orchaldir.ofws.model.DEFAULT_PATH
-import at.orchaldir.ofws.model.loadState
+import at.orchaldir.ofws.model.State
 import at.orchaldir.ofws.routes.configureUserRouting
 import at.orchaldir.ofws.routes.rpg.configureStatisticRouting
 import at.orchaldir.ofws.utils.redux.DefaultStore
@@ -25,8 +26,9 @@ fun main() {
 fun Application.module() {
     install()
 
-    val state = loadState(DEFAULT_PATH, "app")
-    val store = DefaultStore(state, REDUCER, listOf(LogAction()))
+    val store = DefaultStore(State(), REDUCER, listOf(LogAction()))
+
+    store.dispatch(LoadDataAction(DEFAULT_PATH))
 
     configureStatisticRouting(store)
     configureUserRouting(store)
