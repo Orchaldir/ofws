@@ -6,6 +6,7 @@ import at.orchaldir.ofws.utils.DeleteResult
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.createIdentifier
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
@@ -32,5 +33,7 @@ data class User(
     override fun name() = name
 
     override fun canDelete(state: State) = DeleteResult(id)
+
+    override fun validate(state: State) = doNothing()
 
 }

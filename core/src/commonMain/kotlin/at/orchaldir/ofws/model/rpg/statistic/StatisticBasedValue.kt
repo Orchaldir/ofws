@@ -1,5 +1,7 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
+import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -28,6 +30,21 @@ sealed class StatisticBasedValue {
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
+    }
+
+    fun validate(state: State): Unit = when (this) {
+        is DivisionOfValues -> {
+            dividend.validate(state)
+            divisor.validate(state)
+        }
+        is FixedNumber -> doNothing()
+        is ProductOfValues -> values
+            .forEach { it.validate(state) }
+        is StatisticLookup -> state
+            .getStatisticStorage()
+            .require(statistic)
+        is SumOfValues -> values
+            .forEach { it.validate(state) }
     }
 }
 

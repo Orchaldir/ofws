@@ -32,6 +32,11 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
+    // TODO: test
     override fun canDelete(state: State) = DeleteResult(id)
+
+    override fun validate(state: State) {
+        data.baseValue().validate(state)
+    }
 
 }

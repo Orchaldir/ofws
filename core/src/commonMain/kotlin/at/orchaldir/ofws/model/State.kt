@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.ElementValidationException
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.Storage
 
@@ -80,6 +81,26 @@ data class State(
         }
 
         return copy(storageMap = newMap)
+    }
+
+    fun validate() {
+        require(ELEMENTS.size == storageMap.size) { "Wrong number element storages!" }
+
+        storageMap.entries
+            .forEach { (_, storage) -> validate(storage) }
+
+    }
+
+    private fun <ID : Id, ELEMENT : Element<ID>> validate(
+        storage: Storage<ID, ELEMENT>,
+    ) {
+        storage.getAll().forEach {
+            try {
+                it.validate(this)
+            } catch (e: Exception) {
+                throw ElementValidationException(it.id(), e)
+            }
+        }
     }
 }
 

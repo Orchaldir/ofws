@@ -26,6 +26,7 @@ interface Element<ID> {
     fun id(): ID
     fun name(): Name
     fun canDelete(state: State): DeleteResult
+    fun validate(state: State)
 }
 
 data class Storage<ID : Id, ELEMENT : Element<ID>>(
