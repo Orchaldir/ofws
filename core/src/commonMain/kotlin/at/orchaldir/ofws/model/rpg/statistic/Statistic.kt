@@ -3,6 +3,7 @@ package at.orchaldir.ofws.model.rpg.statistic
 import at.orchaldir.ofws.model.State
 import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.utils.DeleteResult
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -34,6 +35,7 @@ data class Statistic(
 
     // TODO: test
     override fun canDelete(state: State) = DeleteResult(id)
+        .addElements(state.getStatisticsBasedOn(id))
 
     override fun validate(state: State) {
         data.baseValue().validate(state)
