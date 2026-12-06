@@ -33,7 +33,6 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
-    // TODO: test
     override fun canDelete(state: State) = DeleteResult(id)
         .addElements(state.getStatisticsBasedOn(id))
 

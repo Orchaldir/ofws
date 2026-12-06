@@ -1,0 +1,32 @@
+package at.orchaldir.ofws.model.rpg.statistic
+
+import at.orchaldir.ofws.model.STATISTIC_ID_0
+import at.orchaldir.ofws.model.STATISTIC_ID_1
+import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.utils.DeleteResult
+import at.orchaldir.ofws.utils.Id
+import at.orchaldir.ofws.utils.Storage
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class StatisticDeleteTest {
+    private val statistic = Statistic(STATISTIC_ID_0)
+    private val state = State(
+        listOf(
+            Storage(statistic),
+        )
+    )
+
+    @Test
+    fun `Cannot delete a statistic used by a ranged weapon's used skill`() {
+        val other = Statistic(STATISTIC_ID_1, data = Attribute(StatisticLookup(STATISTIC_ID_0)))
+        val newState = state.updateStorage(other)
+
+        failCanDelete(newState, statistic, STATISTIC_ID_1)
+    }
+
+    private fun <ID : Id> failCanDelete(state: State, statistic: Statistic, blockingId: ID) {
+        assertEquals(DeleteResult(STATISTIC_ID_0).addId(blockingId), statistic.canDelete(state))
+    }
+
+}
