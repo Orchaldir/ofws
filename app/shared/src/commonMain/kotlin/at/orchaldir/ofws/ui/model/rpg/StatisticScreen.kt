@@ -5,12 +5,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticDataType
+import at.orchaldir.ofws.model.utils.SortStatistic
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.FilteredElementScreen
 import at.orchaldir.ofws.ui.utils.SelectValues
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
+
+data class StatisticTableConfig(
+    val displayedTypes: Set<StatisticDataType> = StatisticDataType.entries.toSet(),
+    val sort: SortStatistic = SortStatistic.Name,
+)
 
 @Composable
 fun StatisticScreen(
@@ -22,16 +28,16 @@ fun StatisticScreen(
     FilteredElementScreen(
         statisticClient,
         onEdit,
-        StatisticDataType.entries.toSet(),
+        StatisticTableConfig(),
         { config, statistics ->
-            statistics.filter { config.contains(it.data.getType()) }
+            statistics.filter { config.displayedTypes.contains(it.data.getType()) }
         },
         { config, updateConfig ->
             SelectValues(
                 StatisticDataType.entries,
-                config,
+                config.displayedTypes,
             ) {
-                updateConfig(it)
+                updateConfig(config.copy(displayedTypes = it))
             }
         }
     ) { statistics ->
