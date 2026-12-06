@@ -18,10 +18,16 @@ import kotlinx.coroutines.launch
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     client: ElementClient<ID, ELEMENT>,
     onEdit: (ELEMENT) -> Unit,
+    filter: (List<ELEMENT>) -> List<ELEMENT> = { it },
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
+    var filteredElements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     val scope = rememberCoroutineScope()
+    val update: suspend () -> Unit = {
+        elements = client.getAll()
+        filteredElements = filter(elements)
+    }
     val actionsColumn = TableColumn<ELEMENT>("Actions") { statistic ->
         Row {
             EditIconButton {
@@ -32,7 +38,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
             DeleteIconButton {
                 scope.launch {
                     client.delete(statistic)
-                    elements = client.getAll()
+                    update()
                 }
             }
         }
@@ -40,7 +46,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     val columnsWithActions = getColumns(elements) + actionsColumn
 
     LaunchedEffect(Unit) {
-        elements = client.getAll()
+        update()
     }
 
     SpacedColumn {
@@ -48,7 +54,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
             onClick = {
                 scope.launch {
                     client.create()
-                    elements = client.getAll()
+                    update()
                 }
             },
         ) {
