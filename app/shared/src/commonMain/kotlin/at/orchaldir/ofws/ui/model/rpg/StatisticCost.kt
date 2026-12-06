@@ -4,9 +4,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.*
-import at.orchaldir.ofws.utils.SelectInt
-import at.orchaldir.ofws.utils.SelectValue
-import at.orchaldir.ofws.utils.ShowDetails
+import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.ui.utils.ShowDetails
 
 // display
 

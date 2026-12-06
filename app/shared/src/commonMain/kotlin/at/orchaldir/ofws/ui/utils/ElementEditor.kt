@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.Id
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(

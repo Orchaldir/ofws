@@ -3,7 +3,7 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.utils.ElementEditor
+import at.orchaldir.ofws.ui.utils.ElementEditor
 import io.ktor.client.*
 import kotlinx.coroutines.launch
 

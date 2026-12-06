@@ -1,10 +1,11 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.utils.nameWithSpaces
 
 @Composable
 fun <T : Enum<T>> SelectValues(

@@ -4,9 +4,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.*
 import at.orchaldir.ofws.model.utils.name.NotEmptyString
-import at.orchaldir.ofws.utils.SelectNotEmptyString
-import at.orchaldir.ofws.utils.SelectValue
-import at.orchaldir.ofws.utils.ShowDetails
+import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
+import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.utils.doNothing
 
 // display

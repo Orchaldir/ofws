@@ -7,8 +7,8 @@ import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticDataType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
-import at.orchaldir.ofws.utils.FilteredElementScreen
-import at.orchaldir.ofws.utils.SelectValues
+import at.orchaldir.ofws.ui.utils.FilteredElementScreen
+import at.orchaldir.ofws.ui.utils.SelectValues
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 

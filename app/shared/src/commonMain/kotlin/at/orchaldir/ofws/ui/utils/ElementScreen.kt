@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -9,6 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.network.ElementClient
+import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.Id
 import com.mamon.tablekmp.component.Table
 import com.mamon.tablekmp.model.TableColors
 import com.mamon.tablekmp.model.TableColumn

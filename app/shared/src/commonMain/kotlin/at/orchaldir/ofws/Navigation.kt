@@ -18,7 +18,7 @@ import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
-import at.orchaldir.ofws.utils.SpacedColumn
+import at.orchaldir.ofws.ui.utils.SpacedColumn
 import kotlinx.serialization.Serializable
 
 @Serializable
