@@ -9,6 +9,7 @@ import at.orchaldir.ofws.model.utils.SortStatistic
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.FilteredElementScreen
+import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.SelectValues
 import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
@@ -41,6 +42,12 @@ fun StatisticScreen(
                 config.displayedTypes,
             ) {
                 updateConfig(config.copy(displayedTypes = it))
+            }
+            SelectValue(
+                SortStatistic.entries,
+                config.sort,
+            ) {
+                updateConfig(config.copy(sort = it))
             }
         }
     ) { statistics ->
