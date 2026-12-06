@@ -10,6 +10,7 @@ import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.FilteredElementScreen
 import at.orchaldir.ofws.ui.utils.SelectValues
+import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 
@@ -30,7 +31,9 @@ fun StatisticScreen(
         onEdit,
         StatisticTableConfig(),
         { config, statistics ->
-            statistics.filter { config.displayedTypes.contains(it.data.getType()) }
+            statistics
+                .filter { config.displayedTypes.contains(it.data.getType()) }
+                .sort(config.sort)
         },
         { config, updateConfig ->
             SelectValues(

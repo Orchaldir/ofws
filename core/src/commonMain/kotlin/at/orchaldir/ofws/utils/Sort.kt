@@ -5,11 +5,9 @@ import at.orchaldir.ofws.model.utils.SortStatistic
 
 // statistic
 
-fun sortStatistics(
-    statistics: Collection<Statistic>,
+fun List<Statistic>.sort(
     sort: SortStatistic = SortStatistic.Name,
-) = statistics
-    .sortedWith(
+) = sortedWith(
         when (sort) {
             SortStatistic.Name -> compareBy { it.name.text }
             SortStatistic.Type -> compareBy { it.data.getType() }
