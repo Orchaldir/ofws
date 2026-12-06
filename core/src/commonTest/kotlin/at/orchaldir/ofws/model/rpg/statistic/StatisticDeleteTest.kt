@@ -18,7 +18,12 @@ class StatisticDeleteTest {
     )
 
     @Test
-    fun `Cannot delete a statistic used by a ranged weapon's used skill`() {
+    fun `Can delete a unused statistic`() {
+        assertEquals(DeleteResult(STATISTIC_ID_0), statistic.canDelete(state))
+    }
+
+    @Test
+    fun `Cannot delete a statistic used by another`() {
         val other = Statistic(STATISTIC_ID_1, data = Attribute(StatisticLookup(STATISTIC_ID_0)))
         val newState = state.updateStorage(other)
 
