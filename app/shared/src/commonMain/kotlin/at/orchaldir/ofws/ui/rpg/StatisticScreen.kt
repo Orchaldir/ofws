@@ -13,6 +13,7 @@ import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.utils.ElementScreen
 import at.orchaldir.ofws.utils.FilteredElementScreen
 import at.orchaldir.ofws.utils.SelectValue
+import at.orchaldir.ofws.utils.SelectValues
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 
@@ -26,12 +27,12 @@ fun StatisticScreen(
     FilteredElementScreen(
         statisticClient,
         onEdit,
-        StatisticDataType.Attribute,
-        { displayedType, statistics ->
-            statistics.filter { it.data.getType() == displayedType }
+        setOf(StatisticDataType.Attribute),
+        { config, statistics ->
+            statistics.filter { config.contains(it.data.getType()) }
         },
         { config, updateConfig ->
-            SelectValue(
+            SelectValues(
                 StatisticDataType.entries,
                 config,
             ) {
