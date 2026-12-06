@@ -46,7 +46,7 @@ sealed class StatisticBasedValue {
             val nextUsedIds = usedIds + statistic
 
             require(statistic !in usedIds) {
-                val nextTexts = nextUsedIds.map { it.print() }
+                val nextTexts = nextUsedIds.map { it.identifier() }
 
                 "Statistics are based one each other: $nextTexts"
             }
