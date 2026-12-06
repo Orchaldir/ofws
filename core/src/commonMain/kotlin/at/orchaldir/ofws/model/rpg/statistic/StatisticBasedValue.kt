@@ -39,10 +39,7 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
-        is ProductOfValues -> {
-            require(values.size >= 2) { "Product requires at least 2 entries!" }
-            values.forEach { it.validate(state, usedIds) }
-        }
+        is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
 
         is StatisticLookup -> {
             val next = state.getStatisticStorage()
@@ -58,9 +55,18 @@ sealed class StatisticBasedValue {
             next.validate(state, nextUsedIds)
         }
 
-        is SumOfValues -> values
-            .forEach { it.validate(state, usedIds) }
+        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
     }
+}
+
+private fun validateListOfValues(
+    text: String,
+    state: State,
+    values: List<StatisticBasedValue>,
+    usedIds: List<StatisticId>,
+) {
+    require(values.size >= 2) { "$text requires at least 2 entries!" }
+    values.forEach { it.validate(state, usedIds) }
 }
 
 @Serializable

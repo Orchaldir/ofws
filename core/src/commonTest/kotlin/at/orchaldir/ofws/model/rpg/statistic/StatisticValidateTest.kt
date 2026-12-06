@@ -57,4 +57,15 @@ class StatisticValidateTest {
         }
     }
 
+    @Test
+    fun `Sum requires at least 2 entries`() {
+        val sum = SumOfValues(listOf(FixedNumber(2)))
+        val statistic = Statistic(STATISTIC_ID_0, data = Attribute(sum))
+        val newState = State(Storage(statistic))
+
+        assertIllegalArgument("Sum requires at least 2 entries!") {
+            statistic.validate(newState)
+        }
+    }
+
 }
