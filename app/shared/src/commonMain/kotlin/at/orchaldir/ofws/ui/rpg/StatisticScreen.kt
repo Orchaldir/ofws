@@ -11,6 +11,7 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticDataType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.utils.ElementScreen
+import at.orchaldir.ofws.utils.FilteredElementScreen
 import at.orchaldir.ofws.utils.SelectValue
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
@@ -21,20 +22,20 @@ fun StatisticScreen(
     onEdit: (Statistic) -> Unit,
 ) {
     val statisticClient = remember { StatisticClient(client) }
-    var displayedType by remember { mutableStateOf(StatisticDataType.Attribute) }
 
-    ElementScreen(
+    FilteredElementScreen(
         statisticClient,
         onEdit,
-        { statistics ->
+        StatisticDataType.Attribute,
+        { displayedType, statistics ->
             statistics.filter { it.data.getType() == displayedType }
         },
-        {
+        { config, updateConfig ->
             SelectValue(
                 StatisticDataType.entries,
-                displayedType,
+                config,
             ) {
-                displayedType = it
+                updateConfig(it)
             }
         }
     ) { statistics ->

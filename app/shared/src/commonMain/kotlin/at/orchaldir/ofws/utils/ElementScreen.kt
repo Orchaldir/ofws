@@ -18,18 +18,33 @@ import kotlinx.coroutines.launch
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     client: ElementClient<ID, ELEMENT>,
     onEdit: (ELEMENT) -> Unit,
-    filter: (List<ELEMENT>) -> List<ELEMENT> = { it },
-    filterUI: @Composable () -> Unit = { },
+    getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
+) = FilteredElementScreen(
+    client,
+    onEdit,
+    0,
+    { config, elements -> elements },
+    { _, _ ->  },
+    getColumns,
+)
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
+    client: ElementClient<ID, ELEMENT>,
+    onEdit: (ELEMENT) -> Unit,
+    filterConfig: FC,
+    filter: (FC, List<ELEMENT>) -> List<ELEMENT>,
+    filterUI: @Composable (FC, (FC) -> Unit) -> Unit,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
-    val currentFilter by rememberUpdatedState(filter)
+    var currentFilterConfig by remember { mutableStateOf(filterConfig) }
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     var filteredElements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     val scope = rememberCoroutineScope()
-    val update: suspend () -> Unit  by rememberUpdatedState({
+    val update: suspend () -> Unit = {
         elements = client.getAll()
-        filteredElements = currentFilter(elements)
-    })
+        filteredElements = filter(currentFilterConfig, elements)
+    }
     val actionsColumn = TableColumn<ELEMENT>("Actions") { statistic ->
         Row {
             EditIconButton {
@@ -47,7 +62,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     }
     val columnsWithActions = getColumns(elements) + actionsColumn
 
-    LaunchedEffect(currentFilter) {
+    LaunchedEffect(Unit) {
         update()
     }
 
@@ -63,7 +78,12 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
             Icon(painter = rememberVectorPainter(Icons.Rounded.Add), "Add User")
         }
 
-        filterUI()
+        filterUI(currentFilterConfig) {
+            scope.launch {
+                currentFilterConfig = it
+                update()
+            }
+        }
 
         Table(
             items = filteredElements,
