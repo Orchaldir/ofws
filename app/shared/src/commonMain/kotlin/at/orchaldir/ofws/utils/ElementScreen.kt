@@ -22,13 +22,14 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     filterUI: @Composable () -> Unit = { },
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
+    val currentFilter by rememberUpdatedState(filter)
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     var filteredElements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     val scope = rememberCoroutineScope()
-    val update: suspend () -> Unit = {
+    val update: suspend () -> Unit  by rememberUpdatedState({
         elements = client.getAll()
-        filteredElements = filter(elements)
-    }
+        filteredElements = currentFilter(elements)
+    })
     val actionsColumn = TableColumn<ELEMENT>("Actions") { statistic ->
         Row {
             EditIconButton {
@@ -46,7 +47,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     }
     val columnsWithActions = getColumns(elements) + actionsColumn
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(currentFilter) {
         update()
     }
 
