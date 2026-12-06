@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui
+package at.orchaldir.ofws.ui.model
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.user.User

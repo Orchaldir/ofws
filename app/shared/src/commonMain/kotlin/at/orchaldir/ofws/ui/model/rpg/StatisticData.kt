@@ -1,9 +1,9 @@
-package at.orchaldir.ofws.ui.rpg
+package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.utils.Unitless
-import at.orchaldir.ofws.ui.utils.EditUnitOfMeasurement
+import at.orchaldir.ofws.ui.model.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.utils.SelectValue
 
 // display

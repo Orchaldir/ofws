@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui
+package at.orchaldir.ofws.ui.model
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

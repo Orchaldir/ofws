@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui.rpg
+package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -55,7 +55,7 @@ fun EditStatisticCost(
     }
 
     ShowDetails(label) {
-        SelectValue(StatisticCostType.entries, type) {
+        SelectValue(entries, type) {
             type = it
             update()
         }

@@ -1,18 +1,13 @@
-package at.orchaldir.ofws.ui.rpg
+package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticDataType
 import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.ui.utils.DisplayUnitOfMeasurement
-import at.orchaldir.ofws.utils.ElementScreen
+import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.utils.FilteredElementScreen
-import at.orchaldir.ofws.utils.SelectValue
 import at.orchaldir.ofws.utils.SelectValues
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*

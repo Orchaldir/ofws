@@ -14,10 +14,10 @@ import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.createHttpClient
-import at.orchaldir.ofws.ui.UserEditor
-import at.orchaldir.ofws.ui.UserScreen
-import at.orchaldir.ofws.ui.rpg.StatisticEditor
-import at.orchaldir.ofws.ui.rpg.StatisticScreen
+import at.orchaldir.ofws.ui.model.UserEditor
+import at.orchaldir.ofws.ui.model.UserScreen
+import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
+import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
 import at.orchaldir.ofws.utils.SpacedColumn
 import kotlinx.serialization.Serializable
 

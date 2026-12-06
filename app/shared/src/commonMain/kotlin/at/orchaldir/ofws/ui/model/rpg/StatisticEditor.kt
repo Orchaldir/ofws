@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui.rpg
+package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
