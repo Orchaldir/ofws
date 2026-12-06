@@ -32,19 +32,29 @@ sealed class StatisticBasedValue {
         is SumOfValues -> values.any { it.isBasedOn(other) }
     }
 
-    fun validate(state: State): Unit = when (this) {
+    fun validate(state: State, usedIds: List<StatisticId>): Unit = when (this) {
         is DivisionOfValues -> {
-            dividend.validate(state)
-            divisor.validate(state)
+            dividend.validate(state, usedIds)
+            divisor.validate(state, usedIds)
         }
         is FixedNumber -> doNothing()
         is ProductOfValues -> values
-            .forEach { it.validate(state) }
-        is StatisticLookup -> state
-            .getStatisticStorage()
-            .require(statistic)
+            .forEach { it.validate(state, usedIds) }
+        is StatisticLookup -> {
+            val next = state.getStatisticStorage()
+                .getOrThrow(statistic)
+            val nextUsedIds = usedIds + statistic
+
+            require(statistic !in usedIds) {
+                val nextTexts = nextUsedIds.map { it.print() }
+
+                "Statistics are based one each other: $nextTexts"
+            }
+
+            next.validate(state, nextUsedIds)
+        }
         is SumOfValues -> values
-            .forEach { it.validate(state) }
+            .forEach { it.validate(state, usedIds) }
     }
 }
 

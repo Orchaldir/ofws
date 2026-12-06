@@ -25,11 +25,21 @@ class StatisticValidateTest {
     }
 
     @Test
-    fun `Cannot be based on a unknown statistic`() {
+    fun `Cannot be based on an unknown statistic`() {
         val other = Statistic(STATISTIC_ID_1, data = Attribute(StatisticLookup(STATISTIC_ID_UNKNOWN)))
 
         assertIllegalArgument("Requires unknown Statistic test_99!") {
             other.validate(state)
+        }
+    }
+
+    @Test
+    fun `Cannot be based on itself`() {
+        val other = Statistic(STATISTIC_ID_1, data = Attribute(StatisticLookup(STATISTIC_ID_1)))
+        val newState = state.updateStorage(other)
+
+        assertIllegalArgument("Statistics are based one each other: [Statistic test_1, Statistic test_1]") {
+            other.validate(newState)
         }
     }
 

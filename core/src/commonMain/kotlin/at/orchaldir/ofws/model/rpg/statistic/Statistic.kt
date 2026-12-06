@@ -36,8 +36,10 @@ data class Statistic(
     override fun canDelete(state: State) = DeleteResult(id)
         .addElements(state.getStatisticsBasedOn(id))
 
-    override fun validate(state: State) {
-        data.baseValue().validate(state)
+    override fun validate(state: State) = validate(state, listOf(id))
+
+    fun validate(state: State, usedIds: List<StatisticId>) {
+        data.baseValue().validate(state, usedIds)
     }
 
 }
