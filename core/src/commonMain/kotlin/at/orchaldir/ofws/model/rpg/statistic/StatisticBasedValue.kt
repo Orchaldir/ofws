@@ -39,8 +39,10 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
-        is ProductOfValues -> values
-            .forEach { it.validate(state, usedIds) }
+        is ProductOfValues -> {
+            require(values.size >= 2) { "Product requires at least 2 entries!" }
+            values.forEach { it.validate(state, usedIds) }
+        }
 
         is StatisticLookup -> {
             val next = state.getStatisticStorage()
@@ -75,6 +77,12 @@ data class FixedNumber(
 ) : StatisticBasedValue()
 
 @Serializable
+@SerialName("Product")
+data class ProductOfValues(
+    val values: List<StatisticBasedValue>,
+) : StatisticBasedValue()
+
+@Serializable
 @SerialName("Lookup")
 data class StatisticLookup(
     val statistic: StatisticId,
@@ -83,11 +91,5 @@ data class StatisticLookup(
 @Serializable
 @SerialName("Sum")
 data class SumOfValues(
-    val values: List<StatisticBasedValue>,
-) : StatisticBasedValue()
-
-@Serializable
-@SerialName("Product")
-data class ProductOfValues(
     val values: List<StatisticBasedValue>,
 ) : StatisticBasedValue()
