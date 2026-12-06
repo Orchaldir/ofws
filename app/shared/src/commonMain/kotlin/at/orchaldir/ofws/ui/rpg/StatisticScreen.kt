@@ -27,7 +27,7 @@ fun StatisticScreen(
     FilteredElementScreen(
         statisticClient,
         onEdit,
-        setOf(StatisticDataType.Attribute),
+        StatisticDataType.entries.toSet(),
         { config, statistics ->
             statistics.filter { config.contains(it.data.getType()) }
         },
