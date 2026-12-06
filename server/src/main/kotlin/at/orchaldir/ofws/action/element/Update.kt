@@ -25,7 +25,7 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> updateElement(
     val storage = state.getStorage<ID, ELEMENT>(element.id())
 
     storage.require(element.id())
-    //element.validate(state)
+    element.validate(state)
 
     return noFollowUps(state.updateStorage(storage.update(element)))
 }

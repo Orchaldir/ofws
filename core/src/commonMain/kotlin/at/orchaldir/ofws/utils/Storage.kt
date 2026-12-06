@@ -5,16 +5,28 @@ import at.orchaldir.ofws.model.utils.name.Name
 
 interface Id {
     fun type(): String
+
     fun plural() = type() + "s"
-    fun origin(): String
-    fun index(): Int
-    fun print() = "${type()} ${origin()}_${index()}"
+
+    fun identifier(): String
+
+    fun origin(): String = identifier()
+        .substringBeforeLast('_')
+
+    fun index(): Int = identifier()
+        .substringAfterLast('_')
+        .toInt()
+
+    fun print() = "${type()} ${identifier()}"
 }
+
+fun createIdentifier(origin: String, index: Int) = origin + '_' + index
 
 interface Element<ID> {
     fun id(): ID
     fun name(): Name
     fun canDelete(state: State): DeleteResult
+    fun validate(state: State)
 }
 
 data class Storage<ID : Id, ELEMENT : Element<ID>>(
@@ -22,11 +34,14 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
     private val type: String,
 ) {
     constructor(element: ELEMENT) : this(listOf(element), element.id().type())
+    constructor(id: ID) : this(id.type())
 
     constructor(elements: List<ELEMENT>) : this(
         elements,
         elements.first().id().type(),
     )
+
+    constructor(elements: List<ELEMENT>, id: ID) : this(elements, id.type())
 
     constructor(elements: List<ELEMENT>, type: String) : this(
         elements.associateBy { it.id() },
@@ -69,6 +84,8 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
     }
 
     fun getAll() = elements.values
+
+    fun getMap() = elements
 
     fun getForOrigin(origin: String) = getAll()
         .filter { it.id().origin() == origin }

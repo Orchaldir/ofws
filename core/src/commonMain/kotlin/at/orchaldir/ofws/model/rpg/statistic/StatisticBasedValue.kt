@@ -1,5 +1,7 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
+import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -29,6 +31,42 @@ sealed class StatisticBasedValue {
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
     }
+
+    fun validate(state: State, usedIds: List<StatisticId>): Unit = when (this) {
+        is DivisionOfValues -> {
+            dividend.validate(state, usedIds)
+            divisor.validate(state, usedIds)
+        }
+
+        is FixedNumber -> doNothing()
+        is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
+
+        is StatisticLookup -> {
+            val next = state.getStatisticStorage()
+                .getOrThrow(statistic)
+            val nextUsedIds = usedIds + statistic
+
+            require(statistic !in usedIds) {
+                val nextTexts = nextUsedIds.map { it.identifier() }
+
+                "Statistics are based one each other: $nextTexts"
+            }
+
+            next.validate(state, nextUsedIds)
+        }
+
+        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
+    }
+}
+
+private fun validateListOfValues(
+    text: String,
+    state: State,
+    values: List<StatisticBasedValue>,
+    usedIds: List<StatisticId>,
+) {
+    require(values.size >= 2) { "$text requires at least 2 entries!" }
+    values.forEach { it.validate(state, usedIds) }
 }
 
 @Serializable
@@ -45,6 +83,12 @@ data class FixedNumber(
 ) : StatisticBasedValue()
 
 @Serializable
+@SerialName("Product")
+data class ProductOfValues(
+    val values: List<StatisticBasedValue>,
+) : StatisticBasedValue()
+
+@Serializable
 @SerialName("Lookup")
 data class StatisticLookup(
     val statistic: StatisticId,
@@ -53,11 +97,5 @@ data class StatisticLookup(
 @Serializable
 @SerialName("Sum")
 data class SumOfValues(
-    val values: List<StatisticBasedValue>,
-) : StatisticBasedValue()
-
-@Serializable
-@SerialName("Product")
-data class ProductOfValues(
     val values: List<StatisticBasedValue>,
 ) : StatisticBasedValue()

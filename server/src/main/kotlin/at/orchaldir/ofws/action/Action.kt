@@ -7,6 +7,9 @@ sealed class Action
 
 //-- generic --
 
+// data
+data class LoadDataAction(val path: String) : Action()
+
 // element
 data class CreateAction<ID : Id>(val id: ID) : Action()
 data class DeleteAction<ID : Id>(val id: ID) : Action()
