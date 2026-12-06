@@ -37,9 +37,11 @@ sealed class StatisticBasedValue {
             dividend.validate(state, usedIds)
             divisor.validate(state, usedIds)
         }
+
         is FixedNumber -> doNothing()
         is ProductOfValues -> values
             .forEach { it.validate(state, usedIds) }
+
         is StatisticLookup -> {
             val next = state.getStatisticStorage()
                 .getOrThrow(statistic)
@@ -53,6 +55,7 @@ sealed class StatisticBasedValue {
 
             next.validate(state, nextUsedIds)
         }
+
         is SumOfValues -> values
             .forEach { it.validate(state, usedIds) }
     }

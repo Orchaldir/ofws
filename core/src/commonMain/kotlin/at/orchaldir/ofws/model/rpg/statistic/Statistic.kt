@@ -1,7 +1,6 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.State
-import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.utils.DeleteResult
@@ -17,7 +16,7 @@ const val STATISTIC_TYPE = "Statistic"
 @Serializable
 value class StatisticId(val identifier: String) : Id {
 
-    constructor(origin: String, index: Int): this(createIdentifier(origin, index))
+    constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
 
     override fun type() = STATISTIC_TYPE
     override fun identifier() = identifier
