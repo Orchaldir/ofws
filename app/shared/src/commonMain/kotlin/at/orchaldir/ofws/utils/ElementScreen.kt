@@ -19,6 +19,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     client: ElementClient<ID, ELEMENT>,
     onEdit: (ELEMENT) -> Unit,
     filter: (List<ELEMENT>) -> List<ELEMENT> = { it },
+    filterUI: @Composable () -> Unit = { },
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
@@ -61,8 +62,10 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
             Icon(painter = rememberVectorPainter(Icons.Rounded.Add), "Add User")
         }
 
+        filterUI()
+
         Table(
-            items = elements,
+            items = filteredElements,
             columns = columnsWithActions,
             colors = TableColors(
                 headerContainerColor = Color.Gray,
