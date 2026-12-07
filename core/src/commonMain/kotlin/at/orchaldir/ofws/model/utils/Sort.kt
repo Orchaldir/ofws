@@ -4,3 +4,8 @@ enum class SortStatistic {
     Name,
     Type,
 }
+
+enum class SortUser {
+    Name,
+    Role,
+}
