@@ -5,6 +5,7 @@ import at.orchaldir.ofws.action.CreateAction
 import at.orchaldir.ofws.action.DeleteAction
 import at.orchaldir.ofws.action.UpdateAction
 import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.save
 import at.orchaldir.ofws.utils.CannotDeleteException
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -25,6 +26,7 @@ suspend inline fun RoutingContext.handleDeleteElement(
 
     try {
         store.dispatch(DeleteAction(id))
+        store.getState().save()
         call.respond(HttpStatusCode.NoContent)
     } catch (e: CannotDeleteException) {
         logger.warn { e.message }
@@ -57,6 +59,7 @@ suspend inline fun <reified ID : Id, reified ELEMENT : Element<ID>> RoutingConte
 
     try {
         store.dispatch(CreateAction(id))
+        store.getState().save()
         call.respond(id)
     } catch (e: IllegalArgumentException) {
         logger.warn { e.message }
@@ -72,6 +75,7 @@ suspend inline fun <ID : Id, reified ELEMENT : Element<ID>> RoutingContext.handl
 
     try {
         store.dispatch(UpdateAction(element))
+        store.getState().save()
         call.respond(HttpStatusCode.NoContent)
     } catch (e: IllegalArgumentException) {
         logger.warn { e.message }

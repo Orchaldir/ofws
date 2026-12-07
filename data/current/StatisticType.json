@@ -1,5 +1,13 @@
 {
  "version": 1,
  "elements": {
+  "app_0": {
+   "id": "app_0",
+   "name": "Game Statistics"
+  },
+  "app_1": {
+   "id": "app_1",
+   "name": "Save Targets"
+  }
  }
 }
