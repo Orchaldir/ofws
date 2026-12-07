@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*

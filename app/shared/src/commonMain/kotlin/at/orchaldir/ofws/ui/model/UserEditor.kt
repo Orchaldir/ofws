@@ -1,11 +1,11 @@
-package at.orchaldir.ofws.ui
+package at.orchaldir.ofws.ui.model
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserRole
 import at.orchaldir.ofws.network.UserClient
-import at.orchaldir.ofws.utils.ElementEditor
-import at.orchaldir.ofws.utils.SelectValue
+import at.orchaldir.ofws.ui.utils.ElementEditor
+import at.orchaldir.ofws.ui.utils.SelectValue
 import io.ktor.client.*
 import kotlinx.coroutines.launch
 

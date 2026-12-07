@@ -1,12 +1,15 @@
-package at.orchaldir.ofws.ui.rpg
+package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.model.rpg.statistic.FixedStatisticCost
+import at.orchaldir.ofws.model.rpg.statistic.GurpsSkillCost
+import at.orchaldir.ofws.model.rpg.statistic.StatisticCost
 import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.*
-import at.orchaldir.ofws.utils.SelectInt
-import at.orchaldir.ofws.utils.SelectValue
-import at.orchaldir.ofws.utils.ShowDetails
+import at.orchaldir.ofws.model.rpg.statistic.UndefinedStatisticCost
+import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.ui.utils.ShowDetails
 
 // display
 
@@ -55,7 +58,7 @@ fun EditStatisticCost(
     }
 
     ShowDetails(label) {
-        SelectValue(StatisticCostType.entries, type) {
+        SelectValue(entries, type) {
             type = it
             update()
         }

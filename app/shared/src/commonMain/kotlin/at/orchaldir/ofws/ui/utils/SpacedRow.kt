@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row

@@ -1,44 +1,32 @@
-package at.orchaldir.ofws.utils
+package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.utils.nameWithSpaces
 
 @Composable
-fun <ID : Id, ELEMENT : Element<ID>> SelectValue(
-    values: List<ELEMENT>,
-    id: ID,
-    onValueChange: (ID) -> Unit,
-) = SelectValue(
-    values,
-    values.indexOfFirst { it.id() == id },
-    { it.name().text },
-) {
-    onValueChange(it.id())
-}
-
-@Composable
-fun <T : Enum<T>> SelectValue(
+fun <T : Enum<T>> SelectValues(
     values: List<T>,
-    current: T,
-    onValueChange: (T) -> Unit,
-) = SelectValue(
+    selection: Set<T>,
+    onSelectionChange: (Set<T>) -> Unit,
+) = SelectValues(
     values,
-    current.ordinal,
+    selection,
     { it.nameWithSpaces() },
-    onValueChange,
+    onSelectionChange,
 )
 
 @Composable
-fun <T> SelectValue(
+fun <T> SelectValues(
     values: List<T>,
-    currentIndex: Int,
+    selection: Set<T>,
     getName: (T) -> String,
-    onValueChange: (T) -> Unit,
+    onSelectionChange: (Set<T>) -> Unit,
 ) {
-    var selectedIndex by remember { mutableStateOf(currentIndex) }
+    var currentSelection by remember { mutableStateOf(selection) }
 
     SingleChoiceSegmentedButtonRow {
         values.forEachIndexed { index, value ->
@@ -48,10 +36,15 @@ fun <T> SelectValue(
                     count = values.size
                 ),
                 onClick = {
-                    selectedIndex = index
-                    onValueChange(values[index])
+                    if (currentSelection.contains(value)) {
+                        currentSelection = currentSelection - value
+                    } else {
+                        currentSelection = currentSelection + value
+                    }
+
+                    onSelectionChange(currentSelection)
                 },
-                selected = index == selectedIndex,
+                selected = currentSelection.contains(value),
                 label = { Text(getName(value)) }
             )
         }
