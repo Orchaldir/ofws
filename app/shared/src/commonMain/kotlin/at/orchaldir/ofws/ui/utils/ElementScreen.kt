@@ -26,7 +26,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     onEdit,
     0,
     { config, elements -> elements },
-    { _, _ ->  },
+    { _, _ -> },
     getColumns,
 )
 

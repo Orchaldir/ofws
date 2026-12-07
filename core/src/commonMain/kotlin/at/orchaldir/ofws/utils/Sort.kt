@@ -10,11 +10,11 @@ import at.orchaldir.ofws.model.utils.SortUser
 fun List<Statistic>.sort(
     sort: SortStatistic = SortStatistic.Name,
 ) = sortedWith(
-        when (sort) {
-            SortStatistic.Name -> compareBy { it.name.text }
-            SortStatistic.Type -> compareBy<Statistic> { it.data.getType() }
-                .thenBy { it.name.text }
-        })
+    when (sort) {
+        SortStatistic.Name -> compareBy { it.name.text }
+        SortStatistic.Type -> compareBy<Statistic> { it.data.getType() }
+            .thenBy { it.name.text }
+    })
 
 // user
 

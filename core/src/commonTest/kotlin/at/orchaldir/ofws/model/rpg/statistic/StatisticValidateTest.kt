@@ -10,7 +10,7 @@ class StatisticValidateTest {
     fun `A valid statistic does not throw an exception`() {
         val statistic = Statistic(STATISTIC_ID_0)
         val state = State(Storage(statistic))
-        
+
         statistic.validate(state)
     }
 
