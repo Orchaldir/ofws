@@ -17,7 +17,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
     element: ELEMENT,
     onUpdate: (Name) -> Unit,
     onBack: () -> Unit,
-    content: @Composable () -> Unit,
+    content: @Composable () -> Unit = { },
 ) {
     var name by remember { mutableStateOf(element.name()) }
 

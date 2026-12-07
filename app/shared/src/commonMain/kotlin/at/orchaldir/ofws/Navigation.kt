@@ -18,29 +18,10 @@ import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
+import at.orchaldir.ofws.ui.model.rpg.StatisticTypeEditor
+import at.orchaldir.ofws.ui.model.rpg.StatisticTypeScreen
 import at.orchaldir.ofws.ui.utils.SpacedColumn
 import kotlinx.serialization.Serializable
-
-@Serializable
-sealed interface NavRoute
-
-@Serializable
-sealed interface StatisticNavRoute : NavRoute {
-    @Serializable
-    data object All : StatisticNavRoute
-
-    @Serializable
-    data class Edit(val statistic: Statistic) : StatisticNavRoute
-}
-
-@Serializable
-sealed interface UserNavRoute : NavRoute {
-    @Serializable
-    data object All : UserNavRoute
-
-    @Serializable
-    data class Edit(val user: User) : UserNavRoute
-}
 
 @Composable
 fun BasicNavigation() {
@@ -48,6 +29,7 @@ fun BasicNavigation() {
     val httpClient = createHttpClient()
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
+        Pair(StatisticTypeNavRoute.All, "Statistic Types"),
         Pair(UserNavRoute.All, "Users"),
     )
 
@@ -85,6 +67,19 @@ fun BasicNavigation() {
                             httpClient,
                             edit.statistic,
                             { backStack.add(StatisticNavRoute.All) },
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.All> {
+                        StatisticTypeScreen(
+                            httpClient,
+                            { backStack.add(StatisticTypeNavRoute.Edit(it)) }
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.Edit> { edit ->
+                        StatisticTypeEditor(
+                            httpClient,
+                            edit.type,
+                            { backStack.add(StatisticTypeNavRoute.All) },
                         )
                     }
                     entry<UserNavRoute.All> {
