@@ -1,13 +1,9 @@
-package at.orchaldir.ofws.routes.rpg
+package at.orchaldir.ofws.routes
 
 import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.model.State
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.routes.handleDeleteElement
-import at.orchaldir.ofws.routes.handleGetElement
-import at.orchaldir.ofws.routes.handleNewElement
-import at.orchaldir.ofws.routes.handleUpdateElement
 import at.orchaldir.ofws.utils.redux.Store
 import io.ktor.server.application.Application
 import io.ktor.server.request.*

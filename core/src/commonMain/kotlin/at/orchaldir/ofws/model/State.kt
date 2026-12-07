@@ -1,8 +1,11 @@
 package at.orchaldir.ofws.model
 
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
@@ -14,6 +17,7 @@ import at.orchaldir.ofws.utils.Storage
 val ELEMENTS =
     setOf(
         STATISTIC_TYPE,
+        STATISTIC_TYPE_TYPE,
         USER_TYPE,
     )
 
@@ -38,6 +42,7 @@ data class State(
     ) : this(storageList.associateBy { it.getType() }, path, modName)
 
     fun getStatisticStorage() = getStorage<StatisticId, Statistic>(STATISTIC_TYPE)
+    fun getStatisticTypeStorage() = getStorage<StatisticTypeId, StatisticType>(STATISTIC_TYPE_TYPE)
     fun getUserStorage() = getStorage<UserId, User>(USER_TYPE)
 
     fun <ID : Id, ELEMENT : Element<ID>> getStorage(id: ID) = getStorage<ID, ELEMENT>(id.type())
@@ -106,6 +111,7 @@ data class State(
 
 fun createStorage(type: String) = when (type) {
     STATISTIC_TYPE -> Storage<StatisticId, Statistic>(type)
+    STATISTIC_TYPE_TYPE -> Storage<StatisticTypeId, StatisticType>(type)
     USER_TYPE -> Storage<UserId, User>(type)
     else -> throw IllegalArgumentException("Unknown type $type")
 }
