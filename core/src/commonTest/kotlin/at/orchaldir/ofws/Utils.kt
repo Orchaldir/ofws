@@ -1,7 +1,6 @@
 package at.orchaldir.ofws
 
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.rpg.statistic.Attribute
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
@@ -25,5 +24,5 @@ fun assertIllegalState(message: String, block: () -> Unit) =
 fun createStatistic(id: StatisticId, base: StatisticBasedValue) = Statistic(
     id,
     STATISTIC_TYPE_ID_0,
-    data = Attribute(base),
+    base = base,
 )

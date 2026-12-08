@@ -4,19 +4,14 @@
   "app_0": {
    "id": "app_0",
    "type": "app_1",
-   "data": {
-    "#type": "Attribute",
     "cost": {
      "#type": "Fixed",
      "cost": 6
-    }
    }
   },
   "app_1": {
    "id": "app_1",
    "type": "app_0",
-   "data": {
-    "#type": "Derived",
     "base": {
      "#type": "Division",
      "dividend": {
@@ -32,13 +27,10 @@
      "#type": "Prefix",
      "prefix": "dfsd"
     }
-   }
   },
   "app_2": {
    "id": "app_2",
    "type": "app_0",
-   "data": {
-    "#type": "Skill",
     "base": {
      "#type": "Sum",
      "values": [
@@ -56,13 +48,10 @@
      "#type": "Fixed",
      "cost": 3
     }
-   }
   },
   "app_3": {
    "id": "app_3",
    "type": "app_1",
-   "data": {
-    "#type": "Skill",
     "base": {
      "#type": "Product",
      "values": [
@@ -79,7 +68,6 @@
     "cost": {
      "#type": "GurpsSkill"
     }
-   }
   }
  }
 }

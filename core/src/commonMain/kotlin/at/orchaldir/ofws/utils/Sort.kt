@@ -12,7 +12,7 @@ fun List<Statistic>.sort(
 ) = sortedWith(
     when (sort) {
         SortStatistic.Name -> compareBy { it.name.text }
-        SortStatistic.Type -> compareBy<Statistic> { it.data.getType() }
+        SortStatistic.Type -> compareBy<Statistic> { it.type.identifier }
             .thenBy { it.name.text }
     })
 
