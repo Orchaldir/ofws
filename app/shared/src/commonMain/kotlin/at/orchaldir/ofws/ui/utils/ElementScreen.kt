@@ -19,13 +19,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     client: ElementClient<ID, ELEMENT>,
+    onClick: (ELEMENT) -> Unit,
     onEdit: (ELEMENT) -> Unit,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) = FilteredElementScreen(
     client,
+    onClick,
     onEdit,
     0,
-    { config, elements -> elements },
+    { _, elements -> elements },
     { _, _ -> },
     getColumns,
 )
@@ -33,6 +35,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
     client: ElementClient<ID, ELEMENT>,
+    onClick: (ELEMENT) -> Unit,
     onEdit: (ELEMENT) -> Unit,
     filterConfig: FC,
     filter: (FC, List<ELEMENT>) -> List<ELEMENT>,
@@ -93,6 +96,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
             colors = TableColors(
                 headerContainerColor = Color.Gray,
             ),
+            onItemClicked = onClick,
         )
     }
 }

@@ -21,6 +21,7 @@ fun StatisticTypeScreen(
 
     ElementScreen(
         userClient,
+        {},
         onEdit,
     ) {
         listOf(

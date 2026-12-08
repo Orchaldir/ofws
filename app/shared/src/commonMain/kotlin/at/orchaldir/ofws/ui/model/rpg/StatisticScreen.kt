@@ -30,6 +30,7 @@ data class StatisticTableConfig(
 @Composable
 fun StatisticScreen(
     client: HttpClient,
+    onDetails: (Statistic) -> Unit,
     onEdit: (Statistic) -> Unit,
 ) {
     val statisticClient = remember { StatisticClient(client) }
@@ -42,6 +43,7 @@ fun StatisticScreen(
 
     FilteredElementScreen(
         statisticClient,
+        onDetails,
         onEdit,
         StatisticTableConfig(types.map { it.id }.toSet()),
         { config, statistics ->

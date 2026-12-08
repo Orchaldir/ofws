@@ -19,6 +19,7 @@ fun UserScreen(
 
     ElementScreen(
         userClient,
+        {},
         onEdit,
     ) {
         listOf(

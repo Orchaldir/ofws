@@ -16,6 +16,7 @@ import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
+import at.orchaldir.ofws.ui.model.rpg.StatisticDetails
 import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
 import at.orchaldir.ofws.ui.model.rpg.StatisticTypeEditor
@@ -59,7 +60,17 @@ fun BasicNavigation() {
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(
                             httpClient,
-                            { backStack.add(StatisticNavRoute.Edit(it)) }
+                            { backStack.add(StatisticNavRoute.Details(it)) },
+                            { backStack.add(StatisticNavRoute.Edit(it)) },
+                        )
+                    }
+                    entry<StatisticNavRoute.Details> { details ->
+                        StatisticDetails(
+                            httpClient,
+                            details.statistic,
+                            { backStack.add(StatisticNavRoute.All) },
+                            { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
+                            { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
