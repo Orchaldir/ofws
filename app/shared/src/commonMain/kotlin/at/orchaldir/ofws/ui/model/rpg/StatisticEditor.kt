@@ -15,7 +15,8 @@ import kotlinx.coroutines.launch
 fun StatisticEditor(
     client: HttpClient,
     statistic: Statistic,
-    onBack: () -> Unit,
+    onCancel: () -> Unit,
+    onUpdate: (Statistic) -> Unit,
 ) {
     val statisticClient = StatisticClient(client)
     val typeClient = StatisticTypeClient(client)
@@ -49,10 +50,10 @@ fun StatisticEditor(
 
                 statisticClient.update(newStatistic)
 
-                onBack()
+                onUpdate(newStatistic)
             }
         },
-        onBack,
+        onCancel,
     ) {
         SelectValue(types, type) {
             type = it

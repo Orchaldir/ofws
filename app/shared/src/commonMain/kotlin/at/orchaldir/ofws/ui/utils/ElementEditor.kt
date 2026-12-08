@@ -16,7 +16,7 @@ import at.orchaldir.ofws.utils.Id
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
     element: ELEMENT,
     onUpdate: (Name) -> Unit,
-    onBack: () -> Unit,
+    onCancel: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
     var name by remember { mutableStateOf(element.name()) }
@@ -37,9 +37,8 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
         SpacedRow {
             UpdateButton {
                 onUpdate(name)
-                onBack()
             }
-            CancelButton(onClick = onBack)
+            CancelButton(onClick = onCancel)
         }
     }
 }
