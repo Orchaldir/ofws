@@ -27,6 +27,7 @@ import kotlinx.serialization.Serializable
 @Composable
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
+    val onBack: () -> Unit = { backStack.removeLast() }
     val httpClient = createHttpClient()
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
@@ -68,7 +69,7 @@ fun BasicNavigation() {
                         StatisticDetails(
                             httpClient,
                             details.statistic,
-                            { backStack.add(StatisticNavRoute.All) },
+                            onBack,
                             { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
                             { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
                         )
@@ -77,7 +78,7 @@ fun BasicNavigation() {
                         StatisticEditor(
                             httpClient,
                             edit.statistic,
-                            { backStack.removeLast() },
+                            onBack,
                             { backStack.add(StatisticNavRoute.Details(it)) },
                         )
                     }
