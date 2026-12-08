@@ -25,6 +25,7 @@ value class StatisticId(val identifier: String) : Id {
 @Serializable
 data class Statistic(
     val id: StatisticId,
+    val type: StatisticTypeId,
     val name: Name = Name.init(id),
     val data: StatisticData = Attribute(),
 ) : Element<StatisticId> {

@@ -2,10 +2,12 @@
  "version": 1,
  "elements": {
   "app_0": {
-   "id": "app_0"
+   "id": "app_0",
+   "type": "app_0"
   },
   "app_1": {
    "id": "app_1",
+   "type": "app_0",
    "data": {
     "#type": "Derived",
     "base": {
@@ -27,6 +29,7 @@
   },
   "app_2": {
    "id": "app_2",
+   "type": "app_0",
    "data": {
     "#type": "Skill",
     "base": {
@@ -50,6 +53,7 @@
   },
   "app_3": {
    "id": "app_3",
+   "type": "app_0",
    "data": {
     "#type": "Skill",
     "base": {

@@ -18,7 +18,10 @@ fun reduceCreateElement(
 ): Pair<State, List<Action>> {
     val element = when (id) {
         is UserId -> User(id)
-        is StatisticId -> Statistic(id)
+        is StatisticId -> {
+            val type = state.getStatisticTypeStorage().getAnyOrThrow()
+            Statistic(id, type.id)
+        }
         is StatisticTypeId -> StatisticType(id)
         else -> error("Creating is not supported!")
     }
