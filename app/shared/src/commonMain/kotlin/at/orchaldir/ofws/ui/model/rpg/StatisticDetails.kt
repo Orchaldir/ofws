@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import io.ktor.client.*
 
@@ -18,9 +19,11 @@ fun StatisticDetails(
     onDelete: () -> Unit,
     onEdit: () -> Unit,
 ) {
+    val statisticClient = StatisticClient(client)
     var current by remember { mutableStateOf(statistic) }
 
     ElementDetails(
+        statisticClient,
         current,
         onBack = onBack,
         onDelete = onDelete,

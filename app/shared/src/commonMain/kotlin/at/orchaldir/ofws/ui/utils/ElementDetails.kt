@@ -8,17 +8,22 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
+import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
+    client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
+    val scope = rememberCoroutineScope()
+
     SpacedColumn(
         Modifier
             .padding(20.dp)
@@ -30,7 +35,12 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
 
         SpacedRow {
             EditButton(true, onEdit)
-            DeleteButton(true, onDelete)
+            DeleteButton(true) {
+                scope.launch {
+                    client.delete(element)
+                    onDelete()
+                }
+            }
             BackButton(onBack)
         }
     }
