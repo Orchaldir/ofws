@@ -70,7 +70,7 @@ fun BasicNavigation() {
                             httpClient,
                             details.statistic,
                             onBack,
-                            { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
+                            { backStack.add(StatisticNavRoute.All) },
                             { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
                         )
                     }
@@ -79,7 +79,7 @@ fun BasicNavigation() {
                             httpClient,
                             edit.statistic,
                             onBack,
-                            { backStack.add(StatisticNavRoute.Details(it)) },
+                            { onBack() },
                         )
                     }
                     entry<StatisticTypeNavRoute.All> {
