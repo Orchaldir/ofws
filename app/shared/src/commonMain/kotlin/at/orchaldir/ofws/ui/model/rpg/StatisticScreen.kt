@@ -8,8 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticDataType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.utils.SortStatistic
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
@@ -23,7 +23,7 @@ import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 
 data class StatisticTableConfig(
-    val displayedTypes: Set<StatisticDataType> = StatisticDataType.entries.toSet(),
+    val displayedTypes: Set<StatisticTypeId>,
     val sort: SortStatistic = SortStatistic.Name,
 )
 
@@ -43,15 +43,17 @@ fun StatisticScreen(
     FilteredElementScreen(
         statisticClient,
         onEdit,
-        StatisticTableConfig(),
+        StatisticTableConfig(types.map { it.id }.toSet()),
         { config, statistics ->
             statistics
-                .filter { config.displayedTypes.contains(it.data.getType()) }
+                .filter { s ->
+                    config.displayedTypes.any { s.type == it }
+                }
                 .sort(config.sort)
         },
         { config, updateConfig ->
             SelectValues(
-                StatisticDataType.entries,
+                types,
                 config.displayedTypes,
             ) {
                 updateConfig(config.copy(displayedTypes = it))
@@ -68,9 +70,9 @@ fun StatisticScreen(
         listOf(
             TableColumn("Name") { Text(it.name.text) },
             TableColumn("Type") { ElementLink(types, it.type) },
-            TableColumn("Cost") { DisplayStatisticCost(it.data.cost(), false) },
-            TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.data.baseValue()) },
-            TableColumn("Unit") { DisplayUnitOfMeasurement(it.data.unit(), false) },
+            TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
+            TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.base) },
+            TableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },
         )
     }
 }

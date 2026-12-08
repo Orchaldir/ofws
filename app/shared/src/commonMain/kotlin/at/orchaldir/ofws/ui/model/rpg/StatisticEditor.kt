@@ -5,6 +5,7 @@ import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
+import at.orchaldir.ofws.ui.model.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementEditor
 import at.orchaldir.ofws.ui.utils.SelectValue
 import io.ktor.client.*
@@ -22,7 +23,9 @@ fun StatisticEditor(
     var others by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
     var type by remember { mutableStateOf(statistic.type) }
-    var data by remember { mutableStateOf(statistic.data) }
+    var cost by remember { mutableStateOf(statistic.cost) }
+    var baseValue by remember { mutableStateOf(statistic.base) }
+    var unit by remember { mutableStateOf(statistic.unit) }
 
     LaunchedEffect(statistic.id) {
         val statistics = statisticClient.getAll()
@@ -39,7 +42,9 @@ fun StatisticEditor(
                     statistic.id,
                     type,
                     name,
-                    data,
+                    baseValue,
+                    cost,
+                    unit,
                 )
 
                 statisticClient.update(newStatistic)
@@ -52,8 +57,14 @@ fun StatisticEditor(
         SelectValue(types, type) {
             type = it
         }
-        EditStatisticData(others, data) {
-            data = it
+        EditStatisticBasedValue(others, baseValue, "Base Value") {
+            baseValue = it
+        }
+        EditStatisticCost("Cost", cost) {
+            cost = it
+        }
+        EditUnitOfMeasurement(unit) {
+            unit = it
         }
     }
 }
