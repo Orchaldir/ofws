@@ -77,7 +77,7 @@ fun BasicNavigation() {
                         StatisticEditor(
                             httpClient,
                             edit.statistic,
-                            { backStack.add(StatisticNavRoute.Details(edit.statistic)) },
+                            { backStack.removeLast() },
                             { backStack.add(StatisticNavRoute.Details(it)) },
                         )
                     }
