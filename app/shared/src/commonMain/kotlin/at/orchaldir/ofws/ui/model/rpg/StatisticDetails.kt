@@ -10,6 +10,7 @@ import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
+import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.Field
@@ -46,6 +47,12 @@ fun StatisticDetails(
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(statistics, statistic.base)
+        }
+        Field("Cost") {
+            DisplayStatisticCost(statistic.cost)
+        }
+        Field("Cost") {
+            DisplayUnitOfMeasurement(statistic.unit)
         }
     }
 }
