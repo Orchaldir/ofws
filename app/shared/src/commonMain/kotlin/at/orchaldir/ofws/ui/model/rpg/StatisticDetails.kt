@@ -1,7 +1,12 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import io.ktor.client.*
 
@@ -13,8 +18,10 @@ fun StatisticDetails(
     onDelete: () -> Unit,
     onEdit: () -> Unit,
 ) {
+    var current by remember { mutableStateOf(statistic) }
+
     ElementDetails(
-        statistic,
+        current,
         onBack = onBack,
         onDelete = onDelete,
         onEdit = onEdit
