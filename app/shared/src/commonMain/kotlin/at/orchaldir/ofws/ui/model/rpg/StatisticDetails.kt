@@ -26,9 +26,11 @@ fun StatisticDetails(
     val statisticClient = StatisticClient(client)
     val typeClient = StatisticTypeClient(client)
     var current by remember { mutableStateOf(statistic) }
+    var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(statistic.id) {
+        statistics = statisticClient.getAll()
         types = typeClient.getAll()
     }
 
@@ -41,6 +43,9 @@ fun StatisticDetails(
     ) {
         Field("Type") {
             ElementLink(types, statistic.type)
+        }
+        Field("Base Value") {
+            DisplayStatisticBasedValue(statistics, statistic.base)
         }
     }
 }
