@@ -14,12 +14,15 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectValue(
     values: List<ELEMENT>,
     id: ID,
     onValueChange: (ID) -> Unit,
-) = SelectValue(
-    values,
-    values.indexOfFirst { it.id() == id },
-    { it.name().text },
 ) {
-    onValueChange(it.id())
+    val currentIndex = values.indexOfFirst { it.id() == id }
+    SelectValue(
+        values,
+        currentIndex,
+        { it.name().text + " id()=${it.id()} == id=$id -> ${it.id() == id} currentIndex=$currentIndex" },
+    ) {
+        onValueChange(it.id())
+    }
 }
 
 @Composable
@@ -41,10 +44,13 @@ fun <T> SelectValue(
     getName: (T) -> String,
     onValueChange: (T) -> Unit,
 ) {
-    var selectedIndex by remember { mutableStateOf(currentIndex) }
+    var selectedIndex = currentIndex
+    var selectedIndices = remember { mutableStateSetOf<Int>() }
+    selectedIndices.add(currentIndex)
 
     SingleChoiceSegmentedButtonRow {
         values.forEachIndexed { index, value ->
+            val selected = index == selectedIndex
             SegmentedButton(
                 shape = SegmentedButtonDefaults.itemShape(
                     index = index,
@@ -54,8 +60,8 @@ fun <T> SelectValue(
                     selectedIndex = index
                     onValueChange(values[index])
                 },
-                selected = index == selectedIndex,
-                label = { Text(getName(value)) }
+                selected = selected,
+                label = { Text(getName(value) + " selectedIndex=$selectedIndex values=${values} selectedIndices=$selectedIndices") }
             )
         }
     }
