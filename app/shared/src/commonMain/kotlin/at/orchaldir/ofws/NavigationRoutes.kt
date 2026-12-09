@@ -26,6 +26,9 @@ sealed interface StatisticTypeNavRoute : NavRoute {
     data object All : StatisticTypeNavRoute
 
     @Serializable
+    data class Details(val type: StatisticType) : StatisticNavRoute
+
+    @Serializable
     data class Edit(val type: StatisticType) : StatisticTypeNavRoute
 }
 

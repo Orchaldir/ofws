@@ -19,6 +19,7 @@ import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.rpg.StatisticDetails
 import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
 import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
+import at.orchaldir.ofws.ui.model.rpg.StatisticTypeDetails
 import at.orchaldir.ofws.ui.model.rpg.StatisticTypeEditor
 import at.orchaldir.ofws.ui.model.rpg.StatisticTypeScreen
 import at.orchaldir.ofws.ui.utils.SpacedColumn
@@ -63,6 +64,7 @@ fun BasicNavigation() {
                             httpClient,
                             { backStack.add(StatisticNavRoute.Details(it)) },
                             { backStack.add(StatisticNavRoute.Edit(it)) },
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Details> { details ->
@@ -72,6 +74,7 @@ fun BasicNavigation() {
                             onBack,
                             { backStack.add(StatisticNavRoute.All) },
                             { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
@@ -86,6 +89,15 @@ fun BasicNavigation() {
                         StatisticTypeScreen(
                             httpClient,
                             { backStack.add(StatisticTypeNavRoute.Edit(it)) }
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.Details> { details ->
+                        StatisticTypeDetails(
+                            httpClient,
+                            details.type,
+                            onBack,
+                            { backStack.add(StatisticTypeNavRoute.All) },
+                            { backStack.add(StatisticTypeNavRoute.Edit(details.type)) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->

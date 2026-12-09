@@ -32,6 +32,7 @@ fun StatisticScreen(
     client: HttpClient,
     onDetails: (Statistic) -> Unit,
     onEdit: (Statistic) -> Unit,
+    onTypeDetails: (StatisticType) -> Unit,
 ) {
     val statisticClient = remember { StatisticClient(client) }
     val typeClient = remember { StatisticTypeClient(client) }
@@ -71,7 +72,7 @@ fun StatisticScreen(
 
         listOf(
             TableColumn("Name") { Text(it.name.text) },
-            TableColumn("Type") { ElementLink(types, it.type) },
+            TableColumn("Type") { ElementLink(types, it.type, onTypeDetails) },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
             TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.base) },
             TableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },

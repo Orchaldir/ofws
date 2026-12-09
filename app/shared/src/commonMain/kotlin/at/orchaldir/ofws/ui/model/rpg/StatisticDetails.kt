@@ -23,6 +23,7 @@ fun StatisticDetails(
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
+    onTypeDetails: (StatisticType) -> Unit,
 ) {
     val statisticClient = StatisticClient(client)
     val typeClient = StatisticTypeClient(client)
@@ -43,7 +44,7 @@ fun StatisticDetails(
         onEdit = onEdit
     ) {
         Field("Type") {
-            ElementLink(types, statistic.type)
+            ElementLink(types, statistic.type, onTypeDetails)
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(statistics, statistic.base)
