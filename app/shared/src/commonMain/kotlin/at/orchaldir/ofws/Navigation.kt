@@ -88,6 +88,7 @@ fun BasicNavigation() {
                     entry<StatisticTypeNavRoute.All> {
                         StatisticTypeScreen(
                             httpClient,
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                             { backStack.add(StatisticTypeNavRoute.Edit(it)) }
                         )
                     }
