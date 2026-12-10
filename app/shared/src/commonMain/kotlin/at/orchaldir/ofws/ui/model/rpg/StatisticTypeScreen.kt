@@ -2,14 +2,16 @@ package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.model.user.User
+import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
-import at.orchaldir.ofws.network.UserClient
 import at.orchaldir.ofws.ui.utils.ElementScreen
-import at.orchaldir.ofws.utils.nameWithSpaces
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 
@@ -19,15 +21,24 @@ fun StatisticTypeScreen(
     onDetails: (StatisticType) -> Unit,
     onEdit: (StatisticType) -> Unit,
 ) {
-    val userClient = remember { StatisticTypeClient(client) }
+    val statisticClient = remember { StatisticClient(client) }
+    val typeClient = remember { StatisticTypeClient(client) }
+    var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
+
+    LaunchedEffect(Unit) {
+        statistics = statisticClient.getAll()
+    }
 
     ElementScreen(
-        userClient,
+        typeClient,
         onDetails,
         onEdit,
     ) {
         listOf(
             TableColumn("Name") { Text(it.name.text) },
+            TableColumn("Statistics") {
+                Text(statistics.count { statistic -> statistic.type == it.id }.toString())
+            },
         )
     }
 }
