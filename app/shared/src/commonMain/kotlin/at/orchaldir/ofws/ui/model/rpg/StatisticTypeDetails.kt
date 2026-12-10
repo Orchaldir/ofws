@@ -7,6 +7,7 @@ import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementLink
+import at.orchaldir.ofws.ui.utils.FieldElementLinks
 import at.orchaldir.ofws.ui.utils.FieldList
 import io.ktor.client.*
 
@@ -35,8 +36,10 @@ fun StatisticTypeDetails(
         onDelete = onDelete,
         onEdit = onEdit
     ) {
-        FieldList("Statistics", statistics.filter { it.type == current.id }) {
-            ElementLink(it, onStatisticDetails)
-        }
+        FieldElementLinks(
+            "Statistics",
+            statistics.filter { it.type == current.id },
+            onStatisticDetails,
+        )
     }
 }
