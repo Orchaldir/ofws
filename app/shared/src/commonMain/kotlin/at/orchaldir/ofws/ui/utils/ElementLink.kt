@@ -17,12 +17,18 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     if (element == null) {
         Text("Unknown")
     } else {
-        OutlinedButton(
-            onClick = {
-                onClick(element)
-            },
-        ) {
-            Text(element.name().text)
-        }
+        ElementLink(element, onClick)
     }
+}
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
+    element: ELEMENT,
+    onClick: (ELEMENT) -> Unit,
+) = OutlinedButton(
+    onClick = {
+        onClick(element)
+    },
+) {
+    Text(element.name().text)
 }

@@ -12,3 +12,16 @@ fun Field(
     Text("$label:", fontWeight = FontWeight.Bold)
     content()
 }
+
+@Composable
+fun <T> FieldList(
+    label: String,
+    list: List<T>,
+    content: @Composable (T) -> Unit,
+) = SpacedColumn {
+    Text("$label:", fontWeight = FontWeight.Bold)
+
+    list.forEach {
+        content(it)
+    }
+}

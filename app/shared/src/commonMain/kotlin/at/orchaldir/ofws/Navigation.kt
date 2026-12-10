@@ -99,6 +99,7 @@ fun BasicNavigation() {
                             onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
                             { backStack.add(StatisticTypeNavRoute.Edit(details.type)) },
+                            { backStack.add(StatisticNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
