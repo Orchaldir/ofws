@@ -12,6 +12,8 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementScreen
+import at.orchaldir.ofws.ui.utils.ShowInt
+import at.orchaldir.ofws.ui.utils.ShowName
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
 
@@ -35,9 +37,9 @@ fun StatisticTypeScreen(
         onEdit,
     ) {
         listOf(
-            TableColumn("Name") { Text(it.name.text) },
+            TableColumn("Name") { ShowName(it.name) },
             TableColumn("Statistics") {
-                Text(statistics.count { statistic -> statistic.type == it.id }.toString())
+                ShowInt(statistics.count { statistic -> statistic.type == it.id })
             },
         )
     }

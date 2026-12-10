@@ -18,6 +18,7 @@ import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.FilteredElementScreen
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.SelectValues
+import at.orchaldir.ofws.ui.utils.ShowName
 import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
@@ -71,7 +72,7 @@ fun StatisticScreen(
     ) { statistics ->
 
         listOf(
-            TableColumn("Name") { Text(it.name.text) },
+            TableColumn("Name") { ShowName(it.name) },
             TableColumn("Type") { ElementLink(types, it.type, onTypeDetails) },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
             TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.base) },

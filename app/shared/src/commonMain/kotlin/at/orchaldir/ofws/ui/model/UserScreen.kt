@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.UserClient
 import at.orchaldir.ofws.ui.utils.ElementScreen
+import at.orchaldir.ofws.ui.utils.ShowName
 import at.orchaldir.ofws.utils.nameWithSpaces
 import com.mamon.tablekmp.model.TableColumn
 import io.ktor.client.*
@@ -23,7 +24,7 @@ fun UserScreen(
         onEdit,
     ) {
         listOf(
-            TableColumn("Name") { Text(it.name.text) },
+            TableColumn("Name") { ShowName(it.name) },
             TableColumn("Role") { Text(it.role.nameWithSpaces()) },
         )
     }

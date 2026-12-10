@@ -30,5 +30,5 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
         onClick(element)
     },
 ) {
-    Text(element.name().text)
+    ShowName(element.name())
 }
