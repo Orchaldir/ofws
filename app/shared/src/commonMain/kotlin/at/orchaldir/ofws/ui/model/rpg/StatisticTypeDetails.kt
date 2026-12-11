@@ -6,9 +6,7 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementDetails
-import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.FieldElementLinks
-import at.orchaldir.ofws.ui.utils.FieldList
 import io.ktor.client.*
 
 @Composable

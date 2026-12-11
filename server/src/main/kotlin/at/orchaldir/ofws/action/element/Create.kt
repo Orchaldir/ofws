@@ -22,6 +22,7 @@ fun reduceCreateElement(
             val type = state.getStatisticTypeStorage().getAnyOrThrow()
             Statistic(id, type.id)
         }
+
         is StatisticTypeId -> StatisticType(id)
         else -> error("Creating is not supported!")
     }

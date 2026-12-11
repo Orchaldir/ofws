@@ -1,11 +1,6 @@
 package at.orchaldir.ofws.model
 
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE_TYPE
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
+import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId

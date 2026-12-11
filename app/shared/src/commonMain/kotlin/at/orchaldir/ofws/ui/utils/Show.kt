@@ -1,7 +1,7 @@
 package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.utils.name.Name
 
 @Composable

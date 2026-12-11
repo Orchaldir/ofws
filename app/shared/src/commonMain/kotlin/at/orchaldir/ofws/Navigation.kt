@@ -11,19 +11,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
-import at.orchaldir.ofws.ui.model.rpg.StatisticDetails
-import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
-import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
-import at.orchaldir.ofws.ui.model.rpg.StatisticTypeDetails
-import at.orchaldir.ofws.ui.model.rpg.StatisticTypeEditor
-import at.orchaldir.ofws.ui.model.rpg.StatisticTypeScreen
+import at.orchaldir.ofws.ui.model.rpg.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
-import kotlinx.serialization.Serializable
 
 @Composable
 fun BasicNavigation() {
