@@ -5,4 +5,4 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 
 fun State.getStatisticsBasedOn(statistic: StatisticId) = getStatisticStorage()
     .getAll()
-    .filter { it.data.isBasedOn(statistic) }
+    .filter { it.base.isBasedOn(statistic) }

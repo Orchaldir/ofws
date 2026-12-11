@@ -2,72 +2,53 @@
  "version": 1,
  "elements": {
   "app_0": {
-   "id": "app_0"
-  },
-  "app_1": {
-   "id": "app_1",
-   "data": {
-    "#type": "Derived",
-    "base": {
-     "#type": "Division",
-     "dividend": {
-      "#type": "Fixed",
-      "default": 10
-     },
-     "divisor": {
-      "#type": "Fixed",
-      "default": 3
-     }
-    },
-    "unit": {
-     "#type": "Prefix",
-     "prefix": "dfsd"
-    }
+   "id": "app_0",
+   "type": "app_1",
+   "name": "Test 0",
+   "cost": {
+    "#type": "Fixed",
+    "cost": 6
    }
   },
   "app_2": {
    "id": "app_2",
-   "data": {
-    "#type": "Skill",
-    "base": {
-     "#type": "Sum",
-     "values": [
-      {
-       "#type": "Fixed",
-       "default": 10
-      },
-      {
-       "#type": "Fixed",
-       "default": 3
-      }
-     ]
-    },
-    "cost": {
-     "#type": "Fixed",
-     "cost": 3
-    }
+   "type": "app_0",
+   "base": {
+    "#type": "Sum",
+    "values": [
+     {
+      "#type": "Fixed",
+      "default": 10
+     },
+     {
+      "#type": "Fixed",
+      "default": 3
+     }
+    ]
+   },
+   "cost": {
+    "#type": "Fixed",
+    "cost": 3
    }
   },
   "app_3": {
    "id": "app_3",
-   "data": {
-    "#type": "Skill",
-    "base": {
-     "#type": "Product",
-     "values": [
-      {
-       "#type": "Fixed",
-       "default": 10
-      },
-      {
-       "#type": "Fixed",
-       "default": 3
-      }
-     ]
-    },
-    "cost": {
-     "#type": "GurpsSkill"
-    }
+   "type": "app_1",
+   "base": {
+    "#type": "Product",
+    "values": [
+     {
+      "#type": "Fixed",
+      "default": 10
+     },
+     {
+      "#type": "Fixed",
+      "default": 3
+     }
+    ]
+   },
+   "cost": {
+    "#type": "GurpsSkill"
    }
   }
  }

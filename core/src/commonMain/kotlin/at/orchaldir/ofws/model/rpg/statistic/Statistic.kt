@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.utils.UnitOfMeasurement
+import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.utils.DeleteResult
@@ -25,8 +27,11 @@ value class StatisticId(val identifier: String) : Id {
 @Serializable
 data class Statistic(
     val id: StatisticId,
+    val type: StatisticTypeId,
     val name: Name = Name.init(id),
-    val data: StatisticData = Attribute(),
+    val base: StatisticBasedValue = FixedNumber(0),
+    val cost: StatisticCost = UndefinedStatisticCost,
+    val unit: UnitOfMeasurement = Unitless,
 ) : Element<StatisticId> {
 
     override fun id() = id
@@ -38,7 +43,7 @@ data class Statistic(
     override fun validate(state: State) = validate(state, listOf(id))
 
     fun validate(state: State, usedIds: List<StatisticId>) {
-        data.baseValue().validate(state, usedIds)
+        base.validate(state, usedIds)
     }
 
 }

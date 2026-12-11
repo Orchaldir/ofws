@@ -4,7 +4,7 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.nameWithSpaces
@@ -41,8 +41,6 @@ fun <T> SelectValue(
     getName: (T) -> String,
     onValueChange: (T) -> Unit,
 ) {
-    var selectedIndex by remember { mutableStateOf(currentIndex) }
-
     SingleChoiceSegmentedButtonRow {
         values.forEachIndexed { index, value ->
             SegmentedButton(
@@ -51,10 +49,9 @@ fun <T> SelectValue(
                     count = values.size
                 ),
                 onClick = {
-                    selectedIndex = index
                     onValueChange(values[index])
                 },
-                selected = index == selectedIndex,
+                selected = index == currentIndex,
                 label = { Text(getName(value)) }
             )
         }

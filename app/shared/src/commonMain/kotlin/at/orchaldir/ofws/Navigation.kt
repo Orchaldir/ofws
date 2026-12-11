@@ -11,43 +11,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
-import at.orchaldir.ofws.ui.model.rpg.StatisticEditor
-import at.orchaldir.ofws.ui.model.rpg.StatisticScreen
+import at.orchaldir.ofws.ui.model.rpg.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
-import kotlinx.serialization.Serializable
-
-@Serializable
-sealed interface NavRoute
-
-@Serializable
-sealed interface StatisticNavRoute : NavRoute {
-    @Serializable
-    data object All : StatisticNavRoute
-
-    @Serializable
-    data class Edit(val statistic: Statistic) : StatisticNavRoute
-}
-
-@Serializable
-sealed interface UserNavRoute : NavRoute {
-    @Serializable
-    data object All : UserNavRoute
-
-    @Serializable
-    data class Edit(val user: User) : UserNavRoute
-}
 
 @Composable
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
+    val onBack: () -> Unit = { backStack.removeLast() }
     val httpClient = createHttpClient()
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
+        Pair(StatisticTypeNavRoute.All, "Statistic Types"),
         Pair(UserNavRoute.All, "Users"),
     )
 
@@ -77,14 +54,51 @@ fun BasicNavigation() {
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(
                             httpClient,
-                            { backStack.add(StatisticNavRoute.Edit(it)) }
+                            { backStack.add(StatisticNavRoute.Details(it)) },
+                            { backStack.add(StatisticNavRoute.Edit(it)) },
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
+                        )
+                    }
+                    entry<StatisticNavRoute.Details> { details ->
+                        StatisticDetails(
+                            httpClient,
+                            details.statistic,
+                            onBack,
+                            { backStack.add(StatisticNavRoute.All) },
+                            { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
                         StatisticEditor(
                             httpClient,
                             edit.statistic,
-                            { backStack.add(StatisticNavRoute.All) },
+                            onBack,
+                            { onBack() },
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.All> {
+                        StatisticTypeScreen(
+                            httpClient,
+                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
+                            { backStack.add(StatisticTypeNavRoute.Edit(it)) }
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.Details> { details ->
+                        StatisticTypeDetails(
+                            httpClient,
+                            details.type,
+                            onBack,
+                            { backStack.add(StatisticTypeNavRoute.All) },
+                            { backStack.add(StatisticTypeNavRoute.Edit(details.type)) },
+                            { backStack.add(StatisticNavRoute.Details(it)) },
+                        )
+                    }
+                    entry<StatisticTypeNavRoute.Edit> { edit ->
+                        StatisticTypeEditor(
+                            httpClient,
+                            edit.type,
+                            { backStack.add(StatisticTypeNavRoute.All) },
                         )
                     }
                     entry<UserNavRoute.All> {

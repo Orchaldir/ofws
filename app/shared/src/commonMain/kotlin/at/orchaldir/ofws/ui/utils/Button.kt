@@ -22,6 +22,17 @@ fun AddButton(
 }
 
 @Composable
+fun DeleteButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = OutlinedButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Text("Delete")
+}
+
+@Composable
 fun DeleteIconButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -33,6 +44,13 @@ fun DeleteIconButton(
 }
 
 @Composable
+fun BackButton(
+    onClick: () -> Unit,
+) = OutlinedButton(onClick = onClick) {
+    Text("Back")
+}
+
+@Composable
 fun CancelButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -41,6 +59,17 @@ fun CancelButton(
     onClick = onClick,
 ) {
     Text("Cancel")
+}
+
+@Composable
+fun EditButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = OutlinedButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Text("Edit")
 }
 
 @Composable

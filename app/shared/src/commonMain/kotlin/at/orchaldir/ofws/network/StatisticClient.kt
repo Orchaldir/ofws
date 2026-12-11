@@ -2,7 +2,7 @@ package at.orchaldir.ofws.network
 
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.routes.rpg.StatisticRoutes
+import at.orchaldir.ofws.routes.StatisticRoutes
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.resources.*

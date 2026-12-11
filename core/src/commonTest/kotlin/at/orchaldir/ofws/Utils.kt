@@ -1,5 +1,9 @@
 package at.orchaldir.ofws
 
+import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
+import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
@@ -14,3 +18,11 @@ fun assertIllegalArgument(message: String, block: () -> Unit) =
 
 fun assertIllegalState(message: String, block: () -> Unit) =
     assertFailMessage<IllegalStateException>(message, block)
+
+// create
+
+fun createStatistic(id: StatisticId, base: StatisticBasedValue) = Statistic(
+    id,
+    STATISTIC_TYPE_ID_0,
+    base = base,
+)

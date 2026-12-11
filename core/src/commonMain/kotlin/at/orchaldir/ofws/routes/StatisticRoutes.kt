@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.routes.rpg
+package at.orchaldir.ofws.routes
 
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId

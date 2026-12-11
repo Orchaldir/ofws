@@ -13,7 +13,7 @@ import at.orchaldir.ofws.utils.doNothing
 
 @Composable
 fun DisplayUnitOfMeasurement(
-    unit: UnitOfMeasurement?,
+    unit: UnitOfMeasurement,
     showUnitless: Boolean = true,
 ) {
     when (unit) {
@@ -22,8 +22,6 @@ fun DisplayUnitOfMeasurement(
         Unitless -> if (showUnitless) {
             Text("Unitless")
         }
-
-        null -> doNothing()
     }
 }
 

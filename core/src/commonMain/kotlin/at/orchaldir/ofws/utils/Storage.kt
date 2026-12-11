@@ -63,7 +63,13 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun update(updated: List<ELEMENT>) = copy(elements = elements + updated.associateBy { it.id() })
 
-    // getters
+    fun contains(id: ID) = elements.containsKey(id)
+
+    fun getSize() = elements.size
+
+    fun getType() = type
+
+    // get indices
 
     fun getIds() = elements.keys
 
@@ -83,6 +89,8 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
         return maxIndex + 1
     }
 
+    // get elements
+
     fun getAll() = elements.values
 
     fun getMap() = elements
@@ -92,10 +100,6 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun getAllExcept(id: ID?) = elements.values
         .filter { it.id() != id }
-
-    fun getSize() = elements.size
-
-    fun getType() = type
 
     fun get(id: ID) = elements[id]
 
@@ -107,6 +111,11 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
         null
     }
 
+    fun getAny() = elements.values.firstOrNull()
+
+    fun getAnyOrThrow() = elements.values.firstOrNull()
+        ?: throw IllegalArgumentException("No element of type $type available!")
+
     fun getOrThrow(id: ID, message: () -> String) =
         elements[id] ?: throw IllegalArgumentException(message())
 
@@ -114,7 +123,7 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun getOrThrow(ids: Collection<ID>) = ids.map { getOrThrow(it) }
 
-    fun contains(id: ID) = elements.containsKey(id)
+    // requires
 
     fun require(id: ID) {
         require(contains(id)) { "Requires unknown ${id.print()}!" }

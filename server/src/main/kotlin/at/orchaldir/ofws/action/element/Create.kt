@@ -4,6 +4,8 @@ import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.model.State
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.utils.Element
@@ -16,7 +18,12 @@ fun reduceCreateElement(
 ): Pair<State, List<Action>> {
     val element = when (id) {
         is UserId -> User(id)
-        is StatisticId -> Statistic(id)
+        is StatisticId -> {
+            val type = state.getStatisticTypeStorage().getAnyOrThrow()
+            Statistic(id, type.id)
+        }
+
+        is StatisticTypeId -> StatisticType(id)
         else -> error("Creating is not supported!")
     }
 
