@@ -2,6 +2,8 @@ package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getStatisticsBasedOn
+import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
@@ -27,7 +29,8 @@ data class StatisticType(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: ElementState) = DeleteResult(id)
+    override fun getUsage(state: ElementState) = ElementUsage(id)
+        .addElements(state.getStatisticsOfType(id))
 
     override fun validate(state: ServerState) = validate(state, listOf(id))
 

@@ -1,14 +1,14 @@
 package at.orchaldir.ofws.utils
 
 data class CannotDeleteException(
-    val result: DeleteResult,
+    val result: ElementUsage,
 ) : Exception("Cannot delete ${result.id.print()} because of ${result.countElements()} elements!")
 
-data class DeleteResult(
+data class ElementUsage(
     val id: Id,
     val elements: MutableMap<String, MutableSet<Id>> = mutableMapOf(),
 ) {
-    fun <ID : Id> addIds(ids: Collection<ID>): DeleteResult {
+    fun <ID : Id> addIds(ids: Collection<ID>): ElementUsage {
         val first = ids.firstOrNull() ?: return this
 
         elements.getOrPut(first.type()) {
@@ -23,7 +23,7 @@ data class DeleteResult(
     fun <ID : Id, ELEMENT : Element<ID>> addElements(elements: Collection<ELEMENT>) =
         addIds(elements.map { it.id() })
 
-    fun <ID : Id, ELEMENT : Element<ID>> addElement(element: ELEMENT?): DeleteResult {
+    fun <ID : Id, ELEMENT : Element<ID>> addElement(element: ELEMENT?): ElementUsage {
         if (element != null) {
             addId(element.id())
         }
@@ -31,7 +31,7 @@ data class DeleteResult(
         return this
     }
 
-    fun apply(function: (DeleteResult) -> Unit): DeleteResult {
+    fun apply(function: (ElementUsage) -> Unit): ElementUsage {
         function.invoke(this)
 
         return this
@@ -47,7 +47,7 @@ data class DeleteResult(
         return count
     }
 
-    fun validate() {
+    fun validateDeletable() {
         if (!canDelete()) {
             throw CannotDeleteException(this)
         }

@@ -20,7 +20,7 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> deleteElement(
     val storage = state.elements.getStorage<ID, ELEMENT>(id)
     val element = storage.getOrThrow(id)
 
-    element.canDelete(state.elements).validate()
+    element.getUsage(state.elements).validate()
 
     return noFollowUps(state.update { it.updateStorage(storage.remove(id)) })
 }

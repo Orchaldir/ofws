@@ -5,7 +5,7 @@ import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.STATISTIC_ID_1
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
 import at.orchaldir.ofws.model.ServerState
-import at.orchaldir.ofws.utils.DeleteResult
+import at.orchaldir.ofws.utils.ElementUsage
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
@@ -21,7 +21,7 @@ class StatisticDeleteTest {
 
     @Test
     fun `Can delete a unused statistic`() {
-        assertEquals(DeleteResult(STATISTIC_ID_0), statistic.canDelete(state))
+        assertEquals(ElementUsage(STATISTIC_ID_0), statistic.getUsage(state))
     }
 
     @Test
@@ -33,7 +33,7 @@ class StatisticDeleteTest {
     }
 
     private fun <ID : Id> failCanDelete(state: ServerState, statistic: Statistic, blockingId: ID) {
-        assertEquals(DeleteResult(STATISTIC_ID_0).addId(blockingId), statistic.canDelete(state))
+        assertEquals(ElementUsage(STATISTIC_ID_0).addId(blockingId), statistic.getUsage(state))
     }
 
 }

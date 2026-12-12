@@ -5,7 +5,7 @@ import at.orchaldir.ofws.model.utils.UnitOfMeasurement
 import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
-import at.orchaldir.ofws.utils.DeleteResult
+import at.orchaldir.ofws.utils.ElementUsage
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.ElementState
@@ -38,7 +38,7 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: ElementState) = DeleteResult(id)
+    override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getStatisticsBasedOn(id))
 
     override fun validate(state: ServerState) = validate(state, listOf(id))
