@@ -2,6 +2,7 @@ package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
@@ -21,7 +22,7 @@ fun <T> FieldList(
     label: String,
     list: List<T>,
     content: @Composable (T) -> Unit,
-) = SpacedColumn {
+) = SpacedColumn(horizontalAlignment = Alignment.Start) {
     Text("$label:", fontWeight = FontWeight.Bold)
 
     list.forEach {

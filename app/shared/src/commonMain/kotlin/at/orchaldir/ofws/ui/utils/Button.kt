@@ -13,6 +13,7 @@ import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
@@ -84,9 +85,9 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
             positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
             tooltip = {
                 RichTooltip(
-                    title = { Text("Cannot delete because ${element.name()} is used by:") }
+                    title = { Text("Cannot delete because it is used by:") }
                 ) {
-                    SpacedColumn {
+                    SpacedColumn(horizontalAlignment = Alignment.Start) {
                         usage.map.values.forEach { elements ->
                             val first = elements.first()
 
