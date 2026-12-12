@@ -5,6 +5,7 @@ import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.network.ElementClient
+import at.orchaldir.ofws.utils.ELEMENTS
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.ElementState
 import at.orchaldir.ofws.utils.Id
@@ -21,7 +22,11 @@ data class GuiState(
 
     fun elements() = elements
 
-    suspend fun update(vararg types: String) {
+    suspend fun updateAll() = update(ELEMENTS)
+
+    suspend fun update(vararg types: String) = update(types.toList())
+
+    suspend fun update(types: Collection<String>) {
         types.forEach {
             elements = updateElements(it, elements)
         }

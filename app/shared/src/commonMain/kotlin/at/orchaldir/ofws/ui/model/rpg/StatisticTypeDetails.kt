@@ -4,39 +4,37 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.FieldElementLinks
-import io.ktor.client.*
 
 @Composable
 fun StatisticTypeDetails(
     state: GuiState,
-    type: StatisticType,
+    old: StatisticType,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
     onStatisticDetails: (Statistic) -> Unit,
 ) {
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
-    var current by remember { mutableStateOf(type) }
+    var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(old.id)) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(old.id) {
         statistics = state.elements().getStatisticStorage().getList()
+        type = state.elements().getStatisticTypeStorage().getOrThrow(old.id)
     }
 
     ElementDetails(
         state,
         state.clients.statisticType,
-        current,
+        type,
         onBack = onBack,
         onDelete = onDelete,
         onEdit = onEdit
     ) {
         FieldElementLinks(
             "Statistics",
-            statistics.filter { it.type == current.id },
+            statistics.filter { it.type == old.id },
             onStatisticDetails,
         )
     }

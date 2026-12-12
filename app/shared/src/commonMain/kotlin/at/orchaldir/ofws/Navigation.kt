@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -22,13 +23,16 @@ import at.orchaldir.ofws.ui.utils.SpacedColumn
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
     val onBack: () -> Unit = { backStack.removeLast() }
-    val httpClient = createHttpClient()
     val state = GuiState(createHttpClient())
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
         Pair(UserNavRoute.All, "Users"),
     )
+
+    LaunchedEffect(Unit) {
+        state.updateAll()
+    }
 
     PermanentNavigationDrawer(
         drawerContent = {
