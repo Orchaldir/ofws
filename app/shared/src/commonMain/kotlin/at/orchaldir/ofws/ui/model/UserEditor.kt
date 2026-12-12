@@ -16,24 +16,19 @@ fun UserEditor(
     user: User,
     onBack: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     var role by remember { mutableStateOf(user.role) }
 
     ElementEditor(
+        state.clients.user,
         user,
         { name ->
-            scope.launch {
-                val newUser = User(
+            User(
                     user.id,
                     name,
                     role,
                 )
-
-                state.clients.user.update(newUser)
-
-                onBack()
-            }
         },
+        { onBack() },
         onBack,
     ) {
         SelectValue(

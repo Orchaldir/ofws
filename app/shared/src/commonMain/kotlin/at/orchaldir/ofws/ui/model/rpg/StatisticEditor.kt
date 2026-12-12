@@ -4,13 +4,9 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.model.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementEditor
 import at.orchaldir.ofws.ui.utils.SelectValue
-import io.ktor.client.*
-import kotlinx.coroutines.launch
 
 @Composable
 fun StatisticEditor(
@@ -19,7 +15,6 @@ fun StatisticEditor(
     onCancel: () -> Unit,
     onUpdate: (Statistic) -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     var others by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
     var type by remember { mutableStateOf(statistic.type) }
@@ -33,23 +28,19 @@ fun StatisticEditor(
     }
 
     ElementEditor(
+        state.clients.statistic,
         statistic,
         { name ->
-            scope.launch {
-                val newStatistic = Statistic(
-                    statistic.id,
-                    type,
-                    name,
-                    baseValue,
-                    cost,
-                    unit,
-                )
-
-                state.clients.statistic.update(newStatistic)
-
-                onUpdate(newStatistic)
-            }
+            Statistic(
+                statistic.id,
+                type,
+                name,
+                baseValue,
+                cost,
+                unit,
+            )
         },
+        onUpdate,
         onCancel,
     ) {
         SelectValue(types, type) {

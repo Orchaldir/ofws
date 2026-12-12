@@ -16,22 +16,16 @@ fun StatisticTypeEditor(
     type: StatisticType,
     onBack: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
-
     ElementEditor(
+        state.clients.statisticType,
         type,
         { name ->
-            scope.launch {
-                val newType = StatisticType(
+            StatisticType(
                     type.id,
                     name,
                 )
-
-                state.clients.statisticType.update(newType)
-
-                onBack()
-            }
         },
+        { onBack() },
         onBack,
     )
 }

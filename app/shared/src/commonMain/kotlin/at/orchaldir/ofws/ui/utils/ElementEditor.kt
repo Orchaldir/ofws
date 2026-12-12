@@ -8,17 +8,23 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
+import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
+    client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
-    onUpdate: (Name) -> Unit,
+    update: (Name) -> ELEMENT,
+    onUpdate: (ELEMENT) -> Unit,
     onCancel: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
+    val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(element.name()) }
 
     SpacedColumn(
@@ -36,7 +42,13 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
 
         SpacedRow {
             UpdateButton {
-                onUpdate(name)
+                val newElement = update(name)
+
+                scope.launch {
+                    client.update(newElement)
+                }
+
+                onUpdate(newElement)
             }
             CancelButton(onClick = onCancel)
         }
