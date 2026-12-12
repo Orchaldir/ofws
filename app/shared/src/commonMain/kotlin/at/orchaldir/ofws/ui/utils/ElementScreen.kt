@@ -61,7 +61,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
                     onEdit(statistic)
                 }
             }
-            DeleteIconButton(statistic.canDelete(state.elements())) {
+            DeleteIconButton(state, statistic) {
                 scope.launch {
                     client.delete(statistic)
                     update()

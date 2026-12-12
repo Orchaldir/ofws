@@ -9,6 +9,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.Id
 
 @Composable
 fun AddButton(
@@ -22,6 +25,16 @@ fun AddButton(
 }
 
 @Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
+    state: GuiState,
+    element: ELEMENT,
+    onClick: () -> Unit,
+) = DeleteButton(
+    element.canDelete(state.elements()),
+    onClick,
+)
+
+@Composable
 fun DeleteButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -31,6 +44,16 @@ fun DeleteButton(
 ) {
     Text("Delete")
 }
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteIconButton(
+    state: GuiState,
+    element: ELEMENT,
+    onClick: () -> Unit,
+) = DeleteIconButton(
+    element.canDelete(state.elements()),
+    onClick,
+)
 
 @Composable
 fun DeleteIconButton(
