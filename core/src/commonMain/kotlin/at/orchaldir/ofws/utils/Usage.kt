@@ -6,26 +6,23 @@ data class CannotDeleteException(
 
 data class ElementUsage(
     val id: Id,
-    val elements: MutableMap<String, MutableSet<Id>> = mutableMapOf(),
+    val map: MutableMap<String, MutableSet<Element<Id>>> = mutableMapOf(),
 ) {
-    fun <ID : Id> addIds(ids: Collection<ID>): ElementUsage {
-        val first = ids.firstOrNull() ?: return this
+    fun <ID : Id, ELEMENT : Element<ID>> addElements(elements: Collection<ELEMENT>): ElementUsage {
+        val first = elements.firstOrNull()?.id() ?: return this
 
-        elements.getOrPut(first.type()) {
-            mutableSetOf<ID>() as MutableSet<Id>
-        }.addAll(ids)
+        if (map.containsKey(first.type())) {
+            map[first.type()]?.addAll(elements as Collection<Element<Id>>)
+        } else {
+            map[first.type()] = elements as MutableSet<Element<Id>>
+        }
 
         return this
     }
 
-    fun <ID : Id> addId(id: ID) = addIds(setOf(id))
-
-    fun <ID : Id, ELEMENT : Element<ID>> addElements(elements: Collection<ELEMENT>) =
-        addIds(elements.map { it.id() })
-
-    fun <ID : Id, ELEMENT : Element<ID>> addElement(element: ELEMENT?): ElementUsage {
+    fun addElement(element: Element<Id>?): ElementUsage {
         if (element != null) {
-            addId(element.id())
+            addElements(setOf(element))
         }
 
         return this
@@ -40,7 +37,7 @@ data class ElementUsage(
     fun countElements(): Int {
         var count = 0
 
-        elements.forEach { (_, ids) ->
+        map.forEach { (_, ids) ->
             count += ids.size
         }
 
@@ -53,5 +50,5 @@ data class ElementUsage(
         }
     }
 
-    fun canDelete() = elements.isEmpty()
+    fun canDelete() = map.isEmpty()
 }

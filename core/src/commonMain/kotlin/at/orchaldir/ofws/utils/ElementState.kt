@@ -24,6 +24,8 @@ data class ElementState(
     fun getUserStorage() = getStorage<UserId, User>(USER)
 
     fun <ID : Id, ELEMENT : Element<ID>> getStorage(id: ID) = getStorage<ID, ELEMENT>(id.type())
+    fun <ID : Id, ELEMENT : Element<ID>> getOptionalStorage(id: ID?): Storage<ID, Element<ID>>? =
+        getStorage(id ?: return null)
 
     private fun <ID : Id, ELEMENT : Element<ID>> getStorage(type: String): Storage<ID, ELEMENT> {
         val storage = storageMap[type]

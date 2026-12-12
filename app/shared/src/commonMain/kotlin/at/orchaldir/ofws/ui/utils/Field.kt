@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 
@@ -27,6 +28,18 @@ fun <T> FieldList(
         content(it)
     }
 }
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> FieldElementLinks(
+    state: GuiState,
+    label: String,
+    ids: List<ID>,
+    onClick: (ID) -> Unit,
+) = FieldElementLinks(
+    label,
+    state.elements().getOptionalStorage<ID, ELEMENT>(ids.firstOrNull())?.get(ids) ?: emptyList(),
+    onClick,
+)
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> FieldElementLinks(

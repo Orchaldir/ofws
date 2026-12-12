@@ -6,7 +6,12 @@ import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.GuiState
@@ -29,10 +34,9 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
     state: GuiState,
     element: ELEMENT,
     onClick: () -> Unit,
-) = DeleteButton(
-    element.canDelete(state.elements()),
-    onClick,
-)
+) = DeleteTooltip(state, element) { enabled ->
+    DeleteButton(enabled, onClick)
+}
 
 @Composable
 fun DeleteButton(
@@ -50,10 +54,9 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteIconButton(
     state: GuiState,
     element: ELEMENT,
     onClick: () -> Unit,
-) = DeleteIconButton(
-    element.canDelete(state.elements()),
-    onClick,
-)
+) = DeleteTooltip(state, element) { enabled ->
+    DeleteIconButton(enabled, onClick)
+}
 
 @Composable
 fun DeleteIconButton(
@@ -64,6 +67,44 @@ fun DeleteIconButton(
     onClick = onClick,
 ) {
     Icon(painter = rememberVectorPainter(Icons.Rounded.Delete), "Delete")
+}
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
+    state: GuiState,
+    element: ELEMENT,
+    content: @Composable (Boolean) -> Unit,
+) {
+    val usage = element.getUsage(state.elements())
+
+    if (usage.canDelete()) {
+        content(true)
+    } else {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+            tooltip = {
+                RichTooltip(
+                    title = { Text("Cannot delete because ${element.name()} is used by:") }
+                ) {
+                    SpacedColumn {
+                        usage.map.values.forEach { elements ->
+                            val first = elements.first()
+
+                            FieldList(
+                                first.id().plural(),
+                                elements.toList(),
+                            ) {
+                                ShowName(it)
+                            }
+                        }
+                    }
+                }
+            },
+            state = rememberTooltipState()
+        ) {
+            content(false)
+        }
+    }
 }
 
 @Composable
