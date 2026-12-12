@@ -1,6 +1,9 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
@@ -20,21 +23,20 @@ data class StatisticTableConfig(
 
 @Composable
 fun StatisticScreen(
-    client: HttpClient,
+    state: GuiState,
     onDetails: (Statistic) -> Unit,
     onEdit: (Statistic) -> Unit,
     onTypeDetails: (StatisticType) -> Unit,
 ) {
-    val statisticClient = remember { StatisticClient(client) }
-    val typeClient = remember { StatisticTypeClient(client) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(Unit) {
-        types = typeClient.getAll()
+        state.update(setOf(STATISTIC_TYPE, STATISTIC_TYPE_TYPE))
+        types = state.elements().getStatisticTypeStorage().getList()
     }
 
     FilteredElementScreen(
-        statisticClient,
+        state.clients.statistic,
         onDetails,
         onEdit,
         StatisticTableConfig(types.map { it.id }.toSet()),

@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
@@ -22,6 +23,7 @@ fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
     val onBack: () -> Unit = { backStack.removeLast() }
     val httpClient = createHttpClient()
+    val state = GuiState(createHttpClient())
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
@@ -53,7 +55,7 @@ fun BasicNavigation() {
                 entryProvider = entryProvider {
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(
-                            httpClient,
+                            state,
                             { backStack.add(StatisticNavRoute.Details(it)) },
                             { backStack.add(StatisticNavRoute.Edit(it)) },
                             { backStack.add(StatisticTypeNavRoute.Details(it)) },

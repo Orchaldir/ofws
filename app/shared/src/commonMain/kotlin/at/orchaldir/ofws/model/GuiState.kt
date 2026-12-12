@@ -14,22 +14,22 @@ import io.ktor.client.*
 
 data class GuiState(
     val clients: Clients,
-    val elements: ElementState = ElementState(),
+    private var elements: ElementState = ElementState(),
 ) {
 
     constructor(client: HttpClient): this(Clients(client))
 
-    suspend fun update(types: Set<String>): GuiState {
-        var newElements = elements
+    fun elements() = elements
 
+    suspend fun update(types: Set<String>) {
         types.forEach {
-            newElements = updateElements(it, newElements)
+            update(it)
         }
-
-        return copy(elements = newElements)
     }
 
-    suspend fun update(type: String) = copy(elements = updateElements(type, elements))
+    suspend fun update(type: String) {
+        elements = updateElements(type, elements)
+    }
 
     private suspend fun updateElements(type: String, oldElements: ElementState): ElementState = when (type) {
         STATISTIC_TYPE -> updateElements(type, clients.statistic, oldElements)
