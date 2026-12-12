@@ -10,7 +10,7 @@ import at.orchaldir.ofws.utils.Id
 fun ShowInt(value: Int) = Text(value.toString())
 
 @Composable
-fun <ID : Id, ELEMENT : Element<ID>> ShowName(element: ELEMENT) =
+fun ShowName(element: Element<*>) =
     ShowName(element.name())
 
 @Composable

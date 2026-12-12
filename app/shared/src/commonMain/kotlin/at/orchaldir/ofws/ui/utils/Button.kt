@@ -91,7 +91,7 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
                             val first = elements.first()
 
                             FieldList(
-                                first.id().plural(),
+                                (first.id() as Id).plural(),
                                 elements.toList(),
                             ) {
                                 ShowName(it)

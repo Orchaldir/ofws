@@ -6,15 +6,15 @@ data class CannotDeleteException(
 
 data class ElementUsage(
     val id: Id,
-    val map: MutableMap<String, MutableSet<Element<Id>>> = mutableMapOf(),
+    val map: MutableMap<String, MutableSet<Element<*>>> = mutableMapOf(),
 ) {
     fun <ID : Id, ELEMENT : Element<ID>> addElements(elements: Collection<ELEMENT>): ElementUsage {
         val first = elements.firstOrNull()?.id() ?: return this
 
         if (map.containsKey(first.type())) {
-            map[first.type()]?.addAll(elements as Collection<Element<Id>>)
+            map[first.type()]?.addAll(elements as Collection<Element<*>>)
         } else {
-            map[first.type()] = elements as MutableSet<Element<Id>>
+            map[first.type()] = elements.toMutableSet()
         }
 
         return this
