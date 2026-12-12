@@ -42,7 +42,7 @@ sealed class StatisticBasedValue {
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
 
         is StatisticLookup -> {
-            val next = state.getStatisticStorage()
+            val next = state.storageState.getStatisticStorage()
                 .getOrThrow(statistic)
             val nextUsedIds = usedIds + statistic
 

@@ -28,7 +28,7 @@ data class User(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: State) = DeleteResult(id)
+    override fun canDelete(state: StorageState) = DeleteResult(id)
 
     override fun validate(state: State) = doNothing()
 

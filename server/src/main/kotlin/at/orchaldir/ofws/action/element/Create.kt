@@ -19,7 +19,7 @@ fun reduceCreateElement(
     val element = when (id) {
         is UserId -> User(id)
         is StatisticId -> {
-            val type = state.getStatisticTypeStorage().getAnyOrThrow()
+            val type = state.storageState.getStatisticTypeStorage().getAnyOrThrow()
             Statistic(id, type.id)
         }
 
@@ -34,7 +34,7 @@ private fun <ID : Id, ELEMENT : Element<ID>, Action> createElement(
     state: State,
     element: ELEMENT,
 ): Pair<State, List<Action>> {
-    val storage = state.getStorage<ID, ELEMENT>(element.id())
+    val storage = state.storageState.getStorage<ID, ELEMENT>(element.id())
 
-    return noFollowUps(state.updateStorage(storage.add(element)))
+    return noFollowUps(state.updateStorageState { it.updateStorage(storage.add(element)) })
 }

@@ -4,6 +4,8 @@ import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.user.USER_TYPE
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
+import at.orchaldir.ofws.utils.ELEMENTS
+import at.orchaldir.ofws.utils.StorageState
 import at.orchaldir.ofws.utils.loadStorage
 import at.orchaldir.ofws.utils.logger
 import at.orchaldir.ofws.utils.saveStorage
@@ -11,8 +13,12 @@ import at.orchaldir.ofws.utils.saveStorage
 fun loadState(path: String, modName: String): State {
     logger.info { "Load '$path'" }
 
+    val storageState = StorageState(
+        ELEMENTS.associateWith { loadStorageForType(path, modName, it) }
+    )
+
     return State(
-        ELEMENTS.associateWith { loadStorageForType(path, modName, it) },
+        storageState,
         path,
         modName
     )
@@ -28,7 +34,7 @@ fun loadStorageForType(path: String, origin: String, type: String) = when (type)
 fun State.save() {
     logger.info { "Save to $path" }
 
-    saveStorage(path, getStatisticStorage())
-    saveStorage(path, getStatisticTypeStorage())
-    saveStorage(path, getUserStorage())
+    saveStorage(path, storageState.getStatisticStorage())
+    saveStorage(path, storageState.getStatisticTypeStorage())
+    saveStorage(path, storageState.getUserStorage())
 }

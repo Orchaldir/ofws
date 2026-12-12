@@ -17,10 +17,10 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> deleteElement(
     state: State,
     id: ID,
 ): Pair<State, List<Action>> {
-    val storage = state.getStorage<ID, ELEMENT>(id)
+    val storage = state.storageState.getStorage<ID, ELEMENT>(id)
     val element = storage.getOrThrow(id)
 
-    element.canDelete(state).validate()
+    element.canDelete(state.storageState).validate()
 
-    return noFollowUps(state.updateStorage(storage.remove(id)))
+    return noFollowUps(state.updateStorageState { it.updateStorage(storage.remove(id)) })
 }

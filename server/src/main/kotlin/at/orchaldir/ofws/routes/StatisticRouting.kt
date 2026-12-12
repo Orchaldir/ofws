@@ -15,15 +15,15 @@ import io.ktor.server.routing.routing
 fun Application.configureStatisticRouting(store: Store<Action, State>) {
     routing {
         get<StatisticRoutes.Create> {
-            handleNewElement(store, store.getState().getStatisticStorage(), ::StatisticId)
+            handleNewElement(store, store.getState().storageState.getStatisticStorage(), ::StatisticId)
         }
         get<StatisticRoutes.GetAll> {
             val state = store.getState()
 
-            call.respond(state.getStatisticStorage().getAll())
+            call.respond(state.storageState.getStatisticStorage().getAll())
         }
         get<StatisticRoutes.Get> { details ->
-            handleGetElement(store.getState().getStatisticStorage(), details.id)
+            handleGetElement(store.getState().storageState.getStatisticStorage(), details.id)
         }
         get<StatisticRoutes.Delete> { delete ->
             handleDeleteElement(store, delete.id)

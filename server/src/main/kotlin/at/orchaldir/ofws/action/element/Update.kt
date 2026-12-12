@@ -24,11 +24,11 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> updateElement(
     state: State,
     element: ELEMENT,
 ): Pair<State, List<Action>> {
-    val storage = state.getStorage<ID, ELEMENT>(element.id())
+    val storage = state.storageState.getStorage<ID, ELEMENT>(element.id())
 
     storage.require(element.id())
     element.validate(state)
 
-    return noFollowUps(state.updateStorage(storage.update(element)))
+    return noFollowUps(state.updateStorageState { it.updateStorage(storage.update(element)) })
 }
 
