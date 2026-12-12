@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
@@ -13,13 +14,11 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun StatisticEditor(
-    client: HttpClient,
+    state: GuiState,
     statistic: Statistic,
     onCancel: () -> Unit,
     onUpdate: (Statistic) -> Unit,
 ) {
-    val statisticClient = StatisticClient(client)
-    val typeClient = StatisticTypeClient(client)
     val scope = rememberCoroutineScope()
     var others by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
@@ -29,10 +28,8 @@ fun StatisticEditor(
     var unit by remember { mutableStateOf(statistic.unit) }
 
     LaunchedEffect(statistic.id) {
-        val statistics = statisticClient.getAll()
-
-        others = statistics.filter { it.id != statistic.id }
-        types = typeClient.getAll()
+        others = state.elements().getStatisticStorage().getAllExcept(statistic)
+        types = state.elements().getStatisticTypeStorage().getList()
     }
 
     ElementEditor(
@@ -48,7 +45,7 @@ fun StatisticEditor(
                     unit,
                 )
 
-                statisticClient.update(newStatistic)
+                state.clients.statistic.update(newStatistic)
 
                 onUpdate(newStatistic)
             }
