@@ -22,12 +22,10 @@ fun StatisticDetails(
     onTypeDetails: (StatisticType) -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(old.id)) }
-    var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(old.id) {
         state.update(STATISTIC, STATISTIC_TYPE)
         statistic = state.elements().getStatisticStorage().getOrThrow(old.id)
-        types = state.elements().getStatisticTypeStorage().getList()
     }
 
     ElementDetails(
@@ -39,7 +37,7 @@ fun StatisticDetails(
         onEdit = onEdit
     ) {
         Field("Type") {
-            ElementLink(types, statistic.type, onTypeDetails)
+            ElementLink(state, statistic.type, onTypeDetails)
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(state, statistic.base)
@@ -47,7 +45,7 @@ fun StatisticDetails(
         Field("Cost") {
             DisplayStatisticCost(statistic.cost)
         }
-        Field("Cost") {
+        Field("Unit") {
             DisplayUnitOfMeasurement(statistic.unit)
         }
     }
