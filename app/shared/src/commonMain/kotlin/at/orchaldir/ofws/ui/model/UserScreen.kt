@@ -19,10 +19,6 @@ fun UserScreen(
     state: GuiState,
     onEdit: (UserId) -> Unit,
 ) {
-    LaunchedEffect(Unit) {
-        state.update(USER)
-    }
-
     ElementScreen(
         state,
         state.clients.user,

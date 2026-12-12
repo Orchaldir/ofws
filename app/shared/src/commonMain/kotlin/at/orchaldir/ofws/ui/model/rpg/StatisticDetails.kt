@@ -25,7 +25,6 @@ fun StatisticDetails(
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
     LaunchedEffect(id) {
-        state.update(STATISTIC, STATISTIC_TYPE)
         statistic = state.elements().getStatisticStorage().getOrThrow(id)
     }
 

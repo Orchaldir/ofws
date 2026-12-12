@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
     update: (Name) -> ELEMENT,
@@ -46,6 +47,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
 
                 scope.launch {
                     client.update(newElement)
+                    state.update(newElement)
                 }
 
                 onUpdate(newElement)

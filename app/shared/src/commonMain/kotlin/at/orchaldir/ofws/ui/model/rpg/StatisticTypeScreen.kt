@@ -24,7 +24,6 @@ fun StatisticTypeScreen(
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
 
     LaunchedEffect(Unit) {
-        state.update(STATISTIC, STATISTIC_TYPE)
         statistics = state.elements().getStatisticStorage().getList()
     }
 

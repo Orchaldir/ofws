@@ -24,8 +24,6 @@ fun StatisticTypeDetails(
     var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
 
     LaunchedEffect(id) {
-        state.update(STATISTIC, STATISTIC_TYPE)
-
         statistics = state.elements().getStatisticStorage().getList()
         type = state.elements().getStatisticTypeStorage().getOrThrow(id)
     }

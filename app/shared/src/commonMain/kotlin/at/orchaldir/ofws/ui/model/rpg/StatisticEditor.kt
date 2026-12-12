@@ -50,6 +50,7 @@ private fun StatisticEditor(
     }
 
     ElementEditor(
+        state,
         state.clients.statistic,
         statistic,
         { name ->

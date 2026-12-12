@@ -39,6 +39,7 @@ private fun UserEditor(
     var role by remember { mutableStateOf(user.role) }
 
     ElementEditor(
+        state,
         state.clients.user,
         user,
         { name ->

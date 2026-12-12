@@ -30,6 +30,7 @@ fun StatisticTypeEditor(
     }
 
     ElementEditor(
+        state,
         state.clients.statisticType,
         type,
         { name ->
