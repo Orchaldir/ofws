@@ -13,7 +13,7 @@ import at.orchaldir.ofws.utils.createIdentifier
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val STATISTIC_TYPE = "Statistic"
+const val STATISTIC = "Statistic"
 
 @JvmInline
 @Serializable
@@ -21,7 +21,7 @@ value class StatisticId(val identifier: String) : Id {
 
     constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
 
-    override fun type() = STATISTIC_TYPE
+    override fun type() = STATISTIC
     override fun identifier() = identifier
 }
 

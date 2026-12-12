@@ -1,10 +1,10 @@
 package at.orchaldir.ofws.routes
 
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE_TYPE
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import io.ktor.resources.*
 
-@Resource("/$STATISTIC_TYPE_TYPE")
+@Resource("/$STATISTIC_TYPE")
 class StatisticTypeRoutes {
     @Resource("create")
     class Create(val parent: StatisticTypeRoutes = StatisticTypeRoutes())

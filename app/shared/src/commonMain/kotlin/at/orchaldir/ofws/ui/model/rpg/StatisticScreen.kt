@@ -2,19 +2,16 @@ package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.utils.SortStatistic
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
-import io.ktor.client.*
 
 data class StatisticTableConfig(
     val displayedTypes: Set<StatisticTypeId>,
@@ -31,7 +28,7 @@ fun StatisticScreen(
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(Unit) {
-        state.update(setOf(STATISTIC_TYPE, STATISTIC_TYPE_TYPE))
+        state.update(setOf(STATISTIC, STATISTIC_TYPE))
         types = state.elements().getStatisticTypeStorage().getList()
     }
 

@@ -1,10 +1,10 @@
 package at.orchaldir.ofws.routes
 
-import at.orchaldir.ofws.model.user.USER_TYPE
+import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.model.user.UserId
 import io.ktor.resources.*
 
-@Resource("/$USER_TYPE")
+@Resource("/$USER")
 class UserRoutes {
 
     @Resource("create")

@@ -6,7 +6,7 @@ import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val USER_TYPE = "User"
+const val USER = "User"
 
 @JvmInline
 @Serializable
@@ -14,7 +14,7 @@ value class UserId(val identifier: String) : Id {
 
     constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
 
-    override fun type() = USER_TYPE
+    override fun type() = USER
     override fun identifier() = identifier
 }
 
