@@ -3,12 +3,10 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
@@ -26,19 +24,22 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
     content: @Composable () -> Unit = { },
 ) {
     val scope = rememberCoroutineScope()
+    val usage = element.getUsage(state.elements())
 
     SpacedColumn(
         Modifier
             .padding(20.dp)
             .verticalScroll(rememberScrollState()),
     ) {
-        Text("${element.id().type()} ${element.name().text}", fontSize = 20.sp)
+        Header1("${element.id().type()} ${element.name().text}")
 
         content()
 
+        ShowUsageWithHeader(usage)
+
         SpacedRow {
             EditButton(true, onEdit)
-            DeleteButton(state, element) {
+            DeleteButton(usage) {
                 scope.launch {
                     client.delete(element)
                     onDelete()

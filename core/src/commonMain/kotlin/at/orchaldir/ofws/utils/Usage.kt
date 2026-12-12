@@ -51,4 +51,6 @@ data class ElementUsage(
     }
 
     fun canDelete() = map.isEmpty()
+
+    fun isEmpty() = map.isEmpty()
 }

@@ -35,7 +35,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
             .verticalScroll(rememberScrollState()),
         Alignment.Start,
     ) {
-        Text("Edit ${name.text}", fontSize = 20.sp)
+        Header1("Edit ${name.text}")
 
         SelectName(name) {
             name = it

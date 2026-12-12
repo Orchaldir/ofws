@@ -6,6 +6,17 @@ import at.orchaldir.ofws.utils.ElementUsage
 import at.orchaldir.ofws.utils.Id
 
 @Composable
+fun ShowUsageWithHeader(usage: ElementUsage) {
+    if (usage.isEmpty()) {
+        return
+    }
+
+    Header2("Usage")
+
+    ShowUsage(usage)
+}
+
+@Composable
 fun ShowUsage(usage: ElementUsage) = SpacedColumn(spacedBy = 20.dp) {
     usage.map.values.forEach { elements ->
         val first = elements.first()

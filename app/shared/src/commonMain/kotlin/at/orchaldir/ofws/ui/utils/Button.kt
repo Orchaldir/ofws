@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.ElementUsage
 import at.orchaldir.ofws.utils.Id
 
 @Composable
@@ -37,6 +38,14 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
     element: ELEMENT,
     onClick: () -> Unit,
 ) = DeleteTooltip(state, element) { enabled ->
+    DeleteButton(enabled, onClick)
+}
+
+@Composable
+fun DeleteButton(
+    usage: ElementUsage,
+    onClick: () -> Unit,
+) = DeleteTooltip(usage) { enabled ->
     DeleteButton(enabled, onClick)
 }
 
@@ -76,9 +85,16 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
     state: GuiState,
     element: ELEMENT,
     content: @Composable (Boolean) -> Unit,
-) {
-    val usage = element.getUsage(state.elements())
+) = DeleteTooltip(
+    element.getUsage(state.elements()),
+    content,
+)
 
+@Composable
+fun DeleteTooltip(
+    usage: ElementUsage,
+    content: @Composable (Boolean) -> Unit,
+) {
     if (usage.canDelete()) {
         content(true)
     } else {
