@@ -5,36 +5,35 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.Field
-import io.ktor.client.*
 
 @Composable
 fun StatisticDetails(
     state: GuiState,
-    statistic: Statistic,
+    old: Statistic,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
     onTypeDetails: (StatisticType) -> Unit,
 ) {
-    var current by remember { mutableStateOf(statistic) }
+    var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(old.id)) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
-    LaunchedEffect(statistic.id) {
+    LaunchedEffect(old.id) {
         state.update(STATISTIC, STATISTIC_TYPE)
+        statistic = state.elements().getStatisticStorage().getOrThrow(old.id)
         types = state.elements().getStatisticTypeStorage().getList()
     }
 
     ElementDetails(
         state,
         state.clients.statistic,
-        current,
+        statistic,
         onBack = onBack,
         onDelete = onDelete,
         onEdit = onEdit
