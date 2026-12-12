@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.GuiState
@@ -30,6 +31,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
         Modifier
             .padding(20.dp)
             .verticalScroll(rememberScrollState()),
+        Alignment.Start,
     ) {
         Header1("${element.id().type()} ${element.name().text}")
 

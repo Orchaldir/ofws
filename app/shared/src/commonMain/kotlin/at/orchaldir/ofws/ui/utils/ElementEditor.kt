@@ -33,7 +33,6 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
         Modifier
             .padding(20.dp)
             .verticalScroll(rememberScrollState()),
-        Alignment.Start,
     ) {
         Header1("Edit ${name.text}")
 
