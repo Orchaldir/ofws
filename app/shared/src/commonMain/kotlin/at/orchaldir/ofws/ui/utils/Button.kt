@@ -88,18 +88,7 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }
                 ) {
-                    SpacedColumn(spacedBy = 20.dp) {
-                        usage.map.values.forEach { elements ->
-                            val first = elements.first()
-
-                            FieldList(
-                                (first.id() as Id).plural(),
-                                elements.toList(),
-                            ) {
-                                ShowName(it)
-                            }
-                        }
-                    }
+                    ShowUsage(usage)
                 }
             },
             state = rememberTooltipState()

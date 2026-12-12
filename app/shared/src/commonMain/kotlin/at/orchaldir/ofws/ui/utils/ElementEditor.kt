@@ -5,6 +5,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,6 +33,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
         Modifier
             .padding(20.dp)
             .verticalScroll(rememberScrollState()),
+        Alignment.Start,
     ) {
         Text("Edit ${name.text}", fontSize = 20.sp)
 
