@@ -88,7 +88,7 @@ fun BasicNavigation() {
                     }
                     entry<StatisticTypeNavRoute.Details> { details ->
                         StatisticTypeDetails(
-                            httpClient,
+                            state,
                             details.type,
                             onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
