@@ -98,7 +98,7 @@ fun BasicNavigation() {
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
                         StatisticTypeEditor(
-                            httpClient,
+                            state,
                             edit.type,
                             { backStack.add(StatisticTypeNavRoute.All) },
                         )
@@ -111,7 +111,7 @@ fun BasicNavigation() {
                     }
                     entry<UserNavRoute.Edit> { edit ->
                         UserEditor(
-                            httpClient,
+                            state,
                             edit.user,
                             { backStack.add(UserNavRoute.All) },
                         )

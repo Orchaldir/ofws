@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementEditor
@@ -11,11 +12,10 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun StatisticTypeEditor(
-    client: HttpClient,
+    state: GuiState,
     type: StatisticType,
     onBack: () -> Unit,
 ) {
-    val typeClient = remember { StatisticTypeClient(client) }
     val scope = rememberCoroutineScope()
 
     ElementEditor(
@@ -27,7 +27,7 @@ fun StatisticTypeEditor(
                     name,
                 )
 
-                typeClient.update(newType)
+                state.clients.statisticType.update(newType)
 
                 onBack()
             }
