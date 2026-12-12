@@ -26,7 +26,10 @@ fun <T> FieldList(
     Text("$label:", fontWeight = FontWeight.Bold)
 
     list.forEach {
-        content(it)
+        SpacedRow {
+            Text(text = "\u2022 \t\t")
+            content(it)
+        }
     }
 }
 
