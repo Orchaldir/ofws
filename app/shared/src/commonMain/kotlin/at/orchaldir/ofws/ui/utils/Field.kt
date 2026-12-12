@@ -32,7 +32,7 @@ fun <T> FieldList(
 fun <ID : Id, ELEMENT : Element<ID>> FieldElementLinks(
     label: String,
     elements: List<ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
 ) = FieldList(label, elements) {
     ElementLink(it, onClick)
 }

@@ -6,6 +6,7 @@ import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.network.StatisticClient
 import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.utils.ElementScreen
@@ -17,8 +18,8 @@ import io.ktor.client.*
 @Composable
 fun StatisticTypeScreen(
     state: GuiState,
-    onDetails: (StatisticType) -> Unit,
-    onEdit: (StatisticType) -> Unit,
+    onDetails: (StatisticTypeId) -> Unit,
+    onEdit: (StatisticTypeId) -> Unit,
 ) {
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
 

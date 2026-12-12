@@ -11,7 +11,7 @@ import at.orchaldir.ofws.utils.Id
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     elements: List<ELEMENT>,
     id: ID,
-    onClick: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
 ) {
     val element = elements.find { it.id() == id }
 
@@ -26,7 +26,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     state: GuiState,
     id: ID,
-    onClick: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
 ) = ElementLink(
     state.elements().getStorage<ID, ELEMENT>(id).getOrThrow(id),
     onClick,
@@ -35,10 +35,10 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     element: ELEMENT,
-    onClick: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
 ) = OutlinedButton(
     onClick = {
-        onClick(element)
+        onClick(element.id())
     },
 ) {
     ShowName(element)

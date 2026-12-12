@@ -1,8 +1,11 @@
 package at.orchaldir.ofws
 
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.User
+import at.orchaldir.ofws.model.user.UserId
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -14,10 +17,10 @@ sealed interface StatisticNavRoute : NavRoute {
     data object All : StatisticNavRoute
 
     @Serializable
-    data class Details(val statistic: Statistic) : StatisticNavRoute
+    data class Details(val id: StatisticId) : StatisticNavRoute
 
     @Serializable
-    data class Edit(val statistic: Statistic) : StatisticNavRoute
+    data class Edit(val id: StatisticId) : StatisticNavRoute
 }
 
 @Serializable
@@ -26,10 +29,10 @@ sealed interface StatisticTypeNavRoute : NavRoute {
     data object All : StatisticTypeNavRoute
 
     @Serializable
-    data class Details(val type: StatisticType) : StatisticNavRoute
+    data class Details(val id: StatisticTypeId) : StatisticNavRoute
 
     @Serializable
-    data class Edit(val type: StatisticType) : StatisticTypeNavRoute
+    data class Edit(val id: StatisticTypeId) : StatisticTypeNavRoute
 }
 
 @Serializable
@@ -38,5 +41,5 @@ sealed interface UserNavRoute : NavRoute {
     data object All : UserNavRoute
 
     @Serializable
-    data class Edit(val user: User) : UserNavRoute
+    data class Edit(val id: UserId) : UserNavRoute
 }

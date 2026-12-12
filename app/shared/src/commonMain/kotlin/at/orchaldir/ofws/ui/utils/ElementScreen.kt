@@ -21,8 +21,8 @@ import kotlinx.coroutines.launch
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     state: GuiState,
     client: ElementClient<ID, ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
-    onEdit: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
+    onEdit: (ID) -> Unit,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) = FilteredElementScreen(
     state,
@@ -39,8 +39,8 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
 fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
     state: GuiState,
     client: ElementClient<ID, ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
-    onEdit: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
+    onEdit: (ID) -> Unit,
     filterConfig: FC,
     filter: (FC, List<ELEMENT>) -> List<ELEMENT>,
     filterUI: @Composable (FC, (FC) -> Unit) -> Unit,
@@ -58,7 +58,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
         Row {
             EditIconButton {
                 scope.launch {
-                    onEdit(element)
+                    onEdit(element.id())
                 }
             }
             DeleteIconButton(state, element) {
@@ -100,7 +100,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
             colors = TableColors(
                 headerContainerColor = Color.Gray,
             ),
-            onItemClicked = onClick,
+            onItemClicked = { onClick(it.id()) },
         )
     }
 }

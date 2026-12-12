@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementLink
@@ -15,17 +16,17 @@ import at.orchaldir.ofws.ui.utils.Field
 @Composable
 fun StatisticDetails(
     state: GuiState,
-    old: Statistic,
+    id: StatisticId,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
-    onTypeDetails: (StatisticType) -> Unit,
+    onTypeDetails: (StatisticTypeId) -> Unit,
 ) {
-    var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(old.id)) }
+    var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
-    LaunchedEffect(old.id) {
+    LaunchedEffect(id) {
         state.update(STATISTIC, STATISTIC_TYPE)
-        statistic = state.elements().getStatisticStorage().getOrThrow(old.id)
+        statistic = state.elements().getStatisticStorage().getOrThrow(id)
     }
 
     ElementDetails(

@@ -68,17 +68,17 @@ fun BasicNavigation() {
                     entry<StatisticNavRoute.Details> { details ->
                         StatisticDetails(
                             state,
-                            details.statistic,
+                            details.id,
                             onBack,
                             { backStack.add(StatisticNavRoute.All) },
-                            { backStack.add(StatisticNavRoute.Edit(details.statistic)) },
+                            { backStack.add(StatisticNavRoute.Edit(details.id)) },
                             { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
                         StatisticEditor(
                             state,
-                            edit.statistic,
+                            edit.id,
                             onBack,
                             { onBack() },
                         )
@@ -93,17 +93,17 @@ fun BasicNavigation() {
                     entry<StatisticTypeNavRoute.Details> { details ->
                         StatisticTypeDetails(
                             state,
-                            details.type,
+                            details.id,
                             onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
-                            { backStack.add(StatisticTypeNavRoute.Edit(details.type)) },
+                            { backStack.add(StatisticTypeNavRoute.Edit(details.id)) },
                             { backStack.add(StatisticNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
                         StatisticTypeEditor(
                             state,
-                            edit.type,
+                            edit.id,
                             onBack,
                         )
                     }
@@ -116,7 +116,7 @@ fun BasicNavigation() {
                     entry<UserNavRoute.Edit> { edit ->
                         UserEditor(
                             state,
-                            edit.user,
+                            edit.id,
                             { backStack.add(UserNavRoute.All) },
                         )
                     }
