@@ -9,6 +9,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -16,6 +17,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
     onBack: () -> Unit,
@@ -36,7 +38,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
 
         SpacedRow {
             EditButton(true, onEdit)
-            DeleteButton(true) {
+            DeleteButton(state, element) {
                 scope.launch {
                     client.delete(element)
                     onDelete()

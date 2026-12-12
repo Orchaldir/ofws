@@ -54,16 +54,16 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
         elements = client.getAll()
         filteredElements = filter(currentFilterConfig, elements)
     }
-    val actionsColumn = TableColumn<ELEMENT>("Actions") { statistic ->
+    val actionsColumn = TableColumn<ELEMENT>("Actions") { element ->
         Row {
             EditIconButton {
                 scope.launch {
-                    onEdit(statistic)
+                    onEdit(element)
                 }
             }
-            DeleteIconButton(state, statistic) {
+            DeleteIconButton(state, element) {
                 scope.launch {
-                    client.delete(statistic)
+                    client.delete(element)
                     update()
                 }
             }

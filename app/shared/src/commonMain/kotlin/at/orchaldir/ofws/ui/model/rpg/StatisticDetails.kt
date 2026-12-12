@@ -32,6 +32,7 @@ fun StatisticDetails(
     }
 
     ElementDetails(
+        state,
         state.clients.statistic,
         current,
         onBack = onBack,
