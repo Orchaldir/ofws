@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
@@ -29,8 +29,8 @@ data class StatisticType(
 
     override fun canDelete(state: ElementState) = DeleteResult(id)
 
-    override fun validate(state: State) = validate(state, listOf(id))
+    override fun validate(state: ServerState) = validate(state, listOf(id))
 
-    fun validate(state: State, usedIds: List<StatisticTypeId>) = doNothing()
+    fun validate(state: ServerState, usedIds: List<StatisticTypeId>) = doNothing()
 
 }

@@ -3,7 +3,7 @@ package at.orchaldir.ofws.action.element
 import at.orchaldir.ofws.action.REDUCER
 import at.orchaldir.ofws.action.UpdateAction
 import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.USER_ID_0
 import at.orchaldir.ofws.model.USER_ID_UNKNOWN
 import at.orchaldir.ofws.model.user.User
@@ -14,7 +14,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class UpdateTest {
-    private val state = State(Storage(User(USER_ID_0)))
+    private val state = ServerState(Storage(User(USER_ID_0)))
 
     @Test
     fun `Can update an existing element`() {

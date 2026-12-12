@@ -2,7 +2,7 @@ package at.orchaldir.ofws.action.element
 
 import at.orchaldir.ofws.action.CreateAction
 import at.orchaldir.ofws.action.REDUCER
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.USER_ID_0
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.utils.Storage
@@ -13,7 +13,7 @@ class CreateTest {
 
     @Test
     fun `Create an element with the correct id`() {
-        val actual = REDUCER.invoke(State(), CreateAction(USER_ID_0)).first.getUserStorage()
+        val actual = REDUCER.invoke(ServerState(), CreateAction(USER_ID_0)).first.getUserStorage()
 
         assertEquals(Storage(User(USER_ID_0)), actual)
     }

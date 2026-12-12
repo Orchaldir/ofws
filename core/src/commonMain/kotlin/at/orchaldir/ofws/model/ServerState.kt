@@ -15,7 +15,7 @@ import at.orchaldir.ofws.utils.ElementState
 const val DEFAULT_PATH = "data/current"
 const val DEFAULT_MOD_NAME = "unknown"
 
-data class State(
+data class ServerState(
     val elements: ElementState = ElementState(),
     val path: String = DEFAULT_PATH,
     val modName: String = DEFAULT_MOD_NAME,

@@ -1,7 +1,7 @@
 package at.orchaldir.ofws.routes
 
 import at.orchaldir.ofws.action.Action
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.utils.redux.Store
@@ -12,7 +12,7 @@ import io.ktor.server.resources.post
 import io.ktor.server.response.*
 import io.ktor.server.routing.routing
 
-fun Application.configureUserRouting(store: Store<Action, State>) {
+fun Application.configureUserRouting(store: Store<Action, ServerState>) {
     routing {
         get<UserRoutes.Create> {
             handleNewElement(store, store.getState().elements.getUserStorage(), ::UserId)

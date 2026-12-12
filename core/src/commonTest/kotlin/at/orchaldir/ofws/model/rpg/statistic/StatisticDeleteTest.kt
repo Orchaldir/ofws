@@ -4,7 +4,7 @@ import at.orchaldir.ofws.createStatistic
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.STATISTIC_ID_1
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.utils.DeleteResult
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.Storage
@@ -13,7 +13,7 @@ import kotlin.test.assertEquals
 
 class StatisticDeleteTest {
     private val statistic = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
-    private val state = State(
+    private val state = ServerState(
         listOf(
             Storage(statistic),
         )
@@ -32,7 +32,7 @@ class StatisticDeleteTest {
         failCanDelete(newState, statistic, STATISTIC_ID_1)
     }
 
-    private fun <ID : Id> failCanDelete(state: State, statistic: Statistic, blockingId: ID) {
+    private fun <ID : Id> failCanDelete(state: ServerState, statistic: Statistic, blockingId: ID) {
         assertEquals(DeleteResult(STATISTIC_ID_0).addId(blockingId), statistic.canDelete(state))
     }
 

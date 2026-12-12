@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.UnitOfMeasurement
 import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.model.utils.name.Name
@@ -41,9 +41,9 @@ data class Statistic(
     override fun canDelete(state: ElementState) = DeleteResult(id)
         .addElements(state.getStatisticsBasedOn(id))
 
-    override fun validate(state: State) = validate(state, listOf(id))
+    override fun validate(state: ServerState) = validate(state, listOf(id))
 
-    fun validate(state: State, usedIds: List<StatisticId>) {
+    fun validate(state: ServerState, usedIds: List<StatisticId>) {
         base.validate(state, usedIds)
     }
 

@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -32,7 +32,7 @@ sealed class StatisticBasedValue {
         is SumOfValues -> values.any { it.isBasedOn(other) }
     }
 
-    fun validate(state: State, usedIds: List<StatisticId>): Unit = when (this) {
+    fun validate(state: ServerState, usedIds: List<StatisticId>): Unit = when (this) {
         is DivisionOfValues -> {
             dividend.validate(state, usedIds)
             divisor.validate(state, usedIds)
@@ -61,7 +61,7 @@ sealed class StatisticBasedValue {
 
 private fun validateListOfValues(
     text: String,
-    state: State,
+    state: ServerState,
     values: List<StatisticBasedValue>,
     usedIds: List<StatisticId>,
 ) {

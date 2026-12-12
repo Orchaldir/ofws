@@ -10,14 +10,14 @@ import at.orchaldir.ofws.utils.loadStorage
 import at.orchaldir.ofws.utils.logger
 import at.orchaldir.ofws.utils.saveStorage
 
-fun loadState(path: String, modName: String): State {
+fun loadState(path: String, modName: String): ServerState {
     logger.info { "Load '$path'" }
 
     val elements = ElementState(
         ELEMENTS.associateWith { loadStorageForType(path, modName, it) }
     )
 
-    return State(elements, path, modName)
+    return ServerState(elements, path, modName)
 }
 
 fun loadStorageForType(path: String, origin: String, type: String) = when (type) {
@@ -27,7 +27,7 @@ fun loadStorageForType(path: String, origin: String, type: String) = when (type)
     else -> throw IllegalArgumentException("Unknown type $type")
 }
 
-fun State.save() {
+fun ServerState.save() {
     logger.info { "Save to $path" }
 
     saveStorage(path, elements.getStatisticStorage())

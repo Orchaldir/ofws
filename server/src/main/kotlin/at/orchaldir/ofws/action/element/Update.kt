@@ -1,7 +1,7 @@
 package at.orchaldir.ofws.action.element
 
 import at.orchaldir.ofws.action.Action
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.user.User
@@ -11,9 +11,9 @@ import at.orchaldir.ofws.utils.redux.noFollowUps
 
 
 fun reduceUpdateElement(
-    state: State,
+    state: ServerState,
     element: Element<*>,
-): Pair<State, List<Action>> = when (element) {
+): Pair<ServerState, List<Action>> = when (element) {
     is Statistic -> updateElement(state, element)
     is StatisticType -> updateElement(state, element)
     is User -> updateElement(state, element)
@@ -21,9 +21,9 @@ fun reduceUpdateElement(
 }
 
 fun <ID : Id, ELEMENT : Element<ID>, Action> updateElement(
-    state: State,
+    state: ServerState,
     element: ELEMENT,
-): Pair<State, List<Action>> {
+): Pair<ServerState, List<Action>> {
     val storage = state.elements.getStorage<ID, ELEMENT>(element.id())
 
     storage.require(element.id())

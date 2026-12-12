@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.model.user
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
@@ -30,6 +30,6 @@ data class User(
 
     override fun canDelete(state: ElementState) = DeleteResult(id)
 
-    override fun validate(state: State) = doNothing()
+    override fun validate(state: ServerState) = doNothing()
 
 }
