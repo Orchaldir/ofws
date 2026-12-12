@@ -21,14 +21,10 @@ data class GuiState(
 
     fun elements() = elements
 
-    suspend fun update(types: Set<String>) {
+    suspend fun update(vararg types: String) {
         types.forEach {
-            update(it)
+            elements = updateElements(it, elements)
         }
-    }
-
-    suspend fun update(type: String) {
-        elements = updateElements(type, elements)
     }
 
     private suspend fun updateElements(type: String, oldElements: ElementState): ElementState = when (type) {
