@@ -104,7 +104,7 @@ fun BasicNavigation() {
                         StatisticTypeEditor(
                             state,
                             edit.type,
-                            { backStack.add(StatisticTypeNavRoute.All) },
+                            onBack,
                         )
                     }
                     entry<UserNavRoute.All> {
