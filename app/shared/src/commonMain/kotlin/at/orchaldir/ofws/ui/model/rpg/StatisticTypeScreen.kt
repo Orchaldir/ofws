@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
@@ -13,20 +14,18 @@ import io.ktor.client.*
 
 @Composable
 fun StatisticTypeScreen(
-    client: HttpClient,
+    state: GuiState,
     onDetails: (StatisticType) -> Unit,
     onEdit: (StatisticType) -> Unit,
 ) {
-    val statisticClient = remember { StatisticClient(client) }
-    val typeClient = remember { StatisticTypeClient(client) }
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
 
     LaunchedEffect(Unit) {
-        statistics = statisticClient.getAll()
+        statistics = state.elements().getStatisticStorage().getList()
     }
 
     ElementScreen(
-        typeClient,
+        state.clients.statisticType,
         onDetails,
         onEdit,
     ) {
