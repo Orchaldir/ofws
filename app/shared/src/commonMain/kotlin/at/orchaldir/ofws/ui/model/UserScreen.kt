@@ -15,6 +15,7 @@ fun UserScreen(
     onEdit: (User) -> Unit,
 ) {
     ElementScreen(
+        state,
         state.clients.user,
         {},
         onEdit,

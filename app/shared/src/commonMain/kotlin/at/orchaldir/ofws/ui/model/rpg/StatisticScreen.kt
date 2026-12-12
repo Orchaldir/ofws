@@ -33,6 +33,7 @@ fun StatisticScreen(
     }
 
     FilteredElementScreen(
+        state,
         state.clients.statistic,
         onDetails,
         onEdit,

@@ -25,6 +25,7 @@ fun StatisticTypeScreen(
     }
 
     ElementScreen(
+        state,
         state.clients.statisticType,
         onDetails,
         onEdit,

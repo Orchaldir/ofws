@@ -8,6 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -18,11 +19,13 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     onClick: (ELEMENT) -> Unit,
     onEdit: (ELEMENT) -> Unit,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) = FilteredElementScreen(
+    state,
     client,
     onClick,
     onEdit,
@@ -34,6 +37,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     onClick: (ELEMENT) -> Unit,
     onEdit: (ELEMENT) -> Unit,
@@ -57,7 +61,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
                     onEdit(statistic)
                 }
             }
-            DeleteIconButton {
+            DeleteIconButton(statistic.canDelete(state.elements())) {
                 scope.launch {
                     client.delete(statistic)
                     update()
