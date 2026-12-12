@@ -1,6 +1,9 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.network.StatisticClient
@@ -13,26 +16,23 @@ import io.ktor.client.*
 
 @Composable
 fun StatisticDetails(
-    client: HttpClient,
+    state: GuiState,
     statistic: Statistic,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
     onTypeDetails: (StatisticType) -> Unit,
 ) {
-    val statisticClient = StatisticClient(client)
-    val typeClient = StatisticTypeClient(client)
     var current by remember { mutableStateOf(statistic) }
-    var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(statistic.id) {
-        statistics = statisticClient.getAll()
-        types = typeClient.getAll()
+        state.update(STATISTIC, STATISTIC_TYPE)
+        types = state.elements().getStatisticTypeStorage().getList()
     }
 
     ElementDetails(
-        statisticClient,
+        state.clients.statistic,
         current,
         onBack = onBack,
         onDelete = onDelete,
@@ -42,7 +42,7 @@ fun StatisticDetails(
             ElementLink(types, statistic.type, onTypeDetails)
         }
         Field("Base Value") {
-            DisplayStatisticBasedValue(statistics, statistic.base)
+            DisplayStatisticBasedValue(state, statistic.base)
         }
         Field("Cost") {
             DisplayStatisticCost(statistic.cost)

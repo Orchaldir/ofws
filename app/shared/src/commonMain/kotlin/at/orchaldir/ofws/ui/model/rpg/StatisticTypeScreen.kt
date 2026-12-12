@@ -31,7 +31,7 @@ fun StatisticTypeScreen(
         onEdit,
     ) {
         listOf(
-            TableColumn("Name") { ShowName(it.name) },
+            TableColumn("Name") { ShowName(it) },
             TableColumn("Statistics") {
                 ShowInt(statistics.count { statistic -> statistic.type == it.id })
             },

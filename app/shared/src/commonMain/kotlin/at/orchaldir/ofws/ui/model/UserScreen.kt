@@ -24,7 +24,7 @@ fun UserScreen(
         onEdit,
     ) {
         listOf(
-            TableColumn("Name") { ShowName(it.name) },
+            TableColumn("Name") { ShowName(it) },
             TableColumn("Role") { Text(it.role.nameWithSpaces()) },
         )
     }

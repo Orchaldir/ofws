@@ -58,13 +58,12 @@ fun StatisticScreen(
                 updateConfig(config.copy(sort = it))
             }
         }
-    ) { statistics ->
-
+    ) {
         listOf(
-            TableColumn("Name") { ShowName(it.name) },
+            TableColumn("Name") { ShowName(it) },
             TableColumn("Type") { ElementLink(types, it.type, onTypeDetails) },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
-            TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.base) },
+            TableColumn("Base Value") { DisplayStatisticBasedValue(state, it.base) },
             TableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },
         )
     }

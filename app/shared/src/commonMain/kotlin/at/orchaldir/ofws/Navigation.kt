@@ -63,7 +63,7 @@ fun BasicNavigation() {
                     }
                     entry<StatisticNavRoute.Details> { details ->
                         StatisticDetails(
-                            httpClient,
+                            state,
                             details.statistic,
                             onBack,
                             { backStack.add(StatisticNavRoute.All) },
