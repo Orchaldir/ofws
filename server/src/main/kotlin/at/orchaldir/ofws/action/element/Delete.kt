@@ -22,5 +22,5 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> deleteElement(
 
     element.canDelete(state.elements).validate()
 
-    return noFollowUps(state.updateStorageState { it.updateStorage(storage.remove(id)) })
+    return noFollowUps(state.update { it.updateStorage(storage.remove(id)) })
 }

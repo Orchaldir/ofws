@@ -15,7 +15,7 @@ data class ServerState(
     val modName: String = DEFAULT_MOD_NAME,
 ) {
 
-    fun updateStorageState(update: (ElementState) -> ElementState) =
+    fun update(update: (ElementState) -> ElementState) =
         copy(elements = update(elements))
 
     fun validate() {

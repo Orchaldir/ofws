@@ -29,6 +29,6 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> updateElement(
     storage.require(element.id())
     element.validate(state)
 
-    return noFollowUps(state.updateStorageState { it.updateStorage(storage.update(element)) })
+    return noFollowUps(state.update { it.updateStorage(storage.update(element)) })
 }
 

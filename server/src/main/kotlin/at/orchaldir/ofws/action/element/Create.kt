@@ -36,5 +36,5 @@ private fun <ID : Id, ELEMENT : Element<ID>, Action> createElement(
 ): Pair<ServerState, List<Action>> {
     val storage = state.elements.getStorage<ID, ELEMENT>(element.id())
 
-    return noFollowUps(state.updateStorageState { it.updateStorage(storage.add(element)) })
+    return noFollowUps(state.update { it.updateStorage(storage.add(element)) })
 }
