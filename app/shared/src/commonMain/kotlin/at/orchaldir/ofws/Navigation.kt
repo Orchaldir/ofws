@@ -73,7 +73,7 @@ fun BasicNavigation() {
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
                         StatisticEditor(
-                            httpClient,
+                            state,
                             edit.statistic,
                             onBack,
                             { onBack() },
