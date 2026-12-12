@@ -64,6 +64,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
             DeleteIconButton(state, element) {
                 scope.launch {
                     client.delete(element)
+                    state.update(element)
                     update()
                 }
             }
@@ -79,7 +80,8 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
         FloatingActionButton(
             onClick = {
                 scope.launch {
-                    client.create()
+                    val id = client.create()
+                    state.update(id)
                     update()
                 }
             },

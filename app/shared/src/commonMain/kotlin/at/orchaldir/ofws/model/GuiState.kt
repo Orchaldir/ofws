@@ -24,6 +24,12 @@ data class GuiState(
 
     suspend fun updateAll() = update(ELEMENTS)
 
+    suspend fun <ID : Id, ELEMENT : Element<ID>> update(element: ELEMENT) =
+        update(element.id())
+
+    suspend fun <ID : Id> update(id: ID) =
+        update(id.type())
+
     suspend fun update(vararg types: String) = update(types.toList())
 
     suspend fun update(types: Collection<String>) {
