@@ -19,22 +19,34 @@ data class GuiState(
 
     constructor(client: HttpClient): this(Clients(client))
 
-    suspend fun update(type: String): GuiState = when (type) {
-        STATISTIC_TYPE -> update(type, clients.statistic)
-        STATISTIC_TYPE_TYPE -> update(type, clients.statisticType)
-        USER_TYPE -> update(type, clients.user)
-        else -> throw IllegalArgumentException("Unknown type $type")
-    }
+    suspend fun update(types: Set<String>): GuiState {
+        var newElements = elements
 
-    private suspend fun <ID : Id, ELEMENT : Element<ID>> update(
-        type: String,
-        client: ElementClient<ID, ELEMENT>,
-    ): GuiState {
-        val list = client.getAll()
-        val storage = Storage(list, type)
-        val newElements = elements.updateStorage(storage)
+        types.forEach {
+            newElements = updateElements(it, newElements)
+        }
 
         return copy(elements = newElements)
     }
 
+    suspend fun update(type: String) = copy(elements = updateElements(type, elements))
+
+    private suspend fun updateElements(type: String, oldElements: ElementState): ElementState = when (type) {
+        STATISTIC_TYPE -> updateElements(type, clients.statistic, oldElements)
+        STATISTIC_TYPE_TYPE -> updateElements(type, clients.statisticType, oldElements)
+        USER_TYPE -> updateElements(type, clients.user, oldElements)
+        else -> throw IllegalArgumentException("Unknown type $type")
+    }
+
+}
+
+private suspend fun <ID : Id, ELEMENT : Element<ID>> updateElements(
+    type: String,
+    client: ElementClient<ID, ELEMENT>,
+    oldElements: ElementState,
+): ElementState {
+    val list = client.getAll()
+    val storage = Storage(list, type)
+
+    return oldElements.updateStorage(storage)
 }
