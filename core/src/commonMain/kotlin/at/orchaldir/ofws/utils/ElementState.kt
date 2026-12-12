@@ -12,7 +12,7 @@ val ELEMENTS =
         USER_TYPE,
     )
 
-data class StorageState(
+data class ElementState(
     val storageMap: Map<String, Storage<*, *>> = emptyMap(),
 ) {
     constructor(storage: Storage<*, *>) : this(mapOf(storage.getType() to storage))
@@ -39,7 +39,7 @@ data class StorageState(
 
     fun <ID : Id> removeStorage(id: ID) = removeStorage(id.type())
 
-    fun removeStorage(type: String): StorageState {
+    fun removeStorage(type: String): ElementState {
         val newMap = storageMap.toMutableMap()
         newMap.remove(type)
 
@@ -49,14 +49,14 @@ data class StorageState(
     fun <ID : Id, ELEMENT : Element<ID>> updateStorage(element: ELEMENT) = updateStorage(Storage(element))
     fun <ID : Id, ELEMENT : Element<ID>> updateStorage(elements: List<ELEMENT>) = updateStorage(Storage(elements))
 
-    fun updateStorage(storage: Storage<*, *>): StorageState {
+    fun updateStorage(storage: Storage<*, *>): ElementState {
         val newMap = storageMap.toMutableMap()
         newMap[storage.getType()] = storage
 
         return copy(storageMap = newMap)
     }
 
-    fun updateStorage(storages: Collection<Storage<*, *>>): StorageState {
+    fun updateStorage(storages: Collection<Storage<*, *>>): ElementState {
         val newMap = storageMap.toMutableMap()
 
         storages.forEach {

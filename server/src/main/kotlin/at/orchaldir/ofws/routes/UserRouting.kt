@@ -15,15 +15,15 @@ import io.ktor.server.routing.routing
 fun Application.configureUserRouting(store: Store<Action, State>) {
     routing {
         get<UserRoutes.Create> {
-            handleNewElement(store, store.getState().storageState.getUserStorage(), ::UserId)
+            handleNewElement(store, store.getState().elements.getUserStorage(), ::UserId)
         }
         get<UserRoutes.GetAll> {
             val state = store.getState()
 
-            call.respond(state.storageState.getUserStorage().getAll())
+            call.respond(state.elements.getUserStorage().getAll())
         }
         get<UserRoutes.Get> { details ->
-            handleGetElement(store.getState().storageState.getUserStorage(), details.id)
+            handleGetElement(store.getState().elements.getUserStorage(), details.id)
         }
         get<UserRoutes.Delete> { delete ->
             handleDeleteElement(store, delete.id)

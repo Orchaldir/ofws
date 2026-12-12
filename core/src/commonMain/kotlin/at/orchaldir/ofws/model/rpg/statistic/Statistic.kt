@@ -8,7 +8,7 @@ import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.utils.DeleteResult
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.StorageState
+import at.orchaldir.ofws.utils.ElementState
 import at.orchaldir.ofws.utils.createIdentifier
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
@@ -38,7 +38,7 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: StorageState) = DeleteResult(id)
+    override fun canDelete(state: ElementState) = DeleteResult(id)
         .addElements(state.getStatisticsBasedOn(id))
 
     override fun validate(state: State) = validate(state, listOf(id))

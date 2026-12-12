@@ -25,7 +25,7 @@ fun createIdentifier(origin: String, index: Int) = origin + '_' + index
 interface Element<ID> {
     fun id(): ID
     fun name(): Name
-    fun canDelete(state: StorageState): DeleteResult
+    fun canDelete(state: ElementState): DeleteResult
     fun validate(state: State)
 }
 

@@ -1,8 +1,8 @@
 package at.orchaldir.ofws.selector
 
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.utils.StorageState
+import at.orchaldir.ofws.utils.ElementState
 
-fun StorageState.getStatisticsBasedOn(statistic: StatisticId) = getStatisticStorage()
+fun ElementState.getStatisticsBasedOn(statistic: StatisticId) = getStatisticStorage()
     .getAll()
     .filter { it.base.isBasedOn(statistic) }

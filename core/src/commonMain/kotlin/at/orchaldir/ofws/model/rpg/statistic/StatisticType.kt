@@ -27,7 +27,7 @@ data class StatisticType(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: StorageState) = DeleteResult(id)
+    override fun canDelete(state: ElementState) = DeleteResult(id)
 
     override fun validate(state: State) = validate(state, listOf(id))
 

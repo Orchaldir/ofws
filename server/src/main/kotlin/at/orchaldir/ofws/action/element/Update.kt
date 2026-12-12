@@ -24,7 +24,7 @@ fun <ID : Id, ELEMENT : Element<ID>, Action> updateElement(
     state: State,
     element: ELEMENT,
 ): Pair<State, List<Action>> {
-    val storage = state.storageState.getStorage<ID, ELEMENT>(element.id())
+    val storage = state.elements.getStorage<ID, ELEMENT>(element.id())
 
     storage.require(element.id())
     element.validate(state)

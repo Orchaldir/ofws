@@ -8,7 +8,7 @@ import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.ElementValidationException
 import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.Storage
-import at.orchaldir.ofws.utils.StorageState
+import at.orchaldir.ofws.utils.ElementState
 
 
 
@@ -16,18 +16,18 @@ const val DEFAULT_PATH = "data/current"
 const val DEFAULT_MOD_NAME = "unknown"
 
 data class State(
-    val storageState: StorageState = StorageState(),
+    val elements: ElementState = ElementState(),
     val path: String = DEFAULT_PATH,
     val modName: String = DEFAULT_MOD_NAME,
 ) {
 
-    fun updateStorageState(update: (StorageState) -> StorageState) =
-        copy(storageState = update(storageState))
+    fun updateStorageState(update: (ElementState) -> ElementState) =
+        copy(elements = update(elements))
 
     fun validate() {
-        storageState.validate()
+        elements.validate()
 
-        storageState.storageMap
+        elements.storageMap
             .forEach { (_, storage) -> validate(storage) }
 
     }
