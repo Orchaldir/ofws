@@ -33,9 +33,10 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
 
 @Composable
 fun DeleteButton(
+    state: GuiState,
     usage: ElementUsage,
     onClick: () -> Unit,
-) = DeleteTooltip(usage) { enabled ->
+) = DeleteTooltip(state, usage) { enabled ->
     DeleteButton(enabled, onClick)
 }
 
@@ -76,12 +77,14 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
     element: ELEMENT,
     content: @Composable (Boolean) -> Unit,
 ) = DeleteTooltip(
+    state,
     element.getUsage(state.elements()),
     content,
 )
 
 @Composable
 fun DeleteTooltip(
+    state: GuiState,
     usage: ElementUsage,
     content: @Composable (Boolean) -> Unit,
 ) {
@@ -94,7 +97,7 @@ fun DeleteTooltip(
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }
                 ) {
-                    ShowUsage(usage)
+                    ShowUsage(state, usage)
                 }
             },
             state = rememberTooltipState()

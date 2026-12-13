@@ -7,11 +7,19 @@ import at.orchaldir.ofws.UserNavRoute
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.UserId
+import at.orchaldir.ofws.utils.Id
 
 data class Navigator(val update: (NavRoute) -> Unit) {
 
     fun showDetails(id: StatisticId) = update(StatisticNavRoute.Details(id))
     fun showDetails(id: StatisticTypeId) = update(StatisticTypeNavRoute.Details(id))
     fun showDetails(id: UserId) = update(UserNavRoute.Details(id))
+
+    fun showGenericDetails(id: Id) = when (id) {
+        is StatisticId -> showDetails(id)
+        is StatisticTypeId -> showDetails(id)
+        is UserId -> showDetails(id)
+        else -> error("Unsupported element type ${id.type()}!")
+    }
 
 }

@@ -33,6 +33,18 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 )
 
 @Composable
+fun ElementDetailsLink(
+    state: GuiState,
+    element: Element<*>,
+) = OutlinedButton(
+    onClick = {
+        state.navigator.showGenericDetails(element.id() as Id)
+    },
+) {
+    ShowName(element)
+}
+
+@Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     element: ELEMENT,
     onClick: (ID) -> Unit,

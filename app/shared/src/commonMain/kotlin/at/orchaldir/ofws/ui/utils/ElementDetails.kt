@@ -37,11 +37,11 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
 
         content()
 
-        ShowUsageWithHeader(usage)
+        ShowUsageWithHeader(state, usage)
 
         SpacedRow {
             EditButton(true, onEdit)
-            DeleteButton(usage) {
+            DeleteButton(state, usage) {
                 scope.launch {
                     client.delete(element)
                     onDelete()
