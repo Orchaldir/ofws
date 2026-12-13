@@ -8,19 +8,19 @@ import kotlin.test.Test
 
 class StatisticValidateTest {
     private val type = StatisticType(STATISTIC_TYPE_ID_0)
-    private val state = ServerState(Storage(type))
 
     @Test
     fun `A valid statistic does not throw an exception`() {
         val statistic = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
-        val newState = state.updateStorage(statistic)
+        val state = createState(statistic)
 
-        statistic.validate(newState)
+        statistic.validate(state)
     }
 
     @Test
     fun `Cannot be based on an unknown statistic`() {
         val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_UNKNOWN))
+        val state = ServerState(Storage(type))
 
         assertIllegalArgument("Requires unknown Statistic test_99!") {
             statistic.validate(state)
@@ -30,10 +30,10 @@ class StatisticValidateTest {
     @Test
     fun `Cannot be based on itself`() {
         val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_1))
-        val newState = state.updateStorage(statistic)
+        val state = createState(statistic)
 
         assertIllegalArgument("Statistics are based one each other: [test_1, test_1]") {
-            statistic.validate(newState)
+            statistic.validate(state)
         }
     }
 
@@ -42,10 +42,10 @@ class StatisticValidateTest {
         val statistic0 = createStatistic(STATISTIC_ID_0, StatisticLookup(STATISTIC_ID_2))
         val statistic1 = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_0))
         val statistic2 = createStatistic(STATISTIC_ID_2, StatisticLookup(STATISTIC_ID_1))
-        val newState = ServerState(Storage(listOf(statistic0, statistic1, statistic2)))
+        val state = ServerState(Storage(listOf(statistic0, statistic1, statistic2)))
 
         assertIllegalArgument("Statistics are based one each other: [test_0, test_2, test_1, test_0]") {
-            statistic0.validate(newState)
+            statistic0.validate(state)
         }
     }
 
@@ -53,10 +53,10 @@ class StatisticValidateTest {
     fun `Product requires at least 2 entries`() {
         val product = ProductOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, product)
-        val newState = ServerState(Storage(statistic))
+        val state = createState(statistic)
 
         assertIllegalArgument("Product requires at least 2 entries!") {
-            statistic.validate(newState)
+            statistic.validate(state)
         }
     }
 
@@ -64,11 +64,14 @@ class StatisticValidateTest {
     fun `Sum requires at least 2 entries`() {
         val sum = SumOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, sum)
-        val newState = ServerState(Storage(statistic))
+        val state = createState(statistic)
 
         assertIllegalArgument("Sum requires at least 2 entries!") {
-            statistic.validate(newState)
+            statistic.validate(state)
         }
     }
+
+    private fun createState(statistic: Statistic) = 
+        ServerState(listOf(Storage(statistic), Storage(type)))
 
 }

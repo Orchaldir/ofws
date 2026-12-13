@@ -14,6 +14,8 @@ data class ServerState(
     val path: String = DEFAULT_PATH,
     val modName: String = DEFAULT_MOD_NAME,
 ) {
+    constructor(storage: Storage<*, *>) : this(ElementState(storage))
+    constructor(storageList: List<Storage<*, *>>) : this(ElementState(storageList))
 
     fun update(update: (ElementState) -> ElementState) =
         copy(elements = update(elements))
