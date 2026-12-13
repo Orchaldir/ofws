@@ -20,8 +20,9 @@ class UpdateTest {
     fun `Can update an existing element`() {
         val update = User(USER_ID_0, Name.init("Tester"), UserRole.Admin)
         val action = UpdateAction(update)
+        val state = REDUCER.invoke(state, action).first
 
-        assertEquals(Storage(update), REDUCER.invoke(state, action).first.getUserStorage())
+        assertEquals(Storage(update), state.elements.getUserStorage())
     }
 
     @Test

@@ -17,7 +17,8 @@ class DeleteTest {
 
     @Test
     fun `Can delete an existing element`() {
-        assertEquals(0, REDUCER.invoke(state, action).first.getUserStorage().getSize())
+        val state = REDUCER.invoke(state, action).first
+        assertEquals(0, state.elements.getUserStorage().getSize())
     }
 
     @Test
