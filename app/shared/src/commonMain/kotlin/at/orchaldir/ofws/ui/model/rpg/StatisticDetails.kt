@@ -3,7 +3,6 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementLink
@@ -16,7 +15,6 @@ fun StatisticDetails(
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
-    onTypeDetails: (StatisticTypeId) -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
@@ -33,7 +31,7 @@ fun StatisticDetails(
         onEdit = onEdit
     ) {
         Field("Type") {
-            ElementLink(state, statistic.type, onTypeDetails)
+            ElementLink(state, statistic.type, state.navigator::showDetails)
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(state, statistic.base)

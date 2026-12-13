@@ -12,7 +12,6 @@ import com.mamon.tablekmp.model.TableColumn
 @Composable
 fun StatisticTypeScreen(
     state: GuiState,
-    onDetails: (StatisticTypeId) -> Unit,
     onEdit: (StatisticTypeId) -> Unit,
 ) {
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
@@ -24,7 +23,7 @@ fun StatisticTypeScreen(
     ElementScreen(
         state,
         state.clients.statisticType,
-        onDetails,
+        state.navigator::showDetails,
         onEdit,
     ) {
         listOf(

@@ -19,9 +19,7 @@ data class StatisticTableConfig(
 @Composable
 fun StatisticScreen(
     state: GuiState,
-    onDetails: (StatisticId) -> Unit,
     onEdit: (StatisticId) -> Unit,
-    onTypeDetails: (StatisticTypeId) -> Unit,
 ) {
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
@@ -32,7 +30,7 @@ fun StatisticScreen(
     FilteredElementScreen(
         state,
         state.clients.statistic,
-        onDetails,
+        state.navigator::showDetails,
         onEdit,
         StatisticTableConfig(types.map { it.id }.toSet()),
         { config, statistics ->
@@ -59,7 +57,9 @@ fun StatisticScreen(
     ) {
         listOf(
             TableColumn("Name") { ShowName(it) },
-            TableColumn("Type") { ElementLink(types, it.type, onTypeDetails) },
+            TableColumn("Type") {
+                ElementLink(types, it.type, state.navigator::showDetails)
+            },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
             TableColumn("Base Value") { DisplayStatisticBasedValue(state, it.base) },
             TableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },

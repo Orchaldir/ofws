@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.Navigator
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
@@ -23,7 +24,8 @@ import at.orchaldir.ofws.ui.utils.SpacedColumn
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
     val onBack: () -> Unit = { backStack.removeLast() }
-    val state = GuiState(createHttpClient())
+    val navigator = Navigator { backStack.add(it) }
+    val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
@@ -60,9 +62,7 @@ fun BasicNavigation() {
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(
                             state,
-                            { backStack.add(StatisticNavRoute.Details(it)) },
                             { backStack.add(StatisticNavRoute.Edit(it)) },
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Details> { details ->
@@ -72,7 +72,6 @@ fun BasicNavigation() {
                             onBack,
                             { backStack.add(StatisticNavRoute.All) },
                             { backStack.add(StatisticNavRoute.Edit(details.id)) },
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
@@ -86,7 +85,6 @@ fun BasicNavigation() {
                     entry<StatisticTypeNavRoute.All> {
                         StatisticTypeScreen(
                             state,
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                             { backStack.add(StatisticTypeNavRoute.Edit(it)) }
                         )
                     }
