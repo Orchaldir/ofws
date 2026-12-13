@@ -1,12 +1,9 @@
 package at.orchaldir.ofws.utils
 
 import at.orchaldir.ofws.assertFailMessage
-import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.USER_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

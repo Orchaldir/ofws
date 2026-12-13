@@ -2,11 +2,7 @@ package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails

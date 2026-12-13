@@ -1,10 +1,6 @@
 package at.orchaldir.ofws.model
 
-import at.orchaldir.ofws.utils.Element
-import at.orchaldir.ofws.utils.ElementValidationException
-import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.Storage
-import at.orchaldir.ofws.utils.ElementState
+import at.orchaldir.ofws.utils.*
 
 const val DEFAULT_PATH = "data/current"
 const val DEFAULT_MOD_NAME = "unknown"

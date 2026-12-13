@@ -71,7 +71,7 @@ class StatisticValidateTest {
         }
     }
 
-    private fun createState(statistic: Statistic) = 
+    private fun createState(statistic: Statistic) =
         ServerState(listOf(Storage(statistic), Storage(type)))
 
 }

@@ -1,10 +1,7 @@
 package at.orchaldir.ofws
 
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
-import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import kotlinx.serialization.Serializable
 

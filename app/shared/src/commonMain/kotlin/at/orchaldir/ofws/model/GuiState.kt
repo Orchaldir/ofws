@@ -5,11 +5,7 @@ import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.network.ElementClient
-import at.orchaldir.ofws.utils.ELEMENTS
-import at.orchaldir.ofws.utils.Element
-import at.orchaldir.ofws.utils.ElementState
-import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.Storage
+import at.orchaldir.ofws.utils.*
 import io.ktor.client.*
 
 
@@ -18,7 +14,7 @@ data class GuiState(
     private var elements: ElementState = ElementState(),
 ) {
 
-    constructor(client: HttpClient): this(Clients(client))
+    constructor(client: HttpClient) : this(Clients(client))
 
     fun elements() = elements
 

@@ -2,7 +2,6 @@ package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
-import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable

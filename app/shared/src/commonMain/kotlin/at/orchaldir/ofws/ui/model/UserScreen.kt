@@ -2,12 +2,7 @@ package at.orchaldir.ofws.ui.model
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import at.orchaldir.ofws.model.GuiState
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
-import at.orchaldir.ofws.model.user.USER
-import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.ui.utils.ElementScreen
 import at.orchaldir.ofws.ui.utils.ShowName

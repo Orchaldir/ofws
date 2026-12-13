@@ -6,11 +6,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
-import at.orchaldir.ofws.ui.utils.EditList
-import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
-import at.orchaldir.ofws.ui.utils.ShowName
+import at.orchaldir.ofws.ui.utils.*
 
 // display
 
@@ -51,6 +47,7 @@ private fun InternalStatisticBasedValue(
 
             ShowName(statistic)
         }
+
         is SumOfValues -> DisplayValues(
             state,
             value.values,
