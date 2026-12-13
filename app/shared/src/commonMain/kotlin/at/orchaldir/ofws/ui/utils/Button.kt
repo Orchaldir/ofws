@@ -89,7 +89,7 @@ fun DeleteTooltip(
         content(true)
     } else {
         TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(SpacingBetweenTooltipAndAnchor),
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(),
             tooltip = {
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }
