@@ -1,43 +1,30 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.utils.ElementDetails
-import at.orchaldir.ofws.ui.utils.FieldElementLinks
-import io.ktor.client.*
 
 @Composable
 fun StatisticTypeDetails(
-    client: HttpClient,
-    type: StatisticType,
+    state: GuiState,
+    id: StatisticTypeId,
     onBack: () -> Unit,
     onDelete: () -> Unit,
     onEdit: () -> Unit,
-    onStatisticDetails: (Statistic) -> Unit,
 ) {
-    val statisticClient = remember { StatisticClient(client) }
-    val typeClient = StatisticTypeClient(client)
-    var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
-    var current by remember { mutableStateOf(type) }
+    var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
 
-    LaunchedEffect(Unit) {
-        statistics = statisticClient.getAll()
+    LaunchedEffect(id) {
+        type = state.elements().getStatisticTypeStorage().getOrThrow(id)
     }
 
     ElementDetails(
-        typeClient,
-        current,
+        state,
+        state.clients.statisticType,
+        type,
         onBack = onBack,
         onDelete = onDelete,
         onEdit = onEdit
-    ) {
-        FieldElementLinks(
-            "Statistics",
-            statistics.filter { it.type == current.id },
-            onStatisticDetails,
-        )
-    }
+    )
 }

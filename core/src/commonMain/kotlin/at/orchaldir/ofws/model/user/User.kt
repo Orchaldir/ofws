@@ -1,12 +1,12 @@
 package at.orchaldir.ofws.model.user
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val USER_TYPE = "User"
+const val USER = "User"
 
 @JvmInline
 @Serializable
@@ -14,7 +14,7 @@ value class UserId(val identifier: String) : Id {
 
     constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
 
-    override fun type() = USER_TYPE
+    override fun type() = USER
     override fun identifier() = identifier
 }
 
@@ -28,8 +28,8 @@ data class User(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: State) = DeleteResult(id)
+    override fun getUsage(state: ElementState) = ElementUsage(id)
 
-    override fun validate(state: State) = doNothing()
+    override fun validate(state: ServerState) = doNothing()
 
 }

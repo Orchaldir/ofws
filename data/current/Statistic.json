@@ -5,6 +5,10 @@
    "id": "app_0",
    "type": "app_1",
    "name": "Test 0",
+   "base": {
+    "#type": "Lookup",
+    "statistic": "app_3"
+   },
    "cost": {
     "#type": "Fixed",
     "cost": 6

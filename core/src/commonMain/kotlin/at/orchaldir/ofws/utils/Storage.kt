@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.utils
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
 
 interface Id {
@@ -25,8 +25,9 @@ fun createIdentifier(origin: String, index: Int) = origin + '_' + index
 interface Element<ID> {
     fun id(): ID
     fun name(): Name
-    fun canDelete(state: State): DeleteResult
-    fun validate(state: State)
+    fun getUsage(state: ElementState): ElementUsage
+    fun canDelete(state: ElementState) = getUsage(state).canDelete()
+    fun validate(state: ServerState)
 }
 
 data class Storage<ID : Id, ELEMENT : Element<ID>>(
@@ -93,6 +94,8 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun getAll() = elements.values
 
+    fun getList() = getAll().toList()
+
     fun getMap() = elements
 
     fun getForOrigin(origin: String) = getAll()
@@ -100,6 +103,8 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
 
     fun getAllExcept(id: ID?) = elements.values
         .filter { it.id() != id }
+
+    fun getAllExcept(element: ELEMENT) = getAllExcept(element.id())
 
     fun get(id: ID) = elements[id]
 

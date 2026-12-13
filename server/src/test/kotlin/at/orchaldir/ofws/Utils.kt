@@ -1,7 +1,7 @@
 package at.orchaldir.ofws
 
 import at.orchaldir.ofws.utils.CannotDeleteException
-import at.orchaldir.ofws.utils.DeleteResult
+import at.orchaldir.ofws.utils.ElementUsage
 import org.junit.Assert.assertThrows
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -12,7 +12,7 @@ inline fun <reified T : Throwable> assertFailMessage(message: String, block: () 
     assertEquals(message, exception.message)
 }
 
-fun assertCannotDelete(result: DeleteResult, block: () -> Unit) {
+fun assertCannotDelete(result: ElementUsage, block: () -> Unit) {
     val exception = assertThrows(CannotDeleteException::class.java) {
         block()
     }

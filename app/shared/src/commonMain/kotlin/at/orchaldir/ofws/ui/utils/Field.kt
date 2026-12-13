@@ -2,7 +2,9 @@ package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 
@@ -20,19 +22,34 @@ fun <T> FieldList(
     label: String,
     list: List<T>,
     content: @Composable (T) -> Unit,
-) = SpacedColumn {
+) = SpacedColumn(horizontalAlignment = Alignment.Start) {
     Text("$label:", fontWeight = FontWeight.Bold)
 
     list.forEach {
-        content(it)
+        SpacedRow {
+            Text(text = "\u2022 \t\t")
+            content(it)
+        }
     }
 }
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> FieldElementLinks(
+    state: GuiState,
+    label: String,
+    ids: List<ID>,
+    onClick: (ID) -> Unit,
+) = FieldElementLinks(
+    label,
+    state.elements().getOptionalStorage<ID, ELEMENT>(ids.firstOrNull())?.get(ids) ?: emptyList(),
+    onClick,
+)
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> FieldElementLinks(
     label: String,
     elements: List<ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
 ) = FieldList(label, elements) {
     ElementLink(it, onClick)
 }

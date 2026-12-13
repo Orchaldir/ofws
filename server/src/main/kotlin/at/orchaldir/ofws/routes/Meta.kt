@@ -4,7 +4,7 @@ import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.action.CreateAction
 import at.orchaldir.ofws.action.DeleteAction
 import at.orchaldir.ofws.action.UpdateAction
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.save
 import at.orchaldir.ofws.utils.CannotDeleteException
 import at.orchaldir.ofws.utils.Element
@@ -19,7 +19,7 @@ import mu.KotlinLogging
 val logger = KotlinLogging.logger {}
 
 suspend inline fun RoutingContext.handleDeleteElement(
-    store: Store<Action, State>,
+    store: Store<Action, ServerState>,
     id: Id,
 ) {
     logger.info { "Delete ${id.print()}" }
@@ -47,7 +47,7 @@ suspend inline fun <ID : Id, reified ELEMENT : Element<ID>> RoutingContext.handl
 }
 
 suspend inline fun <reified ID : Id, reified ELEMENT : Element<ID>> RoutingContext.handleNewElement(
-    store: Store<Action, State>,
+    store: Store<Action, ServerState>,
     storage: Storage<ID, ELEMENT>,
     create: (String, Int) -> ID,
 ) {
@@ -68,7 +68,7 @@ suspend inline fun <reified ID : Id, reified ELEMENT : Element<ID>> RoutingConte
 }
 
 suspend inline fun <ID : Id, reified ELEMENT : Element<ID>> RoutingContext.handleUpdateElement(
-    store: Store<Action, State>,
+    store: Store<Action, ServerState>,
     element: ELEMENT,
 ) {
     logger.info { "Update ${element.id().print()}" }

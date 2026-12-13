@@ -1,37 +1,34 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.utils.ElementScreen
 import at.orchaldir.ofws.ui.utils.ShowInt
 import at.orchaldir.ofws.ui.utils.ShowName
 import com.mamon.tablekmp.model.TableColumn
-import io.ktor.client.*
 
 @Composable
 fun StatisticTypeScreen(
-    client: HttpClient,
-    onDetails: (StatisticType) -> Unit,
-    onEdit: (StatisticType) -> Unit,
+    state: GuiState,
+    onDetails: (StatisticTypeId) -> Unit,
+    onEdit: (StatisticTypeId) -> Unit,
 ) {
-    val statisticClient = remember { StatisticClient(client) }
-    val typeClient = remember { StatisticTypeClient(client) }
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
 
     LaunchedEffect(Unit) {
-        statistics = statisticClient.getAll()
+        statistics = state.elements().getStatisticStorage().getList()
     }
 
     ElementScreen(
-        typeClient,
+        state,
+        state.clients.statisticType,
         onDetails,
         onEdit,
     ) {
         listOf(
-            TableColumn("Name") { ShowName(it.name) },
+            TableColumn("Name") { ShowName(it) },
             TableColumn("Statistics") {
                 ShowInt(statistics.count { statistic -> statistic.type == it.id })
             },

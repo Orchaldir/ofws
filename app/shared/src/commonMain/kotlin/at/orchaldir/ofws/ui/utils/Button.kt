@@ -3,12 +3,13 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.ElementUsage
+import at.orchaldir.ofws.utils.Id
 
 @Composable
 fun AddButton(
@@ -19,6 +20,23 @@ fun AddButton(
     onClick = onClick,
 ) {
     Text("Add")
+}
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
+    state: GuiState,
+    element: ELEMENT,
+    onClick: () -> Unit,
+) = DeleteTooltip(state, element) { enabled ->
+    DeleteButton(enabled, onClick)
+}
+
+@Composable
+fun DeleteButton(
+    usage: ElementUsage,
+    onClick: () -> Unit,
+) = DeleteTooltip(usage) { enabled ->
+    DeleteButton(enabled, onClick)
 }
 
 @Composable
@@ -33,6 +51,15 @@ fun DeleteButton(
 }
 
 @Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteIconButton(
+    state: GuiState,
+    element: ELEMENT,
+    onClick: () -> Unit,
+) = DeleteTooltip(state, element) { enabled ->
+    DeleteIconButton(enabled, onClick)
+}
+
+@Composable
 fun DeleteIconButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
@@ -41,6 +68,40 @@ fun DeleteIconButton(
     onClick = onClick,
 ) {
     Icon(painter = rememberVectorPainter(Icons.Rounded.Delete), "Delete")
+}
+
+@Composable
+fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
+    state: GuiState,
+    element: ELEMENT,
+    content: @Composable (Boolean) -> Unit,
+) = DeleteTooltip(
+    element.getUsage(state.elements()),
+    content,
+)
+
+@Composable
+fun DeleteTooltip(
+    usage: ElementUsage,
+    content: @Composable (Boolean) -> Unit,
+) {
+    if (usage.canDelete()) {
+        content(true)
+    } else {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(SpacingBetweenTooltipAndAnchor),
+            tooltip = {
+                RichTooltip(
+                    title = { Text("Cannot delete because it is used by:") }
+                ) {
+                    ShowUsage(usage)
+                }
+            },
+            state = rememberTooltipState()
+        ) {
+            content(false)
+        }
+    }
 }
 
 @Composable

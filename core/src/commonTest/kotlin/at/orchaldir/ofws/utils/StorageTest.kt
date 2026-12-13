@@ -1,6 +1,6 @@
 package at.orchaldir.ofws.utils
 
-import at.orchaldir.ofws.model.user.USER_TYPE
+import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 import kotlin.test.Test
@@ -47,7 +47,7 @@ class StoreTest {
         assertNextIndex(listOf(id), expected)
 
     private fun assertNextIndex(ids: List<UserId>, expected: Int) {
-        val storage = Storage(ids.map { User(it) }, USER_TYPE)
+        val storage = Storage(ids.map { User(it) }, USER)
 
         assertEquals(expected, storage.getNextIndex(origin0))
     }

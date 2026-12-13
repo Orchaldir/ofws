@@ -1,17 +1,15 @@
 package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.utils.SortStatistic
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
-import io.ktor.client.*
 
 data class StatisticTableConfig(
     val displayedTypes: Set<StatisticTypeId>,
@@ -20,21 +18,20 @@ data class StatisticTableConfig(
 
 @Composable
 fun StatisticScreen(
-    client: HttpClient,
-    onDetails: (Statistic) -> Unit,
-    onEdit: (Statistic) -> Unit,
-    onTypeDetails: (StatisticType) -> Unit,
+    state: GuiState,
+    onDetails: (StatisticId) -> Unit,
+    onEdit: (StatisticId) -> Unit,
+    onTypeDetails: (StatisticTypeId) -> Unit,
 ) {
-    val statisticClient = remember { StatisticClient(client) }
-    val typeClient = remember { StatisticTypeClient(client) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
     LaunchedEffect(Unit) {
-        types = typeClient.getAll()
+        types = state.elements().getStatisticTypeStorage().getList()
     }
 
     FilteredElementScreen(
-        statisticClient,
+        state,
+        state.clients.statistic,
         onDetails,
         onEdit,
         StatisticTableConfig(types.map { it.id }.toSet()),
@@ -59,13 +56,12 @@ fun StatisticScreen(
                 updateConfig(config.copy(sort = it))
             }
         }
-    ) { statistics ->
-
+    ) {
         listOf(
-            TableColumn("Name") { ShowName(it.name) },
+            TableColumn("Name") { ShowName(it) },
             TableColumn("Type") { ElementLink(types, it.type, onTypeDetails) },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
-            TableColumn("Base Value") { DisplayStatisticBasedValue(statistics, it.base) },
+            TableColumn("Base Value") { DisplayStatisticBasedValue(state, it.base) },
             TableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },
         )
     }

@@ -1,7 +1,7 @@
 package at.orchaldir.ofws.action.element
 
 import at.orchaldir.ofws.action.Action
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
@@ -13,13 +13,13 @@ import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.redux.noFollowUps
 
 fun reduceCreateElement(
-    state: State,
+    state: ServerState,
     id: Id,
-): Pair<State, List<Action>> {
+): Pair<ServerState, List<Action>> {
     val element = when (id) {
         is UserId -> User(id)
         is StatisticId -> {
-            val type = state.getStatisticTypeStorage().getAnyOrThrow()
+            val type = state.elements.getStatisticTypeStorage().getAnyOrThrow()
             Statistic(id, type.id)
         }
 
@@ -31,10 +31,10 @@ fun reduceCreateElement(
 }
 
 private fun <ID : Id, ELEMENT : Element<ID>, Action> createElement(
-    state: State,
+    state: ServerState,
     element: ELEMENT,
-): Pair<State, List<Action>> {
-    val storage = state.getStorage<ID, ELEMENT>(element.id())
+): Pair<ServerState, List<Action>> {
+    val storage = state.elements.getStorage<ID, ELEMENT>(element.id())
 
-    return noFollowUps(state.updateStorage(storage.add(element)))
+    return noFollowUps(state.update { it.updateStorage(storage.add(element)) })
 }

@@ -15,11 +15,12 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun SpacedColumn(
     modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     spacedBy: Dp = 10.dp,
     content: @Composable () -> Unit,
 ) = Column(
     modifier = modifier.fillMaxWidth(),
-    horizontalAlignment = Alignment.CenterHorizontally,
+    horizontalAlignment = horizontalAlignment,
     verticalArrangement = Arrangement.spacedBy(spacedBy),
 ) {
     content()

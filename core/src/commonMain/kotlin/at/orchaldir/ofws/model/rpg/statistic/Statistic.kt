@@ -1,18 +1,15 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
-import at.orchaldir.ofws.model.State
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.UnitOfMeasurement
 import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
-import at.orchaldir.ofws.utils.DeleteResult
-import at.orchaldir.ofws.utils.Element
-import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.createIdentifier
+import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val STATISTIC_TYPE = "Statistic"
+const val STATISTIC = "Statistic"
 
 @JvmInline
 @Serializable
@@ -20,7 +17,7 @@ value class StatisticId(val identifier: String) : Id {
 
     constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
 
-    override fun type() = STATISTIC_TYPE
+    override fun type() = STATISTIC
     override fun identifier() = identifier
 }
 
@@ -37,12 +34,12 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
-    override fun canDelete(state: State) = DeleteResult(id)
+    override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getStatisticsBasedOn(id))
 
-    override fun validate(state: State) = validate(state, listOf(id))
+    override fun validate(state: ServerState) = validate(state, listOf(id))
 
-    fun validate(state: State, usedIds: List<StatisticId>) {
+    fun validate(state: ServerState, usedIds: List<StatisticId>) {
         base.validate(state, usedIds)
     }
 

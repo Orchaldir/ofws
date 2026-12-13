@@ -8,6 +8,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -18,11 +19,13 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
-    onEdit: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
+    onEdit: (ID) -> Unit,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) = FilteredElementScreen(
+    state,
     client,
     onClick,
     onEdit,
@@ -34,9 +37,10 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
+    state: GuiState,
     client: ElementClient<ID, ELEMENT>,
-    onClick: (ELEMENT) -> Unit,
-    onEdit: (ELEMENT) -> Unit,
+    onClick: (ID) -> Unit,
+    onEdit: (ID) -> Unit,
     filterConfig: FC,
     filter: (FC, List<ELEMENT>) -> List<ELEMENT>,
     filterUI: @Composable (FC, (FC) -> Unit) -> Unit,
@@ -50,16 +54,17 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
         elements = client.getAll()
         filteredElements = filter(currentFilterConfig, elements)
     }
-    val actionsColumn = TableColumn<ELEMENT>("Actions") { statistic ->
+    val actionsColumn = TableColumn<ELEMENT>("Actions") { element ->
         Row {
             EditIconButton {
                 scope.launch {
-                    onEdit(statistic)
+                    onEdit(element.id())
                 }
             }
-            DeleteIconButton {
+            DeleteIconButton(state, element) {
                 scope.launch {
-                    client.delete(statistic)
+                    client.delete(element)
+                    state.update(element)
                     update()
                 }
             }
@@ -75,7 +80,8 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
         FloatingActionButton(
             onClick = {
                 scope.launch {
-                    client.create()
+                    val id = client.create()
+                    state.update(id)
                     update()
                 }
             },
@@ -96,7 +102,7 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
             colors = TableColors(
                 headerContainerColor = Color.Gray,
             ),
-            onItemClicked = onClick,
+            onItemClicked = { onClick(it.id()) },
         )
     }
 }

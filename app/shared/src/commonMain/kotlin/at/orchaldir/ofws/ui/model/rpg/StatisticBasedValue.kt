@@ -3,34 +3,32 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
-import at.orchaldir.ofws.ui.utils.EditList
-import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
+import at.orchaldir.ofws.ui.utils.*
 
 // display
 
 @Composable
 fun DisplayStatisticBasedValue(
-    statistics: List<Statistic>,
+    state: GuiState,
     value: StatisticBasedValue,
 ) {
     Row {
-        InternalStatisticBasedValue(statistics, value, true)
+        InternalStatisticBasedValue(state, value, true)
     }
 }
 
 @Composable
 private fun InternalStatisticBasedValue(
-    statistics: List<Statistic>,
+    state: GuiState,
     value: StatisticBasedValue,
     isTopLevel: Boolean = true,
 ) {
     when (value) {
         is DivisionOfValues -> DisplayValues(
-            statistics,
+            state,
             listOf(value.dividend, value.divisor),
             "/",
             isTopLevel,
@@ -38,15 +36,20 @@ private fun InternalStatisticBasedValue(
 
         is FixedNumber -> Text(value.default.toString())
         is ProductOfValues -> DisplayValues(
-            statistics,
+            state,
             value.values,
             "*",
             isTopLevel,
         )
 
-        is StatisticLookup -> Text(statistics.first { it.id == value.statistic }.name.text)
+        is StatisticLookup -> {
+            val statistic = state.elements().getStatisticStorage().getOrThrow(value.statistic)
+
+            ShowName(statistic)
+        }
+
         is SumOfValues -> DisplayValues(
-            statistics,
+            state,
             value.values,
             "+",
             isTopLevel,
@@ -70,7 +73,7 @@ private fun Brackets(
 
 @Composable
 private fun DisplayValues(
-    statistics: List<Statistic>,
+    state: GuiState,
     values: List<StatisticBasedValue>,
     symbol: String,
     isTopLevel: Boolean,
@@ -80,7 +83,7 @@ private fun DisplayValues(
             if (i > 0) {
                 Text(" $symbol ")
             }
-            InternalStatisticBasedValue(statistics, value, false)
+            InternalStatisticBasedValue(state, value, false)
         }
     }
 }
