@@ -20,7 +20,7 @@ data class ElementUsage(
         return this
     }
 
-    fun addElement(element: Element<Id>?): ElementUsage {
+    fun <ID : Id, ELEMENT : Element<ID>> addElement(element: ELEMENT?): ElementUsage {
         if (element != null) {
             addElements(setOf(element))
         }
