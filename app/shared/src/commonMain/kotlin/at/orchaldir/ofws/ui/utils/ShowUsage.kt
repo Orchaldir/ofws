@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.ui.utils
 
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.GuiState
@@ -26,7 +27,13 @@ fun ShowUsage(state: GuiState, usage: ElementUsage) = SpacedColumn(spacedBy = 20
             (first.id() as Id).plural(),
             elements.toList(),
         ) {
-            ElementDetailsLink(state, it)
+            OutlinedButton(
+                onClick = {
+                    state.navigator.showGenericDetails(it.id() as Id)
+                },
+            ) {
+                ShowName(it)
+            }
         }
     }
 }

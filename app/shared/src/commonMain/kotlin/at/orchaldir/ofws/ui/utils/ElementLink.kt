@@ -23,6 +23,16 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 }
 
 @Composable
+fun <ID : Id, ELEMENT : Element<ID>> ElementDetailsLink(
+    state: GuiState,
+    id: ID,
+) = ElementLink<ID, ELEMENT>(
+    state,
+    id,
+    { state.navigator.showGenericDetails(id) },
+)
+
+@Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     state: GuiState,
     id: ID,
@@ -31,18 +41,6 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     state.elements().getStorage<ID, ELEMENT>(id).getOrThrow(id),
     onClick,
 )
-
-@Composable
-fun ElementDetailsLink(
-    state: GuiState,
-    element: Element<*>,
-) = OutlinedButton(
-    onClick = {
-        state.navigator.showGenericDetails(element.id() as Id)
-    },
-) {
-    ShowName(element)
-}
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(

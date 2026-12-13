@@ -5,6 +5,7 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
+import at.orchaldir.ofws.ui.utils.ElementDetailsLink
 import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.Field
 
@@ -31,7 +32,7 @@ fun StatisticDetails(
         onEdit = onEdit
     ) {
         Field("Type") {
-            ElementLink(state, statistic.type, state.navigator::showDetails)
+            ElementDetailsLink(state, statistic.type)
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(state, statistic.base)
