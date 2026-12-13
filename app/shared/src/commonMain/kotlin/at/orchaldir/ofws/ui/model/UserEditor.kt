@@ -54,7 +54,7 @@ private fun UserEditor(
     ) {
         SelectValue(
             UserRole.entries,
-            user.role,
+            role,
         ) {
             role = it
         }
