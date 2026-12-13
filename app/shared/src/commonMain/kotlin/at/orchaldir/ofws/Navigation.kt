@@ -15,6 +15,7 @@ import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.Navigator
 import at.orchaldir.ofws.network.createHttpClient
+import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.rpg.*
@@ -108,6 +109,15 @@ fun BasicNavigation() {
                         UserScreen(
                             state,
                             { backStack.add(UserNavRoute.Edit(it)) },
+                        )
+                    }
+                    entry<UserNavRoute.Details> { details ->
+                        UserDetails(
+                            state,
+                            details.id,
+                            onBack,
+                            { backStack.add(UserNavRoute.All) },
+                            { backStack.add(UserNavRoute.Edit(details.id)) },
                         )
                     }
                     entry<UserNavRoute.Edit> { edit ->

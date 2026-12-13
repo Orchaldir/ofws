@@ -3,12 +3,15 @@ package at.orchaldir.ofws.model
 import at.orchaldir.ofws.NavRoute
 import at.orchaldir.ofws.StatisticNavRoute
 import at.orchaldir.ofws.StatisticTypeNavRoute
+import at.orchaldir.ofws.UserNavRoute
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
+import at.orchaldir.ofws.model.user.UserId
 
 data class Navigator(val update: (NavRoute) -> Unit) {
 
     fun showDetails(id: StatisticId) = update(StatisticNavRoute.Details(id))
     fun showDetails(id: StatisticTypeId) = update(StatisticTypeNavRoute.Details(id))
+    fun showDetails(id: UserId) = update(UserNavRoute.Details(id))
 
 }

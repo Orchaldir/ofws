@@ -17,7 +17,7 @@ fun UserScreen(
     ElementScreen(
         state,
         state.clients.user,
-        {},
+        state.navigator::showDetails,
         onEdit,
     ) {
         listOf(
