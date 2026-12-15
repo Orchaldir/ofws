@@ -29,7 +29,7 @@ fun ShowUsage(state: GuiState, usage: ElementUsage) = SpacedColumn(spacedBy = 20
         ) {
             OutlinedButton(
                 onClick = {
-                    state.navigator.showGenericDetails(it.id() as Id)
+                    state.navigator.showElementDetails(it.id() as Id)
                 },
             ) {
                 ShowName(it)

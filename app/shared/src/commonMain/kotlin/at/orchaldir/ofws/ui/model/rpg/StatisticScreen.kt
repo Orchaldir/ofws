@@ -2,7 +2,6 @@ package at.orchaldir.ofws.ui.model.rpg
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.utils.SortStatistic
@@ -19,7 +18,6 @@ data class StatisticTableConfig(
 @Composable
 fun StatisticScreen(
     state: GuiState,
-    onEdit: (StatisticId) -> Unit,
 ) {
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
 
@@ -31,7 +29,6 @@ fun StatisticScreen(
         state,
         state.clients.statistic,
         state.navigator::showDetails,
-        onEdit,
         StatisticTableConfig(types.map { it.id }.toSet()),
         { config, statistics ->
             statistics

@@ -6,7 +6,6 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
 import at.orchaldir.ofws.ui.utils.ElementDetailsLink
-import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.Field
 
 @Composable
@@ -15,7 +14,6 @@ fun StatisticDetails(
     id: StatisticId,
     onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
@@ -29,7 +27,6 @@ fun StatisticDetails(
         statistic,
         onBack = onBack,
         onDelete = onDelete,
-        onEdit = onEdit
     ) {
         Field("Type") {
             ElementDetailsLink(state, statistic.type)

@@ -63,7 +63,6 @@ fun BasicNavigation() {
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(
                             state,
-                            { backStack.add(StatisticNavRoute.Edit(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Details> { details ->
@@ -72,7 +71,6 @@ fun BasicNavigation() {
                             details.id,
                             onBack,
                             { backStack.add(StatisticNavRoute.All) },
-                            { backStack.add(StatisticNavRoute.Edit(details.id)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
@@ -85,8 +83,7 @@ fun BasicNavigation() {
                     }
                     entry<StatisticTypeNavRoute.All> {
                         StatisticTypeScreen(
-                            state,
-                            { backStack.add(StatisticTypeNavRoute.Edit(it)) }
+                            state
                         )
                     }
                     entry<StatisticTypeNavRoute.Details> { details ->
@@ -95,7 +92,6 @@ fun BasicNavigation() {
                             details.id,
                             onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
-                            { backStack.add(StatisticTypeNavRoute.Edit(details.id)) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
@@ -108,7 +104,6 @@ fun BasicNavigation() {
                     entry<UserNavRoute.All> {
                         UserScreen(
                             state,
-                            { backStack.add(UserNavRoute.Edit(it)) },
                         )
                     }
                     entry<UserNavRoute.Details> { details ->
@@ -117,7 +112,6 @@ fun BasicNavigation() {
                             details.id,
                             onBack,
                             { backStack.add(UserNavRoute.All) },
-                            { backStack.add(UserNavRoute.Edit(details.id)) },
                         )
                     }
                     entry<UserNavRoute.Edit> { edit ->

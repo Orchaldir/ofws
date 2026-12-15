@@ -11,7 +11,6 @@ fun UserDetails(
     id: UserId,
     onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
 ) {
     var user by remember { mutableStateOf(state.elements().getUserStorage().getOrThrow(id)) }
 
@@ -25,6 +24,5 @@ fun UserDetails(
         user,
         onBack = onBack,
         onDelete = onDelete,
-        onEdit = onEdit
     )
 }

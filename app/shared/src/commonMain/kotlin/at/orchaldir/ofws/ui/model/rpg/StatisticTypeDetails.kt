@@ -11,7 +11,6 @@ fun StatisticTypeDetails(
     id: StatisticTypeId,
     onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
 ) {
     var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
 
@@ -25,6 +24,5 @@ fun StatisticTypeDetails(
         type,
         onBack = onBack,
         onDelete = onDelete,
-        onEdit = onEdit
     )
 }

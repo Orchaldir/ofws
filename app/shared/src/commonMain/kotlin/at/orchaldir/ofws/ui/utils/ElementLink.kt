@@ -29,7 +29,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetailsLink(
 ) = ElementLink<ID, ELEMENT>(
     state,
     id,
-    { state.navigator.showGenericDetails(id) },
+    { state.navigator.showElementDetails(id) },
 )
 
 @Composable

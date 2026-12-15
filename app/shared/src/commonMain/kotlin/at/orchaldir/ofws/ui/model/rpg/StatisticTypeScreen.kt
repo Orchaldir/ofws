@@ -3,7 +3,6 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.utils.ElementScreen
 import at.orchaldir.ofws.ui.utils.ShowInt
 import at.orchaldir.ofws.ui.utils.ShowName
@@ -12,7 +11,6 @@ import com.mamon.tablekmp.model.TableColumn
 @Composable
 fun StatisticTypeScreen(
     state: GuiState,
-    onEdit: (StatisticTypeId) -> Unit,
 ) {
     var statistics by remember { mutableStateOf(emptyList<Statistic>()) }
 
@@ -24,7 +22,6 @@ fun StatisticTypeScreen(
         state,
         state.clients.statisticType,
         state.navigator::showDetails,
-        onEdit,
     ) {
         listOf(
             TableColumn("Name") { ShowName(it) },
