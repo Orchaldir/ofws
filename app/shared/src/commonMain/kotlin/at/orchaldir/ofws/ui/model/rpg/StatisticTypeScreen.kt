@@ -21,7 +21,6 @@ fun StatisticTypeScreen(
     ElementScreen(
         state,
         state.clients.statisticType,
-        state.navigator::showDetails,
     ) {
         listOf(
             TableColumn("Name") { ShowName(it) },

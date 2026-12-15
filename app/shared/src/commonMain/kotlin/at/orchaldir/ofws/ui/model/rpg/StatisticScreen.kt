@@ -28,7 +28,6 @@ fun StatisticScreen(
     FilteredElementScreen(
         state,
         state.clients.statistic,
-        state.navigator::showDetails,
         StatisticTableConfig(types.map { it.id }.toSet()),
         { config, statistics ->
             statistics

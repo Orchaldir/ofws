@@ -14,7 +14,6 @@ fun UserScreen(
     ElementScreen(
         state,
         state.clients.user,
-        state.navigator::showDetails,
     ) {
         listOf(
             TableColumn("Name") { ShowName(it) },
