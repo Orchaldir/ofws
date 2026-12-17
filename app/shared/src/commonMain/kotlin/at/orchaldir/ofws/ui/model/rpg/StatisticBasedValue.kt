@@ -42,11 +42,7 @@ private fun InternalStatisticBasedValue(
             isTopLevel,
         )
 
-        is StatisticLookup -> {
-            val statistic = state.elements().getStatisticStorage().getOrThrow(value.statistic)
-
-            ShowName(statistic)
-        }
+        is StatisticLookup -> ElementDetailsLink(state, value.statistic)
 
         is SumOfValues -> DisplayValues(
             state,

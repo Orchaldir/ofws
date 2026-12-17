@@ -19,8 +19,6 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
     client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
     update: (Name) -> ELEMENT,
-    onUpdate: (ELEMENT) -> Unit,
-    onCancel: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
     val scope = rememberCoroutineScope()
@@ -48,9 +46,9 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
                     state.update(newElement)
                 }
 
-                onUpdate(newElement)
+                state.navigator.back()
             }
-            CancelButton(onClick = onCancel)
+            CancelButton(onClick = state.navigator::back)
         }
     }
 }

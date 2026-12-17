@@ -3,20 +3,16 @@ package at.orchaldir.ofws.ui.model.rpg
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementDetails
-import at.orchaldir.ofws.ui.utils.ElementLink
+import at.orchaldir.ofws.ui.utils.ElementDetailsLink
 import at.orchaldir.ofws.ui.utils.Field
 
 @Composable
 fun StatisticDetails(
     state: GuiState,
     id: StatisticId,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
-    onTypeDetails: (StatisticTypeId) -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
@@ -28,12 +24,10 @@ fun StatisticDetails(
         state,
         state.clients.statistic,
         statistic,
-        onBack = onBack,
         onDelete = onDelete,
-        onEdit = onEdit
     ) {
         Field("Type") {
-            ElementLink(state, statistic.type, onTypeDetails)
+            ElementDetailsLink(state, statistic.type)
         }
         Field("Base Value") {
             DisplayStatisticBasedValue(state, statistic.base)

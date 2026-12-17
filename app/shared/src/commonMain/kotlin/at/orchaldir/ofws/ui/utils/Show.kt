@@ -4,6 +4,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.nameWithSpaces
+
+@Composable
+fun <T : Enum<T>> ShowEnum(value: T) = Text(value.nameWithSpaces())
 
 @Composable
 fun ShowInt(value: Int) = Text(value.toString())

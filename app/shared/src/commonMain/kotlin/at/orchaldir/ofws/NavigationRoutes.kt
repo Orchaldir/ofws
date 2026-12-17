@@ -38,5 +38,8 @@ sealed interface UserNavRoute : NavRoute {
     data object All : UserNavRoute
 
     @Serializable
+    data class Details(val id: UserId) : UserNavRoute
+
+    @Serializable
     data class Edit(val id: UserId) : UserNavRoute
 }

@@ -12,7 +12,6 @@ import at.orchaldir.ofws.ui.utils.SelectValue
 fun UserEditor(
     state: GuiState,
     id: UserId,
-    onBack: () -> Unit,
 ) {
     var user by remember { mutableStateOf(state.elements().getUserStorage().getOrThrow(id)) }
 
@@ -23,7 +22,6 @@ fun UserEditor(
     UserEditor(
         state,
         user,
-        onBack,
     )
 }
 
@@ -31,7 +29,6 @@ fun UserEditor(
 private fun UserEditor(
     state: GuiState,
     user: User,
-    onBack: () -> Unit,
 ) {
     var role by remember { mutableStateOf(user.role) }
 
@@ -46,8 +43,6 @@ private fun UserEditor(
                 role,
             )
         },
-        { onBack() },
-        onBack,
     ) {
         SelectValue(
             UserRole.entries,

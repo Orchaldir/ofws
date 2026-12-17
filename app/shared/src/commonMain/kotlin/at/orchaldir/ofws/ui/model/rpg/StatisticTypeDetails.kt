@@ -9,9 +9,7 @@ import at.orchaldir.ofws.ui.utils.ElementDetails
 fun StatisticTypeDetails(
     state: GuiState,
     id: StatisticTypeId,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
 ) {
     var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
 
@@ -23,8 +21,6 @@ fun StatisticTypeDetails(
         state,
         state.clients.statisticType,
         type,
-        onBack = onBack,
         onDelete = onDelete,
-        onEdit = onEdit
     )
 }

@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.*
+import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.GuiState
@@ -33,9 +34,10 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
 
 @Composable
 fun DeleteButton(
+    state: GuiState,
     usage: ElementUsage,
     onClick: () -> Unit,
-) = DeleteTooltip(usage) { enabled ->
+) = DeleteTooltip(state, usage) { enabled ->
     DeleteButton(enabled, onClick)
 }
 
@@ -76,12 +78,14 @@ fun <ID : Id, ELEMENT : Element<ID>> DeleteTooltip(
     element: ELEMENT,
     content: @Composable (Boolean) -> Unit,
 ) = DeleteTooltip(
+    state,
     element.getUsage(state.elements()),
     content,
 )
 
 @Composable
 fun DeleteTooltip(
+    state: GuiState,
     usage: ElementUsage,
     content: @Composable (Boolean) -> Unit,
 ) {
@@ -89,12 +93,14 @@ fun DeleteTooltip(
         content(true)
     } else {
         TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(SpacingBetweenTooltipAndAnchor),
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.ABOVE,
+                SpacingBetweenTooltipAndAnchor
+            ),
             tooltip = {
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }
                 ) {
-                    ShowUsage(usage)
+                    ShowUsage(state, usage)
                 }
             },
             state = rememberTooltipState()

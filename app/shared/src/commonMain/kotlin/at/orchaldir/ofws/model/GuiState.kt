@@ -11,10 +11,11 @@ import io.ktor.client.*
 
 data class GuiState(
     val clients: Clients,
+    val navigator: Navigator,
     private var elements: ElementState = ElementState(),
 ) {
 
-    constructor(client: HttpClient) : this(Clients(client))
+    constructor(client: HttpClient, navigator: Navigator) : this(Clients(client), navigator)
 
     fun elements() = elements
 

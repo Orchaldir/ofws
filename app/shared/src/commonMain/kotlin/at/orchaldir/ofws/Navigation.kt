@@ -13,7 +13,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.Navigator
 import at.orchaldir.ofws.network.createHttpClient
+import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.rpg.*
@@ -23,7 +25,11 @@ import at.orchaldir.ofws.ui.utils.SpacedColumn
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
     val onBack: () -> Unit = { backStack.removeLast() }
-    val state = GuiState(createHttpClient())
+    val navigator = Navigator(
+        { backStack.add(it) },
+        { backStack.removeLast() },
+    )
+    val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
@@ -58,66 +64,43 @@ fun BasicNavigation() {
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
                     entry<StatisticNavRoute.All> {
-                        StatisticScreen(
-                            state,
-                            { backStack.add(StatisticNavRoute.Details(it)) },
-                            { backStack.add(StatisticNavRoute.Edit(it)) },
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
-                        )
+                        StatisticScreen(state)
                     }
                     entry<StatisticNavRoute.Details> { details ->
                         StatisticDetails(
                             state,
                             details.id,
-                            onBack,
                             { backStack.add(StatisticNavRoute.All) },
-                            { backStack.add(StatisticNavRoute.Edit(details.id)) },
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
-                        StatisticEditor(
-                            state,
-                            edit.id,
-                            onBack,
-                            { onBack() },
-                        )
+                        StatisticEditor(state, edit.id)
                     }
                     entry<StatisticTypeNavRoute.All> {
-                        StatisticTypeScreen(
-                            state,
-                            { backStack.add(StatisticTypeNavRoute.Details(it)) },
-                            { backStack.add(StatisticTypeNavRoute.Edit(it)) }
-                        )
+                        StatisticTypeScreen(state)
                     }
                     entry<StatisticTypeNavRoute.Details> { details ->
                         StatisticTypeDetails(
                             state,
                             details.id,
-                            onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
-                            { backStack.add(StatisticTypeNavRoute.Edit(details.id)) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
-                        StatisticTypeEditor(
-                            state,
-                            edit.id,
-                            onBack,
-                        )
+                        StatisticTypeEditor(state, edit.id)
                     }
                     entry<UserNavRoute.All> {
-                        UserScreen(
+                        UserScreen(state)
+                    }
+                    entry<UserNavRoute.Details> { details ->
+                        UserDetails(
                             state,
-                            { backStack.add(UserNavRoute.Edit(it)) },
+                            details.id,
+                            { backStack.add(UserNavRoute.All) },
                         )
                     }
                     entry<UserNavRoute.Edit> { edit ->
-                        UserEditor(
-                            state,
-                            edit.id,
-                            { backStack.add(UserNavRoute.All) },
-                        )
+                        UserEditor(state, edit.id)
                     }
                 },
             )

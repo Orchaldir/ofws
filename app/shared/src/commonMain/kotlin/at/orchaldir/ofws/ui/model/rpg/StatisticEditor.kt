@@ -13,8 +13,6 @@ import at.orchaldir.ofws.ui.utils.SelectValue
 fun StatisticEditor(
     state: GuiState,
     id: StatisticId,
-    onCancel: () -> Unit,
-    onUpdate: (Statistic) -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
 
@@ -25,8 +23,6 @@ fun StatisticEditor(
     StatisticEditor(
         state,
         statistic,
-        onCancel,
-        onUpdate,
     )
 }
 
@@ -34,8 +30,6 @@ fun StatisticEditor(
 private fun StatisticEditor(
     state: GuiState,
     statistic: Statistic,
-    onCancel: () -> Unit,
-    onUpdate: (Statistic) -> Unit,
 ) {
     var others by remember { mutableStateOf(emptyList<Statistic>()) }
     var types by remember { mutableStateOf(emptyList<StatisticType>()) }
@@ -63,8 +57,6 @@ private fun StatisticEditor(
                 unit,
             )
         },
-        onUpdate,
-        onCancel,
     ) {
         SelectValue(types, type) {
             type = it

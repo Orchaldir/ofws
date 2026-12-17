@@ -19,9 +19,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
     state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
-    onEdit: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
     val scope = rememberCoroutineScope()
@@ -37,17 +35,17 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
 
         content()
 
-        ShowUsageWithHeader(usage)
+        ShowUsageWithHeader(state, usage)
 
         SpacedRow {
-            EditButton(true, onEdit)
-            DeleteButton(usage) {
+            EditButton(true, { state.navigator.editElement(element.id()) })
+            DeleteButton(state, usage) {
                 scope.launch {
                     client.delete(element)
                     onDelete()
                 }
             }
-            BackButton(onBack)
+            BackButton(state.navigator::back)
         }
     }
 }

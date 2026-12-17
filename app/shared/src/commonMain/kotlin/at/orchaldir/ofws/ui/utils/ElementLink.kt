@@ -23,6 +23,16 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 }
 
 @Composable
+fun <ID : Id, ELEMENT : Element<ID>> ElementDetailsLink(
+    state: GuiState,
+    id: ID,
+) = ElementLink<ID, ELEMENT>(
+    state,
+    id,
+    { state.navigator.showElementDetails(id) },
+)
+
+@Composable
 fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
     state: GuiState,
     id: ID,
