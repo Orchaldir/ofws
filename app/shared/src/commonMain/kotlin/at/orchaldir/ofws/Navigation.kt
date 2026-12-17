@@ -25,7 +25,10 @@ import at.orchaldir.ofws.ui.utils.SpacedColumn
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
     val onBack: () -> Unit = { backStack.removeLast() }
-    val navigator = Navigator { backStack.add(it) }
+    val navigator = Navigator(
+        { backStack.add(it) },
+        { backStack.removeLast() },
+    )
     val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
         Pair(StatisticNavRoute.All, "Statistics"),
@@ -61,65 +64,43 @@ fun BasicNavigation() {
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
                     entry<StatisticNavRoute.All> {
-                        StatisticScreen(
-                            state,
-                        )
+                        StatisticScreen(state,)
                     }
                     entry<StatisticNavRoute.Details> { details ->
                         StatisticDetails(
                             state,
                             details.id,
-                            onBack,
                             { backStack.add(StatisticNavRoute.All) },
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
-                        StatisticEditor(
-                            state,
-                            edit.id,
-                            onBack,
-                            { onBack() },
-                        )
+                        StatisticEditor(state, edit.id,)
                     }
                     entry<StatisticTypeNavRoute.All> {
-                        StatisticTypeScreen(
-                            state
-                        )
+                        StatisticTypeScreen(state)
                     }
                     entry<StatisticTypeNavRoute.Details> { details ->
                         StatisticTypeDetails(
                             state,
                             details.id,
-                            onBack,
                             { backStack.add(StatisticTypeNavRoute.All) },
                         )
                     }
                     entry<StatisticTypeNavRoute.Edit> { edit ->
-                        StatisticTypeEditor(
-                            state,
-                            edit.id,
-                            onBack,
-                        )
+                        StatisticTypeEditor(state, edit.id)
                     }
                     entry<UserNavRoute.All> {
-                        UserScreen(
-                            state,
-                        )
+                        UserScreen(state)
                     }
                     entry<UserNavRoute.Details> { details ->
                         UserDetails(
                             state,
                             details.id,
-                            onBack,
                             { backStack.add(UserNavRoute.All) },
                         )
                     }
                     entry<UserNavRoute.Edit> { edit ->
-                        UserEditor(
-                            state,
-                            edit.id,
-                            { backStack.add(UserNavRoute.All) },
-                        )
+                        UserEditor(state, edit.id)
                     }
                 },
             )

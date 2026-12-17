@@ -10,7 +10,6 @@ import at.orchaldir.ofws.ui.utils.ElementEditor
 fun StatisticTypeEditor(
     state: GuiState,
     id: StatisticTypeId,
-    onBack: () -> Unit,
 ) {
     var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
 
@@ -28,7 +27,5 @@ fun StatisticTypeEditor(
                 name,
             )
         },
-        { onBack() },
-        onBack,
     )
 }

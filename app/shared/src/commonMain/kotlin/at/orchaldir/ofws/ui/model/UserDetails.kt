@@ -9,7 +9,6 @@ import at.orchaldir.ofws.ui.utils.ElementDetails
 fun UserDetails(
     state: GuiState,
     id: UserId,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var user by remember { mutableStateOf(state.elements().getUserStorage().getOrThrow(id)) }
@@ -22,7 +21,6 @@ fun UserDetails(
         state,
         state.clients.user,
         user,
-        onBack = onBack,
         onDelete = onDelete,
     )
 }

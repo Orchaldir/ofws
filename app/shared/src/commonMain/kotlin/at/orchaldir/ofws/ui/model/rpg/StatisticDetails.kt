@@ -12,7 +12,6 @@ import at.orchaldir.ofws.ui.utils.Field
 fun StatisticDetails(
     state: GuiState,
     id: StatisticId,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
 ) {
     var statistic by remember { mutableStateOf(state.elements().getStatisticStorage().getOrThrow(id)) }
@@ -25,7 +24,6 @@ fun StatisticDetails(
         state,
         state.clients.statistic,
         statistic,
-        onBack = onBack,
         onDelete = onDelete,
     ) {
         Field("Type") {

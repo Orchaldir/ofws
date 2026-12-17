@@ -19,7 +19,6 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
     state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     element: ELEMENT,
-    onBack: () -> Unit,
     onDelete: () -> Unit,
     content: @Composable () -> Unit = { },
 ) {
@@ -46,7 +45,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
                     onDelete()
                 }
             }
-            BackButton(onBack)
+            BackButton(state.navigator::back)
         }
     }
 }
