@@ -64,7 +64,7 @@ fun BasicNavigation() {
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
                     entry<StatisticNavRoute.All> {
-                        StatisticScreen(state,)
+                        StatisticScreen(state)
                     }
                     entry<StatisticNavRoute.Details> { details ->
                         StatisticDetails(
@@ -74,7 +74,7 @@ fun BasicNavigation() {
                         )
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
-                        StatisticEditor(state, edit.id,)
+                        StatisticEditor(state, edit.id)
                     }
                     entry<StatisticTypeNavRoute.All> {
                         StatisticTypeScreen(state)
