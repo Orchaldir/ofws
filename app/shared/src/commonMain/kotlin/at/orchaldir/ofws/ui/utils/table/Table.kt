@@ -5,13 +5,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalGridApi::class)
 @Composable
@@ -23,7 +22,10 @@ fun <T> TableNew(
     val totalWeight: Float = columns
         .map { it.weight }
         .sum()
-    val border = Modifier.fillMaxSize().border(1.dp, config.borderColor)
+    val border = Modifier
+        .fillMaxSize()
+        .border(config.borderWidth, config.borderColor)
+        .padding(start = config.paddingFront)
 
     Grid(
         config = {
@@ -38,12 +40,14 @@ fun <T> TableNew(
         },
     ) {
         columns.forEach { column ->
-            Text(column.name, fontWeight = FontWeight.Bold, modifier = border)
+            Box(border, CenterStart) {
+                Text(column.name, fontWeight = FontWeight.Bold)
+            }
         }
 
         items.forEach { item ->
             columns.forEach { column ->
-                Box(border) {
+                Box(border, CenterStart) {
                     column.content(item)
                 }
             }

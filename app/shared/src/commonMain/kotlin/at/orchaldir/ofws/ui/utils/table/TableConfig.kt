@@ -8,4 +8,6 @@ data class TableConfigNew(
     val rowHeight: Dp = 60.dp,
     val headerHeight: Dp = 60.dp,
     val borderColor: Color = Color.Black,
+    val borderWidth: Dp = 1.dp,
+    val paddingFront: Dp = 15.dp,
 )
