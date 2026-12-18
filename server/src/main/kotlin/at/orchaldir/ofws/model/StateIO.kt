@@ -30,6 +30,7 @@ fun loadStorageForType(path: String, origin: String, type: String) = when (type)
 fun ServerState.save() {
     logger.info { "Save to $path" }
 
+    saveStorage(path, elements.getCharacterTemplateStorage())
     saveStorage(path, elements.getStatisticStorage())
     saveStorage(path, elements.getStatisticTypeStorage())
     saveStorage(path, elements.getUserStorage())
