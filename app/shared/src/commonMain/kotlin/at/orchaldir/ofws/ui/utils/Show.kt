@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.ui.utils
 
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.utils.name.Name
@@ -16,6 +17,8 @@ fun ShowInt(value: Int) = Text(value.toString())
 fun SkipZero(value: Int?) {
     if (value != null && value != 0) {
         ShowInt(value)
+    } else {
+        Text("")
     }
 }
 

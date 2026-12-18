@@ -54,7 +54,7 @@ private fun ShowStatistics(
     TableNew(
         sorted,
         listOf(
-            TableColumnNew("Name") { ShowName(it) },
+            TableColumnNew(statisticType.name.text) { ShowName(it) },
             TableColumnNew("Modifier") { SkipZero(statblock.statistics[it.id]) },
         )
     )
