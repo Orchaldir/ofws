@@ -12,10 +12,14 @@ fun <T> TableNew(
     items: List<T>,
     columns: List<TableColumnNew<T>>,
 ) {
+    val totalWeight: Float = columns
+        .map { it.weight }
+        .sum()
+
     Grid(
         config = {
-            repeat(columns.size) {
-                column(100.dp)
+            columns.forEach {
+                column(it.weight / totalWeight)
             }
             repeat(items.size + 1) {
                 row(100.dp)
