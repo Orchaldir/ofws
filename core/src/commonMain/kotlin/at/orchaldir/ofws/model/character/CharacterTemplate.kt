@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
@@ -22,6 +23,7 @@ value class CharacterTemplateId(val identifier: String) : Id {
 data class CharacterTemplate(
     val id: CharacterTemplateId,
     val name: Name = Name.init(id),
+    val statblock: Statblock = Statblock(),
 ) : Element<CharacterTemplateId> {
 
     override fun id() = id
