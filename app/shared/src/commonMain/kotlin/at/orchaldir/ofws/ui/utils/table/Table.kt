@@ -21,7 +21,7 @@ fun <T> TableNew(
     config: TableConfigNew = TableConfigNew(),
 ) {
     val totalWeight: Float = columns
-        .map { it.weight }
+        .map { it.weight() }
         .sum()
     val header = Modifier
         .fillMaxSize()
@@ -36,7 +36,7 @@ fun <T> TableNew(
     Grid(
         config = {
             columns.forEach {
-                column(it.weight / totalWeight)
+                column(it.weight() / totalWeight)
             }
 
             row(config.headerHeight)
@@ -47,14 +47,14 @@ fun <T> TableNew(
     ) {
         columns.forEach { column ->
             Box(header, CenterStart) {
-                Text(column.name, fontWeight = FontWeight.Bold)
+                Text(column.name(), fontWeight = FontWeight.Bold)
             }
         }
 
         items.forEach { item ->
             columns.forEach { column ->
                 Box(body, CenterStart) {
-                    column.content(item)
+                    column.composable(item)
                 }
             }
         }
