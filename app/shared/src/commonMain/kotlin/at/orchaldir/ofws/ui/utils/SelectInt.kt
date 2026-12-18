@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun SelectInt(
     start: Int,
-    label: String,
+    label: String?,
     min: Int,
     max: Int,
     onChange: (Int) -> Unit,
@@ -25,10 +25,12 @@ fun SelectInt(
     Row(
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = "$label:",
-            fontWeight = FontWeight.Bold,
-        )
+        if (label != null) {
+            Text(
+                text = "$label:",
+                fontWeight = FontWeight.Bold,
+            )
+        }
         Box(modifier = boxWidth)
         Text(text = current.toInt().toString())
         Box(modifier = boxWidth)

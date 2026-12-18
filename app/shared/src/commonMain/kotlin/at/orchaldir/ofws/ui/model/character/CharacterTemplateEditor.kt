@@ -4,6 +4,8 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.ui.model.rpg.statblock.EditStatblock
 import at.orchaldir.ofws.ui.utils.ElementEditor
 
 @Composable
@@ -11,15 +13,15 @@ fun CharacterTemplateEditor(
     state: GuiState,
     id: CharacterTemplateId,
 ) {
-    var user by remember { mutableStateOf(state.elements().getCharacterTemplateStorage().getOrThrow(id)) }
+    var template by remember { mutableStateOf(state.elements().getCharacterTemplateStorage().getOrThrow(id)) }
 
     LaunchedEffect(id) {
-        user = state.elements().getCharacterTemplateStorage().getOrThrow(id)
+        template = state.elements().getCharacterTemplateStorage().getOrThrow(id)
     }
 
     CharacterTemplateEditor(
         state,
-        user,
+        template,
     )
 }
 
@@ -28,6 +30,8 @@ private fun CharacterTemplateEditor(
     state: GuiState,
     template: CharacterTemplate,
 ) {
+    var statblock by remember { mutableStateOf(template.statblock) }
+
     ElementEditor(
         state,
         state.clients.characterTemplate,
@@ -36,7 +40,12 @@ private fun CharacterTemplateEditor(
             CharacterTemplate(
                 template.id,
                 name,
+                statblock,
             )
         },
-    )
+    ) {
+        EditStatblock(state, statblock) {
+            statblock = it
+        }
+    }
 }
