@@ -3,6 +3,9 @@ package at.orchaldir.ofws.ui.utils.table
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.ui.utils.ShowInt
+import at.orchaldir.ofws.ui.utils.ShowName
+import at.orchaldir.ofws.utils.Element
+import at.orchaldir.ofws.utils.Id
 
 sealed class TableColumnNew<T> {
 
@@ -46,6 +49,18 @@ data class IntTableColumn<T>(
             Text("")
         }
     }
+}
+
+data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
+    val name: String,
+    val weight: Float = 1f,
+) : TableColumnNew<ELEMENT>() {
+
+    override fun name() = name
+    override fun weight() = weight
+
+    @Composable
+    override fun composable(item: ELEMENT) = ShowName(item)
 }
 
 data class StringTableColumn<T>(

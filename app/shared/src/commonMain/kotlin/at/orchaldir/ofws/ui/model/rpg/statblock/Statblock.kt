@@ -9,6 +9,7 @@ import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
+import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.TableColumnNew
 import at.orchaldir.ofws.ui.utils.table.TableNew
@@ -40,7 +41,7 @@ private fun ShowStatistics(
     TableNew(
         sorted,
         listOf(
-            StringTableColumn(statisticType.name.text) { it.name.text },
+            NameTableColumn(statisticType.name.text),
             IntTableColumn("Modifier") { statblock.statistics[it.id] },
         )
     )
@@ -87,7 +88,7 @@ private fun EditStatistics(
     TableNew(
         sorted,
         listOf(
-            StringTableColumn(statisticType.name.text) { it.name.text },
+            NameTableColumn(statisticType.name.text),
             GenericTableColumn("Modifier") {
                 SelectInt(
                     statisticMap[it.id] ?: 0,
