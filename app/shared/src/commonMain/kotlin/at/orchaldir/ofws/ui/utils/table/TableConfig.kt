@@ -1,0 +1,9 @@
+package at.orchaldir.ofws.ui.utils.table
+
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+data class TableConfigNew(
+    val rowHeight: Dp = 60.dp,
+    val headerHeight: Dp = 60.dp,
+)

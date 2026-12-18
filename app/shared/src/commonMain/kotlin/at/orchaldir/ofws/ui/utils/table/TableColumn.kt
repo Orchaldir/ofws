@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui.utils
+package at.orchaldir.ofws.ui.utils.table
 
 import androidx.compose.runtime.Composable
 
