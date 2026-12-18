@@ -52,7 +52,7 @@ fun StatisticScreen(
         }
     ) {
         listOf(
-            TableColumn("Name") { ShowName(it) },
+            nameColumn(),
             TableColumn("Type") {
                 ElementLink(types, it.type, state.navigator::showDetails)
             },
