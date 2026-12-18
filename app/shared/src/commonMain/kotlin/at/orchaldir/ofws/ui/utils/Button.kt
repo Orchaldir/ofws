@@ -4,7 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.*
-import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.GuiState
@@ -93,9 +92,8 @@ fun DeleteTooltip(
         content(true)
     } else {
         TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.ABOVE,
-                SpacingBetweenTooltipAndAnchor
-            ),
+            positionProvider = TooltipDefaults
+                .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
             tooltip = {
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }

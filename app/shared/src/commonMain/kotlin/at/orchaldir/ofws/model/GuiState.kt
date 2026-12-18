@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.model
 
 
+import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
 import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
 import at.orchaldir.ofws.model.user.USER
@@ -36,6 +37,7 @@ data class GuiState(
     }
 
     private suspend fun updateElements(type: String, oldElements: ElementState): ElementState = when (type) {
+        CHARACTER_TEMPLATE -> updateElements(type, clients.characterTemplate, oldElements)
         STATISTIC -> updateElements(type, clients.statistic, oldElements)
         STATISTIC_TYPE -> updateElements(type, clients.statisticType, oldElements)
         USER -> updateElements(type, clients.user, oldElements)

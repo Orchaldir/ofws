@@ -73,7 +73,7 @@ fun BasicNavigation() {
                         CharacterTemplateDetails(
                             state,
                             details.id,
-                            { backStack.add(StatisticNavRoute.All) },
+                            { backStack.add(CharacterTemplateNavRoute.All) },
                         )
                     }
                     entry<CharacterTemplateNavRoute.Edit> { edit ->
