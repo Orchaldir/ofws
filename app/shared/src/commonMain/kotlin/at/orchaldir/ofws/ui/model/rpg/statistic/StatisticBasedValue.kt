@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui.model.rpg
+package at.orchaldir.ofws.ui.model.rpg.statistic
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
