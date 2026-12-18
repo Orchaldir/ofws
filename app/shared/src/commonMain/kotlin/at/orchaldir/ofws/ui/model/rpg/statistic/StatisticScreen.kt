@@ -11,7 +11,6 @@ import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.model.TableColumn
 
 data class StatisticTableConfig(
-    val displayedTypes: Set<StatisticTypeId>,
     val sort: SortStatistic = SortStatistic.Name,
 )
 
@@ -19,30 +18,15 @@ data class StatisticTableConfig(
 fun StatisticScreen(
     state: GuiState,
 ) {
-    var types by remember { mutableStateOf(emptyList<StatisticType>()) }
-
-    LaunchedEffect(Unit) {
-        types = state.elements().getStatisticTypeStorage().getList()
-    }
-
     FilteredElementScreen(
         state,
         state.clients.statistic,
-        StatisticTableConfig(types.map { it.id }.toSet()),
+        StatisticTableConfig(),
         { config, statistics ->
             statistics
-                .filter { s ->
-                    config.displayedTypes.any { s.type == it }
-                }
                 .sort(config.sort)
         },
         { config, updateConfig ->
-            SelectValues(
-                types,
-                config.displayedTypes,
-            ) {
-                updateConfig(config.copy(displayedTypes = it))
-            }
             SelectValue(
                 SortStatistic.entries,
                 config.sort,
@@ -54,7 +38,7 @@ fun StatisticScreen(
         listOf(
             nameColumn(),
             TableColumn("Type") {
-                ElementLink(types, it.type, state.navigator::showDetails)
+                ElementLink(state, it.type, state.navigator::showDetails)
             },
             TableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
             TableColumn("Base Value") { DisplayStatisticBasedValue(state, it.base) },
