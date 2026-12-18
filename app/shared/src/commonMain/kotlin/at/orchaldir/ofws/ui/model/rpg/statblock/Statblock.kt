@@ -30,6 +30,8 @@ import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.ui.utils.ShowName
 import at.orchaldir.ofws.ui.utils.SkipZero
+import at.orchaldir.ofws.ui.utils.TableColumnNew
+import at.orchaldir.ofws.ui.utils.TableNew
 import at.orchaldir.ofws.ui.utils.nameColumn
 import at.orchaldir.ofws.ui.utils.skipZeroColumn
 import at.orchaldir.ofws.utils.sort
@@ -62,23 +64,13 @@ private fun ShowStatistics(
     val statistics = state.elements().getStatisticsOfType(statisticType)
     val sorted = statistics.sort()
 
-    Grid(
-        config = {
-            repeat(2) {
-                column(100.dp)
-            }
-            repeat(3) {
-                row(100.dp)
-            }
-        }
-    ) {
-        Text("1")
-        Text("2")
-        Text("3")
-        Text("4")
-        Text("5")
-        Text("6")
-    }
+    TableNew(
+        sorted,
+        listOf(
+            TableColumnNew("Name") { ShowName(it) },
+            TableColumnNew("Modifier") { SkipZero(statblock.statistics[it.id]) },
+        )
+    )
 
     Table(
         items = sorted,
