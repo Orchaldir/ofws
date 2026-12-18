@@ -2,7 +2,14 @@
  "version": 1,
  "elements": {
   "app_0": {
-   "id": "app_0"
+   "id": "app_0",
+   "statblock": {
+    "statistics": {
+     "app_2": 7,
+     "app_3": -49,
+     "app_0": 9
+    }
+   }
   }
  }
 }

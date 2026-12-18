@@ -1,31 +1,15 @@
 package at.orchaldir.ofws.ui.model.rpg.statblock
 
-import androidx.compose.foundation.layout.ExperimentalGridApi
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.selector.getStatisticsOfType
-import at.orchaldir.ofws.ui.utils.FieldElementLinks
-import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.ShowDetails
-import at.orchaldir.ofws.ui.utils.ShowName
-import at.orchaldir.ofws.ui.utils.SkipZero
+import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.TableColumnNew
 import at.orchaldir.ofws.ui.utils.table.TableNew
-import at.orchaldir.ofws.ui.utils.nameColumn
-import at.orchaldir.ofws.ui.utils.skipZeroColumn
 import at.orchaldir.ofws.utils.sort
-import com.mamon.tablekmp.component.Table
-import com.mamon.tablekmp.model.TableColors
-import com.mamon.tablekmp.model.TableColumn
-import kotlin.collections.plus
 
 // show
 
@@ -41,7 +25,6 @@ fun ShowStatblock(
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 private fun ShowStatistics(
     state: GuiState,
@@ -57,19 +40,6 @@ private fun ShowStatistics(
             TableColumnNew(statisticType.name.text) { ShowName(it) },
             TableColumnNew("Modifier") { SkipZero(statblock.statistics[it.id]) },
         )
-    )
-
-    Table(
-        items = sorted,
-        columns = listOf(
-            nameColumn(),
-            skipZeroColumn("Modifier") {
-                statblock.statistics[it.id]
-            },
-        ),
-        colors = TableColors(
-            headerContainerColor = Color.Gray,
-        ),
     )
 }
 
@@ -111,15 +81,11 @@ private fun EditStatistics(
     val statistics = state.elements().getStatisticsOfType(statisticType)
     val sorted = statistics.sort()
 
-    ShowName(statisticType)
-
-    FieldElementLinks( "List", sorted) {}
-
-    Table(
-        items = sorted,
-        columns = listOf(
-            nameColumn(),
-            TableColumn("Modifier") {
+    TableNew(
+        sorted,
+        listOf(
+            TableColumnNew(statisticType.name.text) { ShowName(it) },
+            TableColumnNew("Modifier") {
                 SelectInt(
                     statisticMap[it.id] ?: 0,
                     null,
@@ -129,9 +95,6 @@ private fun EditStatistics(
                     onChange(it.id, newValue)
                 }
             },
-        ),
-        colors = TableColors(
-            headerContainerColor = Color.Gray,
-        ),
+        )
     )
 }
