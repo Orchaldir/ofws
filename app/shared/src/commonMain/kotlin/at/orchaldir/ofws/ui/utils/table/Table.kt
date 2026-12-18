@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.ui.utils.table
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalGridApi
@@ -22,7 +23,12 @@ fun <T> TableNew(
     val totalWeight: Float = columns
         .map { it.weight }
         .sum()
-    val border = Modifier
+    val header = Modifier
+        .fillMaxSize()
+        .background(config.headerBackground)
+        .border(config.borderWidth, config.borderColor)
+        .padding(start = config.paddingFront)
+    val body = Modifier
         .fillMaxSize()
         .border(config.borderWidth, config.borderColor)
         .padding(start = config.paddingFront)
@@ -40,14 +46,14 @@ fun <T> TableNew(
         },
     ) {
         columns.forEach { column ->
-            Box(border, CenterStart) {
+            Box(header, CenterStart) {
                 Text(column.name, fontWeight = FontWeight.Bold)
             }
         }
 
         items.forEach { item ->
             columns.forEach { column ->
-                Box(border, CenterStart) {
+                Box(body, CenterStart) {
                     column.content(item)
                 }
             }
