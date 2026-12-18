@@ -19,9 +19,12 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.UndefinedStatisticCost
 import at.orchaldir.ofws.selector.getStatisticsOfType
+import at.orchaldir.ofws.ui.utils.FieldElementLinks
+import at.orchaldir.ofws.ui.utils.FieldList
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.ShowDetails
+import at.orchaldir.ofws.ui.utils.ShowName
 import at.orchaldir.ofws.ui.utils.SkipZero
 import at.orchaldir.ofws.ui.utils.nameColumn
 import at.orchaldir.ofws.ui.utils.skipZeroColumn
@@ -29,6 +32,7 @@ import at.orchaldir.ofws.utils.sort
 import com.mamon.tablekmp.component.Table
 import com.mamon.tablekmp.model.TableColors
 import com.mamon.tablekmp.model.TableColumn
+import kotlin.collections.plus
 
 // show
 
@@ -43,6 +47,7 @@ fun ShowStatblock(
         }
     }
 }
+
 @Composable
 private fun ShowStatistics(
     state: GuiState,
@@ -90,29 +95,45 @@ fun EditStatblock(
 
     ShowDetails("Statblock") {
         state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
-            val statistics = state.elements().getStatisticsOfType(statisticType)
-            val sorted = statistics.sort()
-
-            Table(
-                items = sorted,
-                columns = listOf(
-                    nameColumn(),
-                    TableColumn("Modifier") {
-                        SelectInt(
-                            statisticMap[it.id] ?: 0,
-                            null,
-                            -100,
-                            +100,
-                        ) { newValue ->
-                            statisticMap += it.id to newValue
-                            update()
-                        }
-                    },
-                ),
-                colors = TableColors(
-                    headerContainerColor = Color.Gray,
-                ),
-            )
+            EditStatistics(state, statisticMap, statisticType) { statistic, newValue ->
+                statisticMap += statistic to newValue
+                update()
+            }
         }
     }
+}
+
+@Composable
+private fun EditStatistics(
+    state: GuiState,
+    statisticMap: Map<StatisticId, Int>,
+    statisticType: StatisticType,
+    onChange: (StatisticId, Int) -> Unit,
+) {
+    val statistics = state.elements().getStatisticsOfType(statisticType)
+    val sorted = statistics.sort()
+
+    ShowName(statisticType)
+
+    FieldElementLinks( "List", sorted) {}
+
+    Table(
+        items = sorted,
+        columns = listOf(
+            nameColumn(),
+            TableColumn("Modifier") {
+                SelectInt(
+                    statisticMap[it.id] ?: 0,
+                    null,
+                    -100,
+                    +100,
+                ) { newValue ->
+                    onChange(it.id, newValue)
+                }
+            },
+        ),
+        colors = TableColors(
+            headerContainerColor = Color.Gray,
+        ),
+    )
 }
