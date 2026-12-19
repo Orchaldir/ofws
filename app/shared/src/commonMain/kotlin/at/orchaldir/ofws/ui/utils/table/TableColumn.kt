@@ -13,6 +13,7 @@ sealed class TableColumnNew<T> {
     abstract fun weight(): Float
     open fun isSortable(): Boolean = false
     @Composable abstract fun composable(item: T)
+    open fun sort(items: List<T>): List<T> = items
 
 }
 
@@ -52,6 +53,9 @@ data class IntTableColumn<T>(
             Text("")
         }
     }
+
+    override fun sort(items: List<T>): List<T> = items
+        .sortedBy { content(it) }
 }
 
 data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
@@ -65,6 +69,9 @@ data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
 
     @Composable
     override fun composable(item: ELEMENT) = ShowName(item)
+
+    override fun sort(items: List<ELEMENT>): List<ELEMENT> = items
+        .sortedBy { it.name().text }
 }
 
 data class StringTableColumn<T>(
@@ -81,4 +88,7 @@ data class StringTableColumn<T>(
     override fun composable(item: T) {
         Text(content(item))
     }
+
+    override fun sort(items: List<T>): List<T> = items
+        .sortedBy { content(it) }
 }

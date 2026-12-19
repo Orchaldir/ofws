@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import at.orchaldir.ofws.ui.utils.SortableAscendingIconButton
 import at.orchaldir.ofws.ui.utils.SortableIconButton
 import at.orchaldir.ofws.ui.utils.SpacedRow
 
@@ -55,8 +56,16 @@ fun <T> TableNew(
             if (column.isSortable()) {
                 SpacedRow(header) {
                     Text(column.name(), fontWeight = FontWeight.Bold)
-                    SortableIconButton {
-                        sortIndex = index
+
+                    if (sortIndex == index) {
+                        SortableAscendingIconButton {
+
+                        }
+                    }
+                    else {
+                        SortableIconButton {
+                            sortIndex = index
+                        }
                     }
                 }
             } else {
@@ -66,7 +75,13 @@ fun <T> TableNew(
             }
         }
 
-        items.forEach { item ->
+        val sorted = if (sortIndex != null) {
+            columns[sortIndex!!].sort(items)
+        } else {
+            items
+        }
+
+        sorted.forEach { item ->
             columns.forEach { column ->
                 Box(body, CenterStart) {
                     column.composable(item)
