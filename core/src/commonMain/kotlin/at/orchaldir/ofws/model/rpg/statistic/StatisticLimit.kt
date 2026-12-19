@@ -7,8 +7,8 @@ import kotlinx.serialization.Serializable
 enum class StatisticLimitType {
     Absolute,
     Relative,
-    Unmodifiable,
     Undefined,
+    Unmodifiable,
 }
 
 @Serializable
@@ -17,15 +17,15 @@ sealed class StatisticLimit {
     fun getType() = when (this) {
         is AbsoluteStatisticLimit -> StatisticLimitType.Absolute
         is RelativeStatisticLimit -> StatisticLimitType.Relative
-        UnmodifiableStatistic -> StatisticLimitType.Unmodifiable
         UndefinedStatisticLimit -> StatisticLimitType.Undefined
+        UnmodifiableStatistic -> StatisticLimitType.Unmodifiable
     }
 
     fun getRelativeRange(base: Int, default: Int) = when (this) {
         is AbsoluteStatisticLimit -> range - base
         is RelativeStatisticLimit -> range
-        UnmodifiableStatistic -> RangeInt(0, 0)
         UndefinedStatisticLimit -> RangeInt(-default, +default)
+        UnmodifiableStatistic -> RangeInt(0, 0)
     }
 }
 
