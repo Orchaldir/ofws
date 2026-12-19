@@ -4,6 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.ui.utils.ElementLink
+import at.orchaldir.ofws.ui.utils.ShowEnum
 import at.orchaldir.ofws.ui.utils.ShowInt
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
@@ -16,6 +17,23 @@ sealed class TableColumnNew<T> {
     @Composable abstract fun composable(item: T)
     open fun sort(items: List<T>): List<T> = items
 
+}
+
+data class EnumTableColumn<T, E : Enum<E>>(
+    val name: String,
+    val weight: Float = 1f,
+    val content: (item: T) -> E,
+) : TableColumnNew<T>() {
+
+    override fun name() = name
+    override fun weight() = weight
+    override fun isSortable() = true
+
+    @Composable
+    override fun composable(item: T) = ShowEnum(content(item))
+
+    override fun sort(items: List<T>): List<T> = items
+        .sortedBy { content(it) }
 }
 
 data class GenericTableColumn<T>(
@@ -110,9 +128,7 @@ data class StringTableColumn<T>(
     override fun isSortable() = true
 
     @Composable
-    override fun composable(item: T) {
-        Text(content(item))
-    }
+    override fun composable(item: T) = Text(content(item))
 
     override fun sort(items: List<T>): List<T> = items
         .sortedBy { content(it) }
