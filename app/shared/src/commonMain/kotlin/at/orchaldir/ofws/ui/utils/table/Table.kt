@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import at.orchaldir.ofws.ui.utils.SortableAscendingIconButton
+import at.orchaldir.ofws.ui.utils.SortableDescendingIconButton
 import at.orchaldir.ofws.ui.utils.SortableIconButton
 import at.orchaldir.ofws.ui.utils.SpacedRow
 
@@ -34,6 +35,7 @@ fun <T> TableNew(
 
         mutableStateOf(firstIndex)
     }
+    var isAscending by remember { mutableStateOf(true) }
     val totalWeight: Float = columns
         .map { it.weight() }
         .sum()
@@ -58,13 +60,20 @@ fun <T> TableNew(
                     Text(column.name(), fontWeight = FontWeight.Bold)
 
                     if (sortIndex == index) {
-                        SortableAscendingIconButton {
-
+                        if (isAscending) {
+                            SortableAscendingIconButton {
+                                isAscending = false
+                            }
+                        } else {
+                            SortableDescendingIconButton {
+                                isAscending = true
+                            }
                         }
                     }
                     else {
                         SortableIconButton {
                             sortIndex = index
+                            isAscending = true
                         }
                     }
                 }

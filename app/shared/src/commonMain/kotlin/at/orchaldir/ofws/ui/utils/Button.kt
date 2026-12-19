@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -166,6 +167,15 @@ fun SortableAscendingIconButton(
     onClick = onClick,
 ) {
     Icon(painter = rememberVectorPainter(Icons.Rounded.KeyboardArrowUp), "Sorted Ascending")
+}
+
+@Composable
+fun SortableDescendingIconButton(
+    onClick: () -> Unit,
+) = IconButton(
+    onClick = onClick,
+) {
+    Icon(painter = rememberVectorPainter(Icons.Rounded.KeyboardArrowDown), "Sorted Descending")
 }
 
 @Composable

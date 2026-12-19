@@ -19,9 +19,9 @@ fun ShowDetails(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, Color.Black, RoundedCornerShape(16.dp))
+            .border(1.dp, Color.Black, RoundedCornerShape(20.dp))
     ) {
-        SpacedColumn(Modifier.padding(12.dp)) {
+        SpacedColumn(Modifier.padding(20.dp), spacedBy = 20.dp) {
             if (label != null) {
                 Text(label)
             }
