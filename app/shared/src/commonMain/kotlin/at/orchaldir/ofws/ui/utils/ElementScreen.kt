@@ -22,31 +22,11 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
     state: GuiState,
     client: ElementClient<ID, ELEMENT>,
     getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
-) = FilteredElementScreen(
-    state,
-    client,
-    0,
-    { _, elements -> elements },
-    { _, _ -> },
-    getColumns,
-)
-
-@Composable
-fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
-    state: GuiState,
-    client: ElementClient<ID, ELEMENT>,
-    filterConfig: FC,
-    filter: (FC, List<ELEMENT>) -> List<ELEMENT>,
-    filterUI: @Composable (FC, (FC) -> Unit) -> Unit,
-    getColumns: (List<ELEMENT>) -> List<TableColumn<ELEMENT>>,
 ) {
-    var currentFilterConfig by remember { mutableStateOf(filterConfig) }
     var elements by remember { mutableStateOf(emptyList<ELEMENT>()) }
-    var filteredElements by remember { mutableStateOf(emptyList<ELEMENT>()) }
     val scope = rememberCoroutineScope()
     val update: suspend () -> Unit = {
         elements = client.getAll()
-        filteredElements = filter(currentFilterConfig, elements)
     }
     val actionsColumn = TableColumn<ELEMENT>("Actions") { element ->
         Row {
@@ -83,15 +63,8 @@ fun <ID : Id, ELEMENT : Element<ID>, FC> FilteredElementScreen(
             Icon(painter = rememberVectorPainter(Icons.Rounded.Add), "Add User")
         }
 
-        filterUI(currentFilterConfig) {
-            scope.launch {
-                currentFilterConfig = it
-                update()
-            }
-        }
-
         Table(
-            items = filteredElements,
+            items = elements,
             columns = columnsWithActions,
             colors = TableColors(
                 headerContainerColor = Color.Gray,
