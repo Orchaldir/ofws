@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.DivisionOfValues
 import at.orchaldir.ofws.model.rpg.statistic.FixedNumber
 import at.orchaldir.ofws.model.rpg.statistic.ProductOfValues
@@ -51,5 +52,9 @@ data class Statblock(
         is SumOfValues -> base.values
             .mapNotNull { resolve(state, it) }
             .reduceOrNull { sum, value -> sum + value }
+    }
+
+    fun validate(state: ServerState) {
+        state.elements.getStatisticStorage().require(statistics.keys)
     }
 }
