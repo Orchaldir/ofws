@@ -9,7 +9,8 @@ import io.ktor.client.plugins.resources.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 
-class CharacterTemplateClient(private val httpClient: HttpClient) : ElementClient<CharacterTemplateId, CharacterTemplate> {
+class CharacterTemplateClient(private val httpClient: HttpClient) :
+    ElementClient<CharacterTemplateId, CharacterTemplate> {
 
     override suspend fun create(): CharacterTemplateId =
         httpClient.get(CharacterTemplateRoutes.Create()).body()

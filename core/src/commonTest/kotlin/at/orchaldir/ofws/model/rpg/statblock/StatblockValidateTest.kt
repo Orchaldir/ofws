@@ -1,23 +1,13 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
+import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.STATISTIC_ID_0
-import at.orchaldir.ofws.model.STATISTIC_ID_1
+import at.orchaldir.ofws.model.STATISTIC_ID_UNKNOWN
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.rpg.statistic.FixedNumber
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.utils.ElementState
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
-import kotlin.test.assertEquals
-import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.model.STATISTIC_ID_UNKNOWN
-import at.orchaldir.ofws.model.ServerState
-import at.orchaldir.ofws.model.rpg.statistic.DivisionOfValues
-import at.orchaldir.ofws.model.rpg.statistic.ProductOfValues
-import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
-import at.orchaldir.ofws.model.rpg.statistic.SumOfValues
 
 class StatblockValidateTest {
 

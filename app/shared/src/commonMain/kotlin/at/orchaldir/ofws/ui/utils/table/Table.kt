@@ -4,11 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.text.font.FontWeight
 import at.orchaldir.ofws.ui.utils.SortableAscendingIconButton
@@ -64,8 +60,7 @@ fun <T> Table(
                                 isAscending = true
                             }
                         }
-                    }
-                    else {
+                    } else {
                         SortableIconButton {
                             sortIndex = index
                             isAscending = true

@@ -21,12 +21,7 @@ import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateDetails
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateEditor
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateScreen
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticDetails
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticEditor
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticScreen
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticTypeDetails
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticTypeEditor
-import at.orchaldir.ofws.ui.model.rpg.statistic.StatisticTypeScreen
+import at.orchaldir.ofws.ui.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
 
 @Composable

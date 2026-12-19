@@ -7,11 +7,7 @@ import at.orchaldir.ofws.model.STATISTIC_ID_1
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
-import at.orchaldir.ofws.utils.Element
-import at.orchaldir.ofws.utils.ElementState
-import at.orchaldir.ofws.utils.ElementUsage
-import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.Storage
+import at.orchaldir.ofws.utils.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -42,7 +38,11 @@ class StatisticUsageTest {
         assertUsage(state, statistic, template)
     }
 
-    private fun <ID : Id, ELEMENT : Element<ID>> assertUsage(state: ElementState, statistic: Statistic, blockingElement: ELEMENT? = null) {
+    private fun <ID : Id, ELEMENT : Element<ID>> assertUsage(
+        state: ElementState,
+        statistic: Statistic,
+        blockingElement: ELEMENT? = null,
+    ) {
         assertEquals(
             ElementUsage(STATISTIC_ID_0).addElement(blockingElement),
             statistic.getUsage(state),

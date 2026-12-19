@@ -10,8 +10,8 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.network.ElementClient
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
-import at.orchaldir.ofws.ui.utils.table.TableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.ui.utils.table.TableColumn
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 import kotlinx.coroutines.launch

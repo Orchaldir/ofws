@@ -6,7 +6,8 @@ import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.selector.getStatisticsOfType
-import at.orchaldir.ofws.ui.utils.*
+import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn

@@ -14,7 +14,8 @@ sealed class TableColumn<T> {
     abstract fun name(): String
     abstract fun weight(): Float
     open fun isSortable(): Boolean = false
-    @Composable abstract fun composable(item: T)
+    @Composable
+    abstract fun composable(item: T)
     open fun sort(items: List<T>): List<T> = items
 
 }

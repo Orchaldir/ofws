@@ -1,14 +1,7 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
 import at.orchaldir.ofws.model.ServerState
-import at.orchaldir.ofws.model.rpg.statistic.DivisionOfValues
-import at.orchaldir.ofws.model.rpg.statistic.FixedNumber
-import at.orchaldir.ofws.model.rpg.statistic.ProductOfValues
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
-import at.orchaldir.ofws.model.rpg.statistic.SumOfValues
+import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.utils.ElementState
 import kotlinx.serialization.Serializable
 
@@ -44,10 +37,12 @@ data class Statblock(
                 null
             }
         }
+
         is FixedNumber -> base.default
         is ProductOfValues -> base.values
             .mapNotNull { resolve(state, it) }
             .reduceOrNull { product, value -> product * value }
+
         is StatisticLookup -> resolve(state, base.statistic) ?: return null
         is SumOfValues -> base.values
             .mapNotNull { resolve(state, it) }

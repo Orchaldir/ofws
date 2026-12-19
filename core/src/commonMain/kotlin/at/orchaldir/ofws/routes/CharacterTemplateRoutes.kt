@@ -2,7 +2,6 @@ package at.orchaldir.ofws.routes
 
 import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
 import at.orchaldir.ofws.model.character.CharacterTemplateId
-import at.orchaldir.ofws.model.user.UserId
 import io.ktor.resources.*
 
 @Resource("/$CHARACTER_TEMPLATE")
