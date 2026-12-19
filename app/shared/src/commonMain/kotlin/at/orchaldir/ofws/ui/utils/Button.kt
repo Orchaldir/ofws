@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.*
@@ -146,6 +147,15 @@ fun EditIconButton(
     onClick = onClick,
 ) {
     Icon(painter = rememberVectorPainter(Icons.Rounded.Edit), "Edit")
+}
+
+@Composable
+fun SortableIconButton(
+    onClick: () -> Unit,
+) = IconButton(
+    onClick = onClick,
+) {
+    Icon(painter = rememberVectorPainter(Icons.Rounded.Circle), "Sortable")
 }
 
 @Composable

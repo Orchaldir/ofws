@@ -11,6 +11,7 @@ sealed class TableColumnNew<T> {
 
     abstract fun name(): String
     abstract fun weight(): Float
+    open fun isSortable(): Boolean = false
     @Composable abstract fun composable(item: T)
 
 }
@@ -27,6 +28,7 @@ data class GenericTableColumn<T>(
 
     @Composable
     override fun composable(item: T) = content(item)
+
 }
 
 data class IntTableColumn<T>(
@@ -38,6 +40,7 @@ data class IntTableColumn<T>(
 
     override fun name() = name
     override fun weight() = weight
+    override fun isSortable() = true
 
     @Composable
     override fun composable(item: T) {
@@ -58,6 +61,7 @@ data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
 
     override fun name() = name
     override fun weight() = weight
+    override fun isSortable() = true
 
     @Composable
     override fun composable(item: ELEMENT) = ShowName(item)
@@ -71,6 +75,7 @@ data class StringTableColumn<T>(
 
     override fun name() = name
     override fun weight() = weight
+    override fun isSortable() = true
 
     @Composable
     override fun composable(item: T) {

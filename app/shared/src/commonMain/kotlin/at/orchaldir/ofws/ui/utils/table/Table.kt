@@ -9,9 +9,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterStart
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import at.orchaldir.ofws.ui.utils.SortableIconButton
+import at.orchaldir.ofws.ui.utils.SpacedRow
 
 @OptIn(ExperimentalGridApi::class)
 @Composable
@@ -20,6 +26,13 @@ fun <T> TableNew(
     columns: List<TableColumnNew<T>>,
     config: TableConfigNew = TableConfigNew(),
 ) {
+    var sortIndex by remember {
+        val firstIndex = columns.withIndex()
+            .firstOrNull { it.value.isSortable() }
+            ?.index
+
+        mutableStateOf(firstIndex)
+    }
     val totalWeight: Float = columns
         .map { it.weight() }
         .sum()
@@ -38,9 +51,18 @@ fun <T> TableNew(
             }
         },
     ) {
-        columns.forEach { column ->
-            Box(header, CenterStart) {
-                Text(column.name(), fontWeight = FontWeight.Bold)
+        columns.withIndex().forEach { (index, column) ->
+            if (column.isSortable()) {
+                SpacedRow(header) {
+                    Text(column.name(), fontWeight = FontWeight.Bold)
+                    SortableIconButton {
+                        sortIndex = index
+                    }
+                }
+            } else {
+                Box(header, CenterStart) {
+                    Text(column.name(), fontWeight = FontWeight.Bold)
+                }
             }
         }
 
