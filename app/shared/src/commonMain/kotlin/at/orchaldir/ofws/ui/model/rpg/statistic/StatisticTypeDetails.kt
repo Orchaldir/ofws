@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.ui.utils.ElementDetails
+import at.orchaldir.ofws.ui.utils.Field
 
 @Composable
 fun StatisticTypeDetails(
@@ -22,5 +23,9 @@ fun StatisticTypeDetails(
         state.clients.statisticType,
         type,
         onDelete = onDelete,
-    )
+    ) {
+        Field("Limit") {
+            DisplayStatisticLimit(type.limit)
+        }
+    }
 }

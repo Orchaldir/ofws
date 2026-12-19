@@ -23,6 +23,7 @@ value class StatisticTypeId(val identifier: String) : Id {
 data class StatisticType(
     val id: StatisticTypeId,
     val name: Name = Name.init(id),
+    val limit: StatisticLimit = UndefinedStatisticLimit,
 ) : Element<StatisticTypeId> {
 
     override fun id() = id
@@ -31,8 +32,6 @@ data class StatisticType(
     override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getStatisticsOfType(id))
 
-    override fun validate(state: ServerState) = validate(state, listOf(id))
-
-    fun validate(state: ServerState, usedIds: List<StatisticTypeId>) = doNothing()
+    override fun validate(state: ServerState) = doNothing()
 
 }

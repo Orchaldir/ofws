@@ -30,6 +30,7 @@ data class Statistic(
     val base: StatisticBasedValue = FixedNumber(0),
     val cost: StatisticCost = UndefinedStatisticCost,
     val unit: UnitOfMeasurement = Unitless,
+    val limit: StatisticLimit = UndefinedStatisticLimit,
 ) : Element<StatisticId> {
 
     override fun id() = id
