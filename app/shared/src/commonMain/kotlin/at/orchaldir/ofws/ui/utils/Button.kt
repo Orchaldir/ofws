@@ -1,12 +1,13 @@
 package at.orchaldir.ofws.ui.utils
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
-import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.ElementUsage
@@ -69,7 +70,7 @@ fun DeleteIconButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.Delete), "Delete")
+    Icon(rememberVectorPainter(Icons.Rounded.Delete), "Delete")
 }
 
 @Composable
@@ -93,9 +94,8 @@ fun DeleteTooltip(
         content(true)
     } else {
         TooltipBox(
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.ABOVE,
-                SpacingBetweenTooltipAndAnchor
-            ),
+            positionProvider = TooltipDefaults
+                .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
             tooltip = {
                 RichTooltip(
                     title = { Text("Cannot delete because it is used by:") }
@@ -147,7 +147,38 @@ fun EditIconButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.Edit), "Edit")
+    Icon(rememberVectorPainter(Icons.Rounded.Edit), "Edit")
+}
+
+@Composable
+fun SortableIconButton(
+    onClick: () -> Unit,
+) = IconButton(
+    onClick = onClick,
+) {
+    Icon(
+        rememberVectorPainter(Icons.Rounded.Circle),
+        "Sortable",
+        Modifier.size(12.dp),
+    )
+}
+
+@Composable
+fun SortableAscendingIconButton(
+    onClick: () -> Unit,
+) = IconButton(
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.KeyboardArrowUp), "Sorted Ascending")
+}
+
+@Composable
+fun SortableDescendingIconButton(
+    onClick: () -> Unit,
+) = IconButton(
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.KeyboardArrowDown), "Sorted Descending")
 }
 
 @Composable

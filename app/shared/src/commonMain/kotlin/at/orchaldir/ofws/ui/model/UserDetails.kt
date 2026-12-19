@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.ui.utils.ElementDetails
+import at.orchaldir.ofws.ui.utils.Field
 
 @Composable
 fun UserDetails(
@@ -22,5 +23,7 @@ fun UserDetails(
         state.clients.user,
         user,
         onDelete = onDelete,
-    )
+    ) {
+        Field("Role", user.role)
+    }
 }

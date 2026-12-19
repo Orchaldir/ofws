@@ -1,4 +1,4 @@
-package at.orchaldir.ofws.ui.model.rpg
+package at.orchaldir.ofws.ui.model.rpg.statistic
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*

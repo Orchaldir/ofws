@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "elements": {
+  "app_0": {
+   "id": "app_0",
+   "name": "Wolf",
+   "statblock": {
+    "statistics": {
+     "app_2": 1,
+     "app_6": 12,
+     "app_9": 20,
+     "app_7": 8,
+     "app_8": 60
+    }
+   }
+  }
+ }
+}

@@ -4,56 +4,80 @@
   "app_0": {
    "id": "app_0",
    "type": "app_1",
-   "name": "Test 0",
+   "name": "Ray",
    "base": {
-    "#type": "Lookup",
-    "statistic": "app_3"
-   },
-   "cost": {
     "#type": "Fixed",
-    "cost": 6
+    "default": 13
    }
   },
   "app_2": {
    "id": "app_2",
    "type": "app_0",
+   "name": "Level",
    "base": {
-    "#type": "Sum",
-    "values": [
-     {
-      "#type": "Fixed",
-      "default": 10
-     },
-     {
-      "#type": "Fixed",
-      "default": 3
-     }
-    ]
-   },
-   "cost": {
     "#type": "Fixed",
-    "cost": 3
+    "default": 1
    }
   },
   "app_3": {
    "id": "app_3",
    "type": "app_1",
+   "name": "Doom",
    "base": {
-    "#type": "Product",
-    "values": [
-     {
-      "#type": "Fixed",
-      "default": 10
-     },
-     {
-      "#type": "Fixed",
-      "default": 3
-     }
-    ]
-   },
-   "cost": {
-    "#type": "GurpsSkill"
+    "#type": "Fixed",
+    "default": 12
    }
+  },
+  "app_1": {
+   "id": "app_1",
+   "type": "app_1",
+   "name": "Hold",
+   "base": {
+    "#type": "Fixed",
+    "default": 14
+   }
+  },
+  "app_4": {
+   "id": "app_4",
+   "type": "app_1",
+   "name": "Blast",
+   "base": {
+    "#type": "Fixed",
+    "default": 15
+   }
+  },
+  "app_5": {
+   "id": "app_5",
+   "type": "app_1",
+   "name": "Spell",
+   "base": {
+    "#type": "Fixed",
+    "default": 16
+   }
+  },
+  "app_6": {
+   "id": "app_6",
+   "type": "app_0",
+   "name": "Armour Class"
+  },
+  "app_7": {
+   "id": "app_7",
+   "type": "app_0",
+   "name": "Hit Points",
+   "base": {
+    "#type": "Fixed",
+    "default": 1
+   }
+  },
+  "app_8": {
+   "id": "app_8",
+   "type": "app_0",
+   "name": "Speed"
+  },
+  "app_9": {
+   "id": "app_9",
+   "type": "app_0",
+   "name": "Experience Award"
   }
  }
 }

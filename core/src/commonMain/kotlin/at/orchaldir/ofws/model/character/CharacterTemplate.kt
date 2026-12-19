@@ -1,0 +1,36 @@
+package at.orchaldir.ofws.model.character
+
+import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.rpg.statblock.Statblock
+import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.utils.*
+import kotlinx.serialization.Serializable
+import kotlin.jvm.JvmInline
+
+const val CHARACTER_TEMPLATE = "CharacterTemplate"
+
+@JvmInline
+@Serializable
+value class CharacterTemplateId(val identifier: String) : Id {
+
+    constructor(origin: String, index: Int) : this(createIdentifier(origin, index))
+
+    override fun type() = CHARACTER_TEMPLATE
+    override fun identifier() = identifier
+}
+
+@Serializable
+data class CharacterTemplate(
+    val id: CharacterTemplateId,
+    val name: Name = Name.init(id),
+    val statblock: Statblock = Statblock(),
+) : Element<CharacterTemplateId> {
+
+    override fun id() = id
+    override fun name() = name
+
+    override fun getUsage(state: ElementState) = ElementUsage(id)
+
+    override fun validate(state: ServerState) = statblock.validate(state)
+
+}

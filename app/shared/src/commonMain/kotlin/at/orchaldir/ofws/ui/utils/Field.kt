@@ -18,6 +18,15 @@ fun Field(
 }
 
 @Composable
+fun <T : Enum<T>> Field(
+    label: String,
+    value: T,
+) = SpacedRow {
+    Text("$label:", fontWeight = FontWeight.Bold)
+    ShowEnum(value)
+}
+
+@Composable
 fun <T> FieldList(
     label: String,
     list: List<T>,

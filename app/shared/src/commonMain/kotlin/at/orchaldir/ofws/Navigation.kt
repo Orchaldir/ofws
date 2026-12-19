@@ -18,19 +18,22 @@ import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
 import at.orchaldir.ofws.ui.model.UserScreen
-import at.orchaldir.ofws.ui.model.rpg.*
+import at.orchaldir.ofws.ui.model.character.CharacterTemplateDetails
+import at.orchaldir.ofws.ui.model.character.CharacterTemplateEditor
+import at.orchaldir.ofws.ui.model.character.CharacterTemplateScreen
+import at.orchaldir.ofws.ui.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
 
 @Composable
 fun BasicNavigation() {
     val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
-    val onBack: () -> Unit = { backStack.removeLast() }
     val navigator = Navigator(
         { backStack.add(it) },
         { backStack.removeLast() },
     )
     val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
+        Pair(CharacterTemplateNavRoute.All, "Character Templates"),
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
         Pair(UserNavRoute.All, "Users"),
@@ -63,6 +66,19 @@ fun BasicNavigation() {
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
+                    entry<CharacterTemplateNavRoute.All> {
+                        CharacterTemplateScreen(state)
+                    }
+                    entry<CharacterTemplateNavRoute.Details> { details ->
+                        CharacterTemplateDetails(
+                            state,
+                            details.id,
+                            { backStack.add(CharacterTemplateNavRoute.All) },
+                        )
+                    }
+                    entry<CharacterTemplateNavRoute.Edit> { edit ->
+                        CharacterTemplateEditor(state, edit.id)
+                    }
                     entry<StatisticNavRoute.All> {
                         StatisticScreen(state)
                     }

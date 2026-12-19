@@ -2,6 +2,7 @@ package at.orchaldir.ofws.action.element
 
 import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.user.User
@@ -14,6 +15,7 @@ fun reduceUpdateElement(
     state: ServerState,
     element: Element<*>,
 ): Pair<ServerState, List<Action>> = when (element) {
+    is CharacterTemplate -> updateElement(state, element)
     is Statistic -> updateElement(state, element)
     is StatisticType -> updateElement(state, element)
     is User -> updateElement(state, element)

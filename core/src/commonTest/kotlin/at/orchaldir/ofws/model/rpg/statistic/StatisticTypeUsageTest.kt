@@ -17,21 +17,18 @@ class StatisticTypeUsageTest {
     fun `Test an unused type`() {
         val type = StatisticType(STATISTIC_TYPE_ID_1)
 
-        assertUsage(state, type)
+        assertEquals(
+            ElementUsage(STATISTIC_TYPE_ID_1),
+            type.getUsage(state),
+        )
     }
 
     @Test
     fun `A type used by a statistic`() {
         val type = StatisticType(STATISTIC_TYPE_ID_0)
 
-        assertUsage(state, type, statistic)
-    }
-
-    private fun assertUsage(state: ElementState, type: StatisticType, blockingElement: Statistic? = null) {
         assertEquals(
-            ElementUsage(STATISTIC_TYPE_ID_0).addElement(blockingElement),
+            ElementUsage(STATISTIC_TYPE_ID_0).addElement(statistic),
             type.getUsage(state),
         )
-    }
-
-}
+    }}

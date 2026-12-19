@@ -13,6 +13,15 @@ fun <T : Enum<T>> ShowEnum(value: T) = Text(value.nameWithSpaces())
 fun ShowInt(value: Int) = Text(value.toString())
 
 @Composable
+fun SkipZero(value: Int?) {
+    if (value != null && value != 0) {
+        ShowInt(value)
+    } else {
+        Text("")
+    }
+}
+
+@Composable
 fun ShowName(element: Element<*>) =
     ShowName(element.name())
 

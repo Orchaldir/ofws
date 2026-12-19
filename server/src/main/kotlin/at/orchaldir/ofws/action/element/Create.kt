@@ -2,6 +2,8 @@ package at.orchaldir.ofws.action.element
 
 import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.character.CharacterTemplate
+import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
@@ -17,6 +19,7 @@ fun reduceCreateElement(
     id: Id,
 ): Pair<ServerState, List<Action>> {
     val element = when (id) {
+        is CharacterTemplateId -> CharacterTemplate(id)
         is UserId -> User(id)
         is StatisticId -> {
             val type = state.elements.getStatisticTypeStorage().getAnyOrThrow()

@@ -44,9 +44,8 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
                 scope.launch {
                     client.update(newElement)
                     state.update(newElement)
+                    state.navigator.back()
                 }
-
-                state.navigator.back()
             }
             CancelButton(onClick = state.navigator::back)
         }
