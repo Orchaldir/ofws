@@ -36,6 +36,7 @@ private fun ShowStatistics(
     listOf(
         NameTableColumn(state, statisticType.name.text),
         IntTableColumn("Modifier") { statblock.statistics[it.id] },
+        IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
     ),
 )
 
@@ -59,7 +60,7 @@ fun EditStatblock(
 
     ShowDetails("Statblock") {
         state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
-            EditStatistics(state, statisticMap, statisticType) { statistic, newValue ->
+            EditStatistics(state, Statblock(statisticMap), statisticType) { statistic, newValue ->
                 statisticMap += statistic to newValue
                 update()
             }
@@ -70,7 +71,7 @@ fun EditStatblock(
 @Composable
 private fun EditStatistics(
     state: GuiState,
-    statisticMap: Map<StatisticId, Int>,
+    statblock: Statblock,
     statisticType: StatisticType,
     onChange: (StatisticId, Int) -> Unit,
 ) = Table(
@@ -79,7 +80,7 @@ private fun EditStatistics(
         NameTableColumn(state, statisticType.name.text),
         GenericTableColumn("Modifier") {
             SelectInt(
-                statisticMap[it.id] ?: 0,
+                statblock.statistics[it.id] ?: 0,
                 null,
                 -100,
                 +100,
@@ -87,5 +88,6 @@ private fun EditStatistics(
                 onChange(it.id, newValue)
             }
         },
+        IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
     ),
 )
