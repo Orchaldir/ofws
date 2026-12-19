@@ -78,9 +78,11 @@ fun EditStatisticLimit(
         when (type) {
             StatisticLimitType.Absolute -> EditRangeInt(range) {
                 range = it
+                update()
             }
             StatisticLimitType.Relative -> EditRangeInt(range) {
                 range = it
+                update()
             }
             StatisticLimitType.Undefined -> doNothing()
             StatisticLimitType.Unmodifiable -> doNothing()

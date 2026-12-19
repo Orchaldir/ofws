@@ -17,6 +17,13 @@
    "base": {
     "#type": "Fixed",
     "default": 1
+   },
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 1,
+     "max": 20
+    }
    }
   },
   "app_3": {
@@ -58,7 +65,14 @@
   "app_6": {
    "id": "app_6",
    "type": "app_0",
-   "name": "Armour Class"
+   "name": "Armour Class",
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 0,
+     "max": 20
+    }
+   }
   },
   "app_7": {
    "id": "app_7",
@@ -67,17 +81,54 @@
    "base": {
     "#type": "Fixed",
     "default": 1
+   },
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 1,
+     "max": 100
+    }
    }
   },
   "app_8": {
    "id": "app_8",
    "type": "app_0",
-   "name": "Speed"
+   "name": "Speed",
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 0,
+     "max": 100
+    }
+   }
   },
   "app_9": {
    "id": "app_9",
    "type": "app_0",
-   "name": "Experience Award"
+   "name": "Experience Award",
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 0,
+     "max": 100
+    }
+   }
+  },
+  "app_10": {
+   "id": "app_10",
+   "type": "app_0",
+   "name": "Morale",
+   "base": {
+    "#type": "Fixed",
+    "default": 1
+   },
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 1,
+     "max": 12
+    }
+   }
   }
  }
 }

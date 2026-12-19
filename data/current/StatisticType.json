@@ -7,7 +7,14 @@
   },
   "app_1": {
    "id": "app_1",
-   "name": "Save Targets"
+   "name": "Save Targets",
+   "limit": {
+    "#type": "Absolute",
+    "range": {
+     "min": 2,
+     "max": 20
+    }
+   }
   }
  }
 }
