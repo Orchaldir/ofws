@@ -4,6 +4,7 @@ import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.UnitOfMeasurement
 import at.orchaldir.ofws.model.utils.Unitless
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getCharacterTemplateWith
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
@@ -35,6 +36,7 @@ data class Statistic(
     override fun name() = name
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
+        .addElements(state.getCharacterTemplateWith(id))
         .addElements(state.getStatisticsBasedOn(id))
 
     override fun validate(state: ServerState) = validate(state, listOf(id))
