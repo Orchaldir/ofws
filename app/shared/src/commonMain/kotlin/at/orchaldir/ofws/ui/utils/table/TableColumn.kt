@@ -9,7 +9,7 @@ import at.orchaldir.ofws.ui.utils.ShowInt
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 
-sealed class TableColumnNew<T> {
+sealed class TableColumn<T> {
 
     abstract fun name(): String
     abstract fun weight(): Float
@@ -23,7 +23,7 @@ data class EnumTableColumn<T, E : Enum<E>>(
     val name: String,
     val weight: Float = 1f,
     val content: (item: T) -> E,
-) : TableColumnNew<T>() {
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight
@@ -41,7 +41,7 @@ data class GenericTableColumn<T>(
     val weight: Float = 1f,
     val showZero: Boolean = false,
     val content: @Composable (item: T) -> Unit,
-) : TableColumnNew<T>() {
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight
@@ -56,7 +56,7 @@ data class IntTableColumn<T>(
     val weight: Float = 1f,
     val showZero: Boolean = false,
     val content: (item: T) -> Int?,
-) : TableColumnNew<T>() {
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight
@@ -82,7 +82,7 @@ data class LinkTableColumn<ID : Id, T>(
     val state: GuiState,
     val weight: Float = 1f,
     val getId: (item: T) -> ID,
-) : TableColumnNew<T>() {
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight
@@ -104,7 +104,7 @@ data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
     val state: GuiState,
     val name: String = "Name",
     val weight: Float = 1f,
-) : TableColumnNew<ELEMENT>() {
+) : TableColumn<ELEMENT>() {
 
     override fun name() = name
     override fun weight() = weight
@@ -121,7 +121,7 @@ data class StringTableColumn<T>(
     val name: String,
     val weight: Float = 1f,
     val content: (item: T) -> String,
-) : TableColumnNew<T>() {
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight

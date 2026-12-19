@@ -10,10 +10,7 @@ import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
-import at.orchaldir.ofws.ui.utils.table.StringTableColumn
-import at.orchaldir.ofws.ui.utils.table.TableColumnNew
-import at.orchaldir.ofws.ui.utils.table.TableNew
-import at.orchaldir.ofws.utils.sort
+import at.orchaldir.ofws.ui.utils.table.Table
 
 // show
 
@@ -34,7 +31,7 @@ private fun ShowStatistics(
     state: GuiState,
     statblock: Statblock,
     statisticType: StatisticType,
-) = TableNew(
+) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
@@ -76,7 +73,7 @@ private fun EditStatistics(
     statisticMap: Map<StatisticId, Int>,
     statisticType: StatisticType,
     onChange: (StatisticId, Int) -> Unit,
-) = TableNew(
+) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),

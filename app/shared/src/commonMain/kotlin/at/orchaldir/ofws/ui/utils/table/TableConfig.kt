@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-data class TableConfigNew(
+data class TableConfig(
     val rowHeight: Dp = 60.dp,
     val headerHeight: Dp = 60.dp,
     val headerBackground: Color = Color.LightGray,
