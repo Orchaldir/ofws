@@ -31,6 +31,6 @@ data class CharacterTemplate(
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
 
-    override fun validate(state: ServerState) = doNothing()
+    override fun validate(state: ServerState) = statblock.validate(state)
 
 }
