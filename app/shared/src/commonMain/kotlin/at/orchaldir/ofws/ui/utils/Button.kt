@@ -71,7 +71,7 @@ fun DeleteIconButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.Delete), "Delete")
+    Icon(rememberVectorPainter(Icons.Rounded.Delete), "Delete")
 }
 
 @Composable
@@ -148,7 +148,7 @@ fun EditIconButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.Edit), "Edit")
+    Icon(rememberVectorPainter(Icons.Rounded.Edit), "Edit")
 }
 
 @Composable
@@ -157,7 +157,7 @@ fun SortableIconButton(
 ) = IconButton(
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.Circle), "Sortable")
+    Icon(rememberVectorPainter(Icons.Rounded.Circle), "Sortable")
 }
 
 @Composable
@@ -166,7 +166,7 @@ fun SortableAscendingIconButton(
 ) = IconButton(
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.KeyboardArrowUp), "Sorted Ascending")
+    Icon(rememberVectorPainter(Icons.Rounded.KeyboardArrowUp), "Sorted Ascending")
 }
 
 @Composable
@@ -175,7 +175,7 @@ fun SortableDescendingIconButton(
 ) = IconButton(
     onClick = onClick,
 ) {
-    Icon(painter = rememberVectorPainter(Icons.Rounded.KeyboardArrowDown), "Sorted Descending")
+    Icon(rememberVectorPainter(Icons.Rounded.KeyboardArrowDown), "Sorted Descending")
 }
 
 @Composable
