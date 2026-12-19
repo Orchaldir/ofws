@@ -4,9 +4,8 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.ui.utils.ElementScreen
-import at.orchaldir.ofws.ui.utils.nameColumn
-import at.orchaldir.ofws.ui.utils.ShowInt
-import com.mamon.tablekmp.model.TableColumn
+import at.orchaldir.ofws.ui.utils.table.IntTableColumn
+import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 
 @Composable
 fun StatisticTypeScreen(
@@ -23,9 +22,9 @@ fun StatisticTypeScreen(
         state.clients.statisticType,
     ) {
         listOf(
-            nameColumn(),
-            TableColumn("Statistics") {
-                ShowInt(statistics.count { statistic -> statistic.type == it.id })
+            NameTableColumn(state),
+            IntTableColumn("Statistics") {
+                statistics.count { statistic -> statistic.type == it.id }
             },
         )
     }

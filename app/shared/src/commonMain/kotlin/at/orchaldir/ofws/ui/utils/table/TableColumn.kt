@@ -83,8 +83,8 @@ data class LinkTableColumn<ID : Id, T>(
 }
 
 data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
-    val name: String,
     val state: GuiState,
+    val name: String = "Name",
     val weight: Float = 1f,
 ) : TableColumnNew<ELEMENT>() {
 

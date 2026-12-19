@@ -3,8 +3,7 @@ package at.orchaldir.ofws.ui.model.character
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.ui.utils.ElementScreen
-import at.orchaldir.ofws.ui.utils.ShowName
-import com.mamon.tablekmp.model.TableColumn
+import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 
 @Composable
 fun CharacterTemplateScreen(
@@ -15,7 +14,7 @@ fun CharacterTemplateScreen(
         state.clients.characterTemplate,
     ) {
         listOf(
-            TableColumn("Name") { ShowName(it) },
+            NameTableColumn(state),
         )
     }
 }

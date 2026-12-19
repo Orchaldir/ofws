@@ -34,18 +34,13 @@ private fun ShowStatistics(
     state: GuiState,
     statblock: Statblock,
     statisticType: StatisticType,
-) {
-    val statistics = state.elements().getStatisticsOfType(statisticType)
-    val sorted = statistics.sort()
-
-    TableNew(
-        sorted,
-        listOf(
-            NameTableColumn(statisticType.name.text, state),
-            IntTableColumn("Modifier") { statblock.statistics[it.id] },
-        )
-    )
-}
+) = TableNew(
+    state.elements().getStatisticsOfType(statisticType),
+    listOf(
+        NameTableColumn(state, statisticType.name.text),
+        IntTableColumn("Modifier") { statblock.statistics[it.id] },
+    ),
+)
 
 
 // edit
@@ -81,24 +76,19 @@ private fun EditStatistics(
     statisticMap: Map<StatisticId, Int>,
     statisticType: StatisticType,
     onChange: (StatisticId, Int) -> Unit,
-) {
-    val statistics = state.elements().getStatisticsOfType(statisticType)
-    val sorted = statistics.sort()
-
-    TableNew(
-        sorted,
-        listOf(
-            NameTableColumn(statisticType.name.text, state),
-            GenericTableColumn("Modifier") {
-                SelectInt(
-                    statisticMap[it.id] ?: 0,
-                    null,
-                    -100,
-                    +100,
-                ) { newValue ->
-                    onChange(it.id, newValue)
-                }
-            },
-        )
-    )
-}
+) = TableNew(
+    state.elements().getStatisticsOfType(statisticType),
+    listOf(
+        NameTableColumn(state, statisticType.name.text),
+        GenericTableColumn("Modifier") {
+            SelectInt(
+                statisticMap[it.id] ?: 0,
+                null,
+                -100,
+                +100,
+            ) { newValue ->
+                onChange(it.id, newValue)
+            }
+        },
+    ),
+)
