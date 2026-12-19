@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.ui.utils
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Delete
@@ -8,7 +9,9 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.ElementUsage
@@ -157,7 +160,11 @@ fun SortableIconButton(
 ) = IconButton(
     onClick = onClick,
 ) {
-    Icon(rememberVectorPainter(Icons.Rounded.Circle), "Sortable")
+    Icon(
+        rememberVectorPainter(Icons.Rounded.Circle),
+        "Sortable",
+        Modifier.size(12.dp),
+    )
 }
 
 @Composable
