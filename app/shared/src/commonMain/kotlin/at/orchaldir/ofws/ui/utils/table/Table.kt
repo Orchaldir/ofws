@@ -23,15 +23,8 @@ fun <T> TableNew(
     val totalWeight: Float = columns
         .map { it.weight() }
         .sum()
-    val header = Modifier
-        .fillMaxSize()
-        .background(config.headerBackground)
-        .border(config.borderWidth, config.borderColor)
-        .padding(start = config.paddingFront)
-    val body = Modifier
-        .fillMaxSize()
-        .border(config.borderWidth, config.borderColor)
-        .padding(start = config.paddingFront)
+    val header = config.getCellModifier(true)
+    val body = config.getCellModifier(false)
 
     Grid(
         config = {
