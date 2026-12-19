@@ -85,7 +85,13 @@ fun <T> TableNew(
         }
 
         val sorted = if (sortIndex != null) {
-            columns[sortIndex!!].sort(items)
+            val ascending = columns[sortIndex!!].sort(items)
+
+            if (isAscending) {
+                ascending
+            } else {
+                ascending.reversed()
+            }
         } else {
             items
         }

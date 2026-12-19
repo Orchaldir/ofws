@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -23,7 +24,7 @@ fun ShowDetails(
     ) {
         SpacedColumn(Modifier.padding(20.dp), spacedBy = 20.dp) {
             if (label != null) {
-                Text(label)
+                Text(label, fontWeight = FontWeight.Bold)
             }
 
             content()
