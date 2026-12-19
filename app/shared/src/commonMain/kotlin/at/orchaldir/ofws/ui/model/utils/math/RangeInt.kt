@@ -43,7 +43,7 @@ fun EditRangeInt(
         min = it
         update()
     }
-    SelectInt(max, maxLabel, min + 1, value.max) {
+    SelectInt(max, maxLabel, min + 1, range.max) {
         max = it
         update()
     }
