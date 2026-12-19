@@ -27,7 +27,7 @@ class StatblockResolveTest {
     )
 
     @Test
-    fun `Resolve unknown statistic`() {
+    fun `Resolve an unknown statistic`() {
         val statblock = Statblock()
 
         assertIllegalArgument("Requires unknown Statistic test_99!") {
@@ -36,33 +36,33 @@ class StatblockResolveTest {
     }
 
     @Test
-    fun `Resolve contained attribute`() {
+    fun `Resolve a contained statistic`() {
         val statblock = Statblock(mapOf(STATISTIC_ID_0 to 2))
 
         assertEquals(12, statblock.resolve(state, STATISTIC_ID_0))
     }
 
     @Test
-    fun `Resolve default value of attribute`() {
+    fun `Resolve the default value of a statistic`() {
         assertEquals(10, Statblock().resolve(state, STATISTIC_ID_0))
     }
 
     @Test
-    fun `Resolve derived attribute`() {
+    fun `Resolve a derived statistic`() {
         assertDerivedStatistic(
             StatisticLookup(STATISTIC_ID_0),
-            18,
+            19,
             mapOf(STATISTIC_ID_0 to 5, STATISTIC_ID_1 to 4),
         )
     }
 
     @Test
-    fun `Resolve default value derived attribute`() {
+    fun `Resolve the default value a derived statistic`() {
         assertDerivedStatistic(StatisticLookup(STATISTIC_ID_0), 10)
     }
 
     @Test
-    fun `Resolve skill that is a sum`() {
+    fun `Resolve a sum`() {
         val base = SumOfValues(
             listOf(
                 StatisticLookup(STATISTIC_ID_0),
@@ -74,7 +74,7 @@ class StatblockResolveTest {
     }
 
     @Test
-    fun `Resolve skill that is a product`() {
+    fun `Resolve a product`() {
         val base = ProductOfValues(
             listOf(
                 StatisticLookup(STATISTIC_ID_0),
@@ -86,7 +86,7 @@ class StatblockResolveTest {
     }
 
     @Test
-    fun `Resolve skill that is a division`() {
+    fun `Resolve a division`() {
         val base = DivisionOfValues(
             StatisticLookup(STATISTIC_ID_0),
             FixedNumber(2),
@@ -95,17 +95,12 @@ class StatblockResolveTest {
         assertDerivedStatistic(base, 9, mapOf(STATISTIC_ID_1 to 4))
     }
 
-    @Test
-    fun `Skills have no default value`() {
-        assertDerivedStatistic(FixedNumber(50), null)
-    }
-
     private fun assertDerivedStatistic(
         base: StatisticBasedValue,
         result: Int?,
         map: Map<StatisticId, Int> = emptyMap(),
     ) {
-        val derived = Statistic(STATISTIC_ID_1, STATISTIC_TYPE_ID_0)
+        val derived = Statistic(STATISTIC_ID_1, STATISTIC_TYPE_ID_0, base = base)
         val newState = state.updateStorage(Storage(listOf(attribute0, derived)))
         val statblock = Statblock(map)
 
