@@ -2,6 +2,8 @@ package at.orchaldir.ofws.ui.utils.table
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.ShowInt
 import at.orchaldir.ofws.ui.utils.ShowName
 import at.orchaldir.ofws.utils.Element
@@ -60,6 +62,7 @@ data class IntTableColumn<T>(
 
 data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
     val name: String,
+    val state: GuiState,
     val weight: Float = 1f,
 ) : TableColumnNew<ELEMENT>() {
 
@@ -68,7 +71,7 @@ data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
     override fun isSortable() = true
 
     @Composable
-    override fun composable(item: ELEMENT) = ShowName(item)
+    override fun composable(item: ELEMENT) = ElementLink(item, state.navigator::showElementDetails)
 
     override fun sort(items: List<ELEMENT>): List<ELEMENT> = items
         .sortedBy { it.name().text }

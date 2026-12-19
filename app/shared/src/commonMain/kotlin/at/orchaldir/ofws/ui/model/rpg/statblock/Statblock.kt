@@ -41,7 +41,7 @@ private fun ShowStatistics(
     TableNew(
         sorted,
         listOf(
-            NameTableColumn(statisticType.name.text),
+            NameTableColumn(statisticType.name.text, state),
             IntTableColumn("Modifier") { statblock.statistics[it.id] },
         )
     )
@@ -88,7 +88,7 @@ private fun EditStatistics(
     TableNew(
         sorted,
         listOf(
-            NameTableColumn(statisticType.name.text),
+            NameTableColumn(statisticType.name.text, state),
             GenericTableColumn("Modifier") {
                 SelectInt(
                     statisticMap[it.id] ?: 0,
