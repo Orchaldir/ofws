@@ -113,11 +113,11 @@
      "entries": [
       {
        "value": 8,
-       "until": 10
+       "until": 100
       },
       {
        "value": 10,
-       "until": 2147483647
+       "until": 1000
       }
      ]
     }
