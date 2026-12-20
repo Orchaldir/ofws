@@ -68,31 +68,31 @@ fun SelectInt(
 @Composable
 fun SelectInt2(
     start: Int,
-    range: RangeInt,
+    min: Int,
+    max: Int,
     onChange: (Int) -> Unit,
 ) = SelectInt2(
     start,
-    range.min,
-    range.max,
+    RangeInt(min, max),
     onChange,
 )
 
 
 @Composable
 fun SelectInt2(
-    number: Int,
-    min: Int,
-    max: Int,
+    value: Int,
+    range: RangeInt,
     onChange: (Int) -> Unit,
 ) {
-    var current by remember { mutableStateOf(number.toString()) }
-    val formatter = NumberFormatter()
+    var current by remember { mutableStateOf(value.toString()) }
+    val formatter = NumberFormatter(range)
 
     TextField(
         value = current,
         onValueChange = {
-            current = formatter.cleanup(it)
-            onChange(current.toInt())
+            val newValue = formatter.cleanup(it)
+            current = newValue.toString()
+            onChange(newValue)
         },
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number

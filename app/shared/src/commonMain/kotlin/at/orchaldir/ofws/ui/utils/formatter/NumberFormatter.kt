@@ -1,13 +1,11 @@
 package at.orchaldir.ofws.ui.utils.formatter
 
+import at.orchaldir.ofws.model.utils.math.RangeInt
 import kotlin.text.iterator
 
-class NumberFormatter {
+data class NumberFormatter(val range: RangeInt) {
 
-    fun cleanup(input: String): String {
-        if (input.matches("\\D".toRegex())) return "0"
-        if (input.matches("0+".toRegex())) return "0"
-
+    fun cleanup(input: String): Int {
         val sb = StringBuilder()
 
         for (char in input) {
@@ -17,6 +15,9 @@ class NumberFormatter {
             }
         }
 
-        return sb.toString()
+        val clean = sb.toString()
+        val number = clean.toInt()
+
+        return range.limit(number)
     }
 }

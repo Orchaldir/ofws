@@ -17,6 +17,14 @@ data class RangeInt(
         require(value <= max) { "The $label is too large!" }
     }
 
+    fun limit(value: Int) = if (value <= min) {
+        min
+    } else if (value >= max) {
+        max
+    } else {
+        value
+    }
+
     operator fun compareTo(size: Int) = (max - min).compareTo(size)
 
     operator fun minus(value: Int) = RangeInt(min - value, max - value)
