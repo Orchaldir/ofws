@@ -12,10 +12,7 @@ fun StatisticTypeEditor(
     id: StatisticTypeId,
 ) {
     var type by remember { mutableStateOf(state.elements().getStatisticTypeStorage().getOrThrow(id)) }
-
-    LaunchedEffect(id) {
-        type = state.elements().getStatisticTypeStorage().getOrThrow(id)
-    }
+    var limit by remember { mutableStateOf(type.limit) }
 
     ElementEditor(
         state,
@@ -25,7 +22,12 @@ fun StatisticTypeEditor(
             StatisticType(
                 type.id,
                 name,
+                limit,
             )
         },
-    )
+    ) {
+        EditStatisticLimit(limit) {
+            limit = it
+        }
+    }
 }

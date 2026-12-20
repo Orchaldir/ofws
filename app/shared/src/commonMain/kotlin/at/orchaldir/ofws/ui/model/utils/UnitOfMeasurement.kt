@@ -27,8 +27,6 @@ fun DisplayUnitOfMeasurement(
 
 // edit
 
-// edit
-
 @Composable
 fun EditUnitOfMeasurement(
     unit: UnitOfMeasurement,

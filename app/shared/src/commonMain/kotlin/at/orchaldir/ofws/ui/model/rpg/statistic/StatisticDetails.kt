@@ -38,5 +38,8 @@ fun StatisticDetails(
         Field("Unit") {
             DisplayUnitOfMeasurement(statistic.unit)
         }
+        Field("Limit") {
+            DisplayStatisticLimit(statistic.limit)
+        }
     }
 }

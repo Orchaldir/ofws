@@ -37,6 +37,7 @@ private fun StatisticEditor(
     var cost by remember { mutableStateOf(statistic.cost) }
     var baseValue by remember { mutableStateOf(statistic.base) }
     var unit by remember { mutableStateOf(statistic.unit) }
+    var limit by remember { mutableStateOf(statistic.limit) }
 
     LaunchedEffect(statistic.id) {
         others = state.elements().getStatisticStorage().getAllExcept(statistic)
@@ -55,6 +56,7 @@ private fun StatisticEditor(
                 baseValue,
                 cost,
                 unit,
+                limit,
             )
         },
     ) {
@@ -69,6 +71,9 @@ private fun StatisticEditor(
         }
         EditUnitOfMeasurement(unit) {
             unit = it
+        }
+        EditStatisticLimit(limit) {
+            limit = it
         }
     }
 }

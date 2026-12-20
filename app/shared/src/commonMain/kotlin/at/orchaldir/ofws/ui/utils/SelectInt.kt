@@ -10,6 +10,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import at.orchaldir.ofws.model.utils.math.RangeInt
+
+@Composable
+fun SelectInt(
+    start: Int,
+    label: String?,
+    range: RangeInt,
+    onChange: (Int) -> Unit,
+) = SelectInt(
+    start,
+    label,
+    range.min,
+    range.max,
+    onChange,
+)
 
 @Composable
 fun SelectInt(

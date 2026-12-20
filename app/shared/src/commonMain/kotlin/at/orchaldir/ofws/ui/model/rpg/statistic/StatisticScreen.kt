@@ -20,9 +20,18 @@ fun StatisticScreen(
         listOf(
             NameTableColumn(state),
             LinkTableColumn("Type", state) { it.type },
-            GenericTableColumn("Cost") { DisplayStatisticCost(it.cost, false) },
-            GenericTableColumn("Base Value") { DisplayStatisticBasedValue(state, it.base) },
-            GenericTableColumn("Unit") { DisplayUnitOfMeasurement(it.unit, false) },
+            GenericTableColumn("Cost") {
+                DisplayStatisticCost(it.cost, false)
+            },
+            GenericTableColumn("Base Value") {
+                DisplayStatisticBasedValue(state, it.base)
+            },
+            GenericTableColumn("Unit") {
+                DisplayUnitOfMeasurement(it.unit, false)
+            },
+            GenericTableColumn("Limit") {
+                DisplayStatisticLimit(it.limit, false)
+            },
         )
     }
 }

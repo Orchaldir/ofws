@@ -17,19 +17,22 @@ data class Statblock(
     )
 
     fun resolve(state: ElementState, statistic: Statistic): Int? {
-        val base = resolve(state, statistic.base) ?: return null
+        val base = resolveBase(state, statistic.base) ?: return null
         val offset = statistics[statistic.id] ?: 0
 
         return base + offset
     }
 
-    private fun resolve(
+    fun resolveBase(state: ElementState, statistic: Statistic) =
+        resolveBase(state, statistic.base)
+
+    private fun resolveBase(
         state: ElementState,
         base: StatisticBasedValue,
     ): Int? = when (base) {
         is DivisionOfValues -> {
-            val dividend = resolve(state, base.dividend)
-            val divisor = resolve(state, base.divisor)
+            val dividend = resolveBase(state, base.dividend)
+            val divisor = resolveBase(state, base.divisor)
 
             if (dividend != null && divisor != null) {
                 dividend / divisor
@@ -40,16 +43,34 @@ data class Statblock(
 
         is FixedNumber -> base.default
         is ProductOfValues -> base.values
-            .mapNotNull { resolve(state, it) }
+            .mapNotNull { resolveBase(state, it) }
             .reduceOrNull { product, value -> product * value }
 
         is StatisticLookup -> resolve(state, base.statistic) ?: return null
         is SumOfValues -> base.values
-            .mapNotNull { resolve(state, it) }
+            .mapNotNull { resolveBase(state, it) }
             .reduceOrNull { sum, value -> sum + value }
     }
 
     fun validate(state: ServerState) {
         state.elements.getStatisticStorage().require(statistics.keys)
+
+        statistics.forEach { (statisticId, value) ->
+            validateStatistic(state, statisticId, value)
+        }
+    }
+
+    private fun Statblock.validateStatistic(
+        state: ServerState,
+        statisticId: StatisticId,
+        value: Int,
+    ) {
+        val statistic = state.elements.getStatisticStorage().getOrThrow(statisticId)
+        val statisticType = state.elements.getStatisticTypeStorage().getOrThrow(statistic.type)
+        val base = resolveBase(state.elements, statistic) ?: 0
+        val limit = statistic.getLimit(statisticType)
+        val range = limit.getRelativeRange(base, 100)
+
+        range.validateValue(value, "value ($value) for ${statisticId.print()}")
     }
 }

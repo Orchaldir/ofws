@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.ui.utils.ElementScreen
+import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 
@@ -25,6 +26,9 @@ fun StatisticTypeScreen(
             NameTableColumn(state),
             IntTableColumn("Statistics") {
                 statistics.count { statistic -> statistic.type == it.id }
+            },
+            GenericTableColumn("Limit") {
+                DisplayStatisticLimit(it.limit, false)
             },
         )
     }

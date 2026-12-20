@@ -31,4 +31,5 @@ class StatisticTypeUsageTest {
             ElementUsage(STATISTIC_TYPE_ID_0).addElement(statistic),
             type.getUsage(state),
         )
-    }}
+    }
+}

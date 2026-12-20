@@ -30,10 +30,17 @@ data class Statistic(
     val base: StatisticBasedValue = FixedNumber(0),
     val cost: StatisticCost = UndefinedStatisticCost,
     val unit: UnitOfMeasurement = Unitless,
+    val limit: StatisticLimit = UndefinedStatisticLimit,
 ) : Element<StatisticId> {
 
     override fun id() = id
     override fun name() = name
+
+    fun getLimit(type: StatisticType) = if (limit is UndefinedStatisticLimit) {
+        type.limit
+    } else {
+        limit
+    }
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getCharacterTemplateWith(id))
@@ -43,6 +50,7 @@ data class Statistic(
 
     fun validate(state: ServerState, usedIds: List<StatisticId>) {
         base.validate(state, usedIds)
+        limit.validate()
     }
 
 }
