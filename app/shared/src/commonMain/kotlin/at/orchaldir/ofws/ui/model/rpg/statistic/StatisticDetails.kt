@@ -29,9 +29,7 @@ fun StatisticDetails(
         Field("Type") {
             ElementDetailsLink(state, statistic.type)
         }
-        Field("Base Value") {
-            DisplayStatisticBasedValue(state, statistic.base)
-        }
+        ShowStatisticBasedValue(state, statistic.base)
         Field("Cost") {
             DisplayStatisticCost(statistic.cost)
         }

@@ -14,6 +14,27 @@ import at.orchaldir.ofws.utils.doNothing
 // display
 
 @Composable
+fun ShowStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+) = if (value is NumberLookup) {
+    ShowDetails("Base Value") {
+        FieldElementDetailsLink(state, "Statistic", value.statistic)
+        ShowLookup(value.lookup, "Base Value")
+    }
+} else {
+    FieldStatisticBasedValue(state, value)
+}
+
+@Composable
+fun FieldStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+) = Field("Base Value") {
+    DisplayStatisticBasedValue(state, value)
+}
+
+@Composable
 fun DisplayStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,

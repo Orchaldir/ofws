@@ -53,3 +53,12 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementLink(
 ) {
     ShowName(element)
 }
+
+@Composable
+fun <ID : Id> FieldElementDetailsLink(
+    state: GuiState,
+    label: String,
+    id: ID,
+) = Field(label) {
+    ElementDetailsLink(state, id)
+}
