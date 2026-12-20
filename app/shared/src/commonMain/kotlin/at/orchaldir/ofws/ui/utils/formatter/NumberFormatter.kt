@@ -7,12 +7,15 @@ data class NumberFormatter(val range: RangeInt) {
 
     fun cleanup(input: String): Int {
         val sb = StringBuilder()
+        var isFirst = true
 
         for (char in input) {
-            if (char.isDigit()) {
+            if (char.isDigit() || (char == '-' && isFirst)) {
                 sb.append(char)
                 continue
             }
+
+            isFirst = false
         }
 
         val clean = sb.toString()
