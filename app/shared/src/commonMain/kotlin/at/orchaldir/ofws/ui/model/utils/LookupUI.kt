@@ -55,7 +55,8 @@ fun <T>EditLookup(
     var current = remember { lookup }
     val columns = remember { listOf(
         GenericTableColumn<LookupEntry<T>>("Until") { entry ->
-            val range = current.getRange(entry.until)
+            val range = current.getEditRange(entry.until)
+
             SelectInt2(
                 entry.until,
                 range,

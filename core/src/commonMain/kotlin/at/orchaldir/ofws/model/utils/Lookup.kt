@@ -31,15 +31,19 @@ data class Lookup<T>(
         return null
     }
 
-    fun getRange(until: Int): RangeInt {
+    fun getEditRange(until: Int): RangeInt {
         var previousUntil = Int.MIN_VALUE
+        var foundEntry = false
 
         entries.forEach { (_, currentUntil) ->
-            if (until <= currentUntil) {
-                return RangeInt(previousUntil, currentUntil)
+            if (foundEntry) {
+                return RangeInt(previousUntil, currentUntil - 1)
             }
-
-            previousUntil = currentUntil + 1
+            else if (until <= currentUntil) {
+                foundEntry = true
+            } else {
+                previousUntil = currentUntil + 1
+            }
         }
 
         return RangeInt(previousUntil, Int.MAX_VALUE)
