@@ -6,10 +6,6 @@ import kotlin.text.iterator
 data class NumberFormatter(val range: RangeInt) {
 
     fun cleanup(input: String): Int {
-        if (input.isEmpty()) {
-            return 0
-        }
-
         val sb = StringBuilder()
         var isFirst = true
 
@@ -22,6 +18,11 @@ data class NumberFormatter(val range: RangeInt) {
         }
 
         val clean = sb.toString()
+
+        if (clean.isEmpty()) {
+            return 0
+        }
+
         val number = clean.toInt()
 
         return range.limit(number)
