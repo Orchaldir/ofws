@@ -32,6 +32,6 @@ data class StatisticType(
     override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getStatisticsOfType(id))
 
-    override fun validate(state: ServerState) = doNothing()
+    override fun validate(state: ServerState) = limit.validate()
 
 }
