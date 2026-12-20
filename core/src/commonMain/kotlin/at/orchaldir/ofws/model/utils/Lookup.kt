@@ -17,6 +17,11 @@ data class Lookup<T>(
 
     constructor(current: T, previous: LookupEntry<T>) : this(listOf(previous, LookupEntry(current, Int.MAX_VALUE)))
 
+    fun add(value: T) = Lookup(entries + LookupEntry(value, getLastUntil() + 1))
+
+    fun canAdd() = getLastUntil() < Int.MAX_VALUE
+    fun canAdd(range: RangeInt) = entries.size < range.max && canAdd()
+
     fun get(lookupIndex: Int): T {
         return getOrNull(lookupIndex) ?: entries.last().value
     }
@@ -48,6 +53,8 @@ data class Lookup<T>(
 
         return RangeInt(previousUntil, Int.MAX_VALUE)
     }
+
+    fun getLastUntil() = entries.lastOrNull()?.until ?: 0
 
     fun replaceUntil(old: Int, new: Int): Lookup<T> {
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()

@@ -38,6 +38,22 @@
       {
        "value": 12,
        "until": 2
+      },
+      {
+       "value": 11,
+       "until": 3
+      },
+      {
+       "value": 10,
+       "until": 5
+      },
+      {
+       "value": 9,
+       "until": 6
+      },
+      {
+       "value": 8,
+       "until": 8
       }
      ]
     }

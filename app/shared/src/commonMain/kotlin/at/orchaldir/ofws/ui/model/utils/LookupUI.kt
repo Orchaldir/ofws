@@ -4,6 +4,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.AddButton
 import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.SelectInt
@@ -50,6 +51,8 @@ fun <T> ShowLookup(
 fun <T>EditLookup(
     lookup: Lookup<T>,
     column: TableColumn<LookupEntry<T>>,
+    defaultValue: T,
+    range: RangeInt = RangeInt(1, 100),
     onChange: (Lookup<T>) -> Unit,
 ) {
     val columns = listOf(
@@ -66,8 +69,14 @@ fun <T>EditLookup(
         column,
     )
 
-    Table(
-        lookup.entries,
-        columns,
-    )
+    SpacedRow {
+        AddButton(lookup.canAdd(range)) {
+            onChange(lookup.add(defaultValue))
+        }
+
+        Table(
+            lookup.entries,
+            columns,
+        )
+    }
 }
