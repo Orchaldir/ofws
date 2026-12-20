@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.utils.math.RangeInt
+import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt
 import at.orchaldir.ofws.ui.utils.formatter.NumberFormatter
 
 @Composable
@@ -97,6 +98,9 @@ fun SelectInt2(
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number
         ),
+        label = {
+            Text(displayRangeInt(range))
+        },
         singleLine = true,
     )
 }

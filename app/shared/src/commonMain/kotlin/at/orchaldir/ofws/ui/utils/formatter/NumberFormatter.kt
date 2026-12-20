@@ -12,7 +12,6 @@ data class NumberFormatter(val range: RangeInt) {
         for (char in input) {
             if (char.isDigit() || (char == '-' && isFirst)) {
                 sb.append(char)
-                continue
             }
 
             isFirst = false
