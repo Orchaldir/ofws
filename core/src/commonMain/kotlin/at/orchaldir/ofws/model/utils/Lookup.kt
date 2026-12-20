@@ -53,6 +53,10 @@ data class Lookup<T>(
             }
         }
 
+        if (foundEntry) {
+            return RangeInt(previousUntil, Int.MAX_VALUE - 1)
+        }
+
         return RangeInt(previousUntil, Int.MAX_VALUE)
     }
 
