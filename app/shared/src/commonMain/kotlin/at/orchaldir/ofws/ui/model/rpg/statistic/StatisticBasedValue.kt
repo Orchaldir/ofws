@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui.model.rpg.statistic
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
@@ -18,7 +19,7 @@ fun ShowStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
 ) = if (value is NumberLookup) {
-    ShowDetails("Base Value") {
+    ShowDetails("Base Value", Alignment.Start) {
         FieldElementDetailsLink(state, "Statistic", value.statistic)
         ShowLookup(value.lookup, "Base Value")
     }
