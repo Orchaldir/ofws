@@ -1,8 +1,15 @@
 package at.orchaldir.ofws.ui.model.utils
 
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.ui.utils.AddButton
+import at.orchaldir.ofws.ui.utils.DeleteIconButton
+import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.SpacedLazyColumn
+import at.orchaldir.ofws.ui.utils.SpacedRow
+import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
 import at.orchaldir.ofws.ui.utils.table.TableColumn
@@ -37,3 +44,31 @@ fun <T> ShowLookup(
 )
 
 // edit
+
+@Composable
+fun <T>EditLookup(
+    lookup: Lookup<T>,
+    column: TableColumn<LookupEntry<T>>,
+    onChange: (Lookup<T>) -> Unit,
+) {
+    var current = remember { lookup }
+    val columns = listOf(
+        GenericTableColumn<LookupEntry<T>>("Until") { entry ->
+            val range = current.getRange(entry.until)
+            SelectInt(
+                entry.until,
+                null,
+                range,
+            ) { newUntil ->
+                current = current.replaceUntil(entry.until, newUntil)
+                onChange(current)
+            }
+        },
+        column,
+    )
+
+    Table(
+        current.entries,
+        columns,
+    )
+}

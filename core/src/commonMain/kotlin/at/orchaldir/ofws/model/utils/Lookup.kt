@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.model.utils
 
+import at.orchaldir.ofws.model.utils.math.RangeInt
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -28,6 +29,36 @@ data class Lookup<T>(
         }
 
         return null
+    }
+
+    fun getRange(until: Int): RangeInt {
+        var previousUntil = Int.MIN_VALUE
+
+        entries.forEach { (_, currentUntil) ->
+            if (until <= currentUntil) {
+                return RangeInt(previousUntil, currentUntil)
+            }
+
+            previousUntil = currentUntil + 1
+        }
+
+        return RangeInt(previousUntil, Int.MAX_VALUE)
+    }
+
+    fun replaceUntil(old: Int, new: Int): Lookup<T> {
+        val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
+
+        entries.forEach { (value, until) ->
+            val u = if (old == until) {
+                new
+            } else {
+                until
+            }
+
+            newEntries.add(LookupEntry(value, u))
+        }
+
+        return Lookup(newEntries)
     }
 
 

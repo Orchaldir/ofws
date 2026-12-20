@@ -7,6 +7,8 @@ import androidx.compose.ui.Alignment
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.ui.model.utils.EditLookup
 import at.orchaldir.ofws.ui.model.utils.ShowLookup
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
@@ -166,11 +168,19 @@ fun EditStatisticBasedValue(
             }
         )
     }
+    var lookup by remember {
+        mutableStateOf(
+            when (value) {
+                is NumberLookup -> value.lookup
+                else -> Lookup(0)
+            }
+        )
+    }
     val update: () -> Unit = {
         val data = when (type) {
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
             StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
-            StatisticBasedValueType.Lookup -> NumberLookup(statisticId)
+            StatisticBasedValueType.Lookup -> NumberLookup(statisticId, lookup)
             StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
             StatisticBasedValueType.Product -> ProductOfValues(values)
             StatisticBasedValueType.Sum -> SumOfValues(values)
@@ -207,12 +217,21 @@ fun EditStatisticBasedValue(
                 update()
             }
 
-            StatisticBasedValueType.Lookup -> SelectValue(
-                statistics,
-                statisticId,
-            ) {
-                statisticId = it
-                update()
+            StatisticBasedValueType.Lookup -> {
+                SelectValue(
+                    statistics,
+                    statisticId,
+                ) {
+                    statisticId = it
+                    update()
+                }
+                EditLookup(
+                    lookup,
+                    IntTableColumn("Base Value") { it.value },
+                ) {
+                    lookup = it
+                    update()
+                }
             }
 
             StatisticBasedValueType.Product, StatisticBasedValueType.Sum -> {
