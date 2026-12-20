@@ -37,6 +37,7 @@ private fun ShowStatistics(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
+        IntTableColumn("Base") { statblock.resolveBase(state.elements(), it) },
         IntTableColumn("Modifier") { statblock.statistics[it.id] },
         IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
     ),
@@ -80,6 +81,7 @@ private fun EditStatistics(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
+        IntTableColumn("Base") { statblock.resolveBase(state.elements(), it) },
         GenericTableColumn("Modifier") { statistic ->
             val base = statblock.resolveBase(state.elements(), statistic) ?: 0
             val limit = statistic.getLimit(statisticType)
