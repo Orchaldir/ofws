@@ -6,6 +6,7 @@ import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.model.utils.math.DEFAULT_INT_RANGE
 import at.orchaldir.ofws.ui.model.utils.math.EditRangeInt
 import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt
+import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.utils.doNothing
@@ -60,7 +61,7 @@ fun EditStatisticLimit(
         onChange(data)
     }
 
-    ShowDetails(label) {
+    EditDetails(label) {
         SelectValue(StatisticLimitType.entries, type) {
             type = it
             update()

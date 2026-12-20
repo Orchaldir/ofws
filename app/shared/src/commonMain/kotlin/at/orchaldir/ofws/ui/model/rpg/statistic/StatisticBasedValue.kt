@@ -19,7 +19,7 @@ fun ShowStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
 ) = if (value is NumberLookup) {
-    ShowDetails("Base Value", Alignment.Start) {
+    ShowDetails("Base Value") {
         FieldElementDetailsLink(state, "Statistic", value.statistic)
         ShowLookup(value.lookup, "Base Value")
     }
@@ -179,7 +179,7 @@ fun EditStatisticBasedValue(
         onChange(data)
     }
 
-    ShowDetails(label) {
+    EditDetails(label) {
         SelectValue(StatisticBasedValueType.entries, type) {
             type = it
             update()

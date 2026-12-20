@@ -4,6 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.*
 import at.orchaldir.ofws.model.utils.name.NotEmptyString
+import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.ShowDetails
@@ -52,7 +53,7 @@ fun EditUnitOfMeasurement(
         onChange(data)
     }
 
-    ShowDetails(label) {
+    EditDetails(label) {
         SelectValue(UnitOfMeasurementType.entries, type) {
             type = it
             update()

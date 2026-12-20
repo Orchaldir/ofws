@@ -6,6 +6,7 @@ import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.selector.getStatisticsOfType
+import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
@@ -60,7 +61,7 @@ fun EditStatblock(
         onChange(newStatblock)
     }
 
-    ShowDetails("Statblock") {
+    EditDetails("Statblock") {
         state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
             EditStatistics(state, Statblock(statisticMap), statisticType) { statistic, newValue ->
                 statisticMap += statistic to newValue

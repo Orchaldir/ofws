@@ -17,6 +17,26 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ShowDetails(
     label: String?,
+    content: @Composable () -> Unit,
+) = Details(
+    label,
+    Alignment.Start,
+    content,
+)
+
+@Composable
+fun EditDetails(
+    label: String?,
+    content: @Composable () -> Unit,
+) = Details(
+    label,
+    Alignment.CenterHorizontally,
+    content,
+)
+
+@Composable
+private fun Details(
+    label: String?,
     horizontalAlignment: Alignment.Horizontal = Alignment.CenterHorizontally,
     content: @Composable () -> Unit,
 ) {
