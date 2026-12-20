@@ -7,6 +7,7 @@ data class RangeInt(
     val min: Int,
     val max: Int,
 ) {
+    constructor(limit: Int): this(-limit, limit)
 
     fun validate(label: String) {
         require(max >= min) { "$label's max must be greater or equal than its min!" }

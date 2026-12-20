@@ -102,34 +102,6 @@
     }
    }
   },
-  "app_9": {
-   "id": "app_9",
-   "type": "app_0",
-   "name": "Experience Award",
-   "base": {
-    "#type": "Lookup",
-    "statistic": "app_2",
-    "lookup": {
-     "entries": [
-      {
-       "value": 8,
-       "until": 100
-      },
-      {
-       "value": 10,
-       "until": 1000
-      }
-     ]
-    }
-   },
-   "limit": {
-    "#type": "Absolute",
-    "range": {
-     "min": 0,
-     "max": 100
-    }
-   }
-  },
   "app_10": {
    "id": "app_10",
    "type": "app_0",

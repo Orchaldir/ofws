@@ -65,5 +65,21 @@ data class Lookup<T>(
         return Lookup(newEntries)
     }
 
+    fun replaceValue(until: Int, newValue: T): Lookup<T> {
+        val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
+
+        entries.forEach { (currentValue, currentUntil) ->
+            val value = if (currentUntil == until) {
+                newValue
+            } else {
+                currentValue
+            }
+
+            newEntries.add(LookupEntry(value, currentUntil))
+        }
+
+        return Lookup(newEntries)
+    }
+
 
 }

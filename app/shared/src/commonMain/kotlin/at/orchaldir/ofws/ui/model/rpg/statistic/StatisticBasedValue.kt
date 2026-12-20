@@ -8,9 +8,12 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.model.utils.EditLookup
 import at.orchaldir.ofws.ui.model.utils.ShowLookup
 import at.orchaldir.ofws.ui.utils.*
+import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.utils.doNothing
 
@@ -188,6 +191,7 @@ fun EditStatisticBasedValue(
 
         onChange(data)
     }
+    val valueRange = RangeInt(100)
 
     EditDetails(label) {
         SelectValue(StatisticBasedValueType.entries, type) {
@@ -210,8 +214,7 @@ fun EditStatisticBasedValue(
             StatisticBasedValueType.FixedNumber -> SelectInt(
                 fixedNumber,
                 "Default",
-                -100,
-                100,
+                valueRange,
             ) {
                 fixedNumber = it
                 update()
@@ -225,9 +228,18 @@ fun EditStatisticBasedValue(
                     statisticId = it
                     update()
                 }
+                val valueColumn = GenericTableColumn<LookupEntry<Int>>("Base Value") { entry ->
+                    SelectInt2(
+                        entry.until,
+                        valueRange,
+                    ) {
+                        lookup = lookup.replaceValue(entry.until, it)
+                        update()
+                    }
+                }
                 EditLookup(
                     lookup,
-                    IntTableColumn("Base Value") { it.value },
+                    valueColumn,
                 ) {
                     lookup = it
                     update()
