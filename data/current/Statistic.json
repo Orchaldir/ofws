@@ -31,8 +31,16 @@
    "type": "app_1",
    "name": "Doom",
    "base": {
-    "#type": "Fixed",
-    "default": 12
+    "#type": "Lookup",
+    "statistic": "app_2",
+    "lookup": {
+     "entries": [
+      {
+       "value": 12,
+       "until": 2
+      }
+     ]
+    }
    }
   },
   "app_1": {
