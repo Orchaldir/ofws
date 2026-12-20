@@ -1,15 +1,11 @@
 package at.orchaldir.ofws.ui.model.utils
 
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.AddButton
-import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SelectInt2
-import at.orchaldir.ofws.ui.utils.SpacedLazyColumn
 import at.orchaldir.ofws.ui.utils.SpacedRow
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
@@ -59,7 +55,7 @@ fun <T>EditLookup(
         GenericTableColumn<LookupEntry<T>>("Until") { entry ->
             val range = lookup.getEditRange(entry.until)
 
-            SelectInt2(
+            SelectInt(
                 entry.until,
                 null,
                 range,

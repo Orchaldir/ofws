@@ -11,8 +11,8 @@
    "limit": {
     "#type": "Absolute",
     "range": {
-     "min": 2,
-     "max": 20
+     "min": 3,
+     "max": 41
     }
    }
   }
