@@ -54,5 +54,23 @@ data class Statblock(
 
     fun validate(state: ServerState) {
         state.elements.getStatisticStorage().require(statistics.keys)
+
+        statistics.forEach { (statisticId, value) ->
+            validateStatistic(state, statisticId, value)
+        }
+    }
+
+    private fun Statblock.validateStatistic(
+        state: ServerState,
+        statisticId: StatisticId,
+        value: Int,
+    ) {
+        val statistic = state.elements.getStatisticStorage().getOrThrow(statisticId)
+        val statisticType = state.elements.getStatisticTypeStorage().getOrThrow(statistic.type)
+        val base = resolveBase(state.elements, statistic) ?: 0
+        val limit = statistic.getLimit(statisticType)
+        val range = limit.getRelativeRange(base, 100)
+
+        range.validateValue(value, "value ($value) for ${statisticId.print()}")
     }
 }
