@@ -128,7 +128,7 @@
    "name": "Hit Points",
    "base": {
     "#type": "Fixed",
-    "default": 6
+    "default": 1
    },
    "limit": {
     "#type": "Absolute",
