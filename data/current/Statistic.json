@@ -34,6 +34,7 @@
     "#type": "Lookup",
     "statistic": "app_2",
     "lookup": {
+     "value": 2,
      "entries": [
       {
        "value": 12,
@@ -74,10 +75,6 @@
       {
        "value": 3,
        "until": 15
-      },
-      {
-       "value": 2,
-       "until": 16
       }
      ]
     }

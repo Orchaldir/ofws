@@ -11,29 +11,25 @@ data class LookupEntry<T>(
 
 @Serializable
 data class Lookup<T>(
-    val entries: List<LookupEntry<T>> = emptyList(),
+    private val value: T,
+    private val entries: List<LookupEntry<T>> = emptyList(),
 ) {
-    constructor(value: T) : this(listOf(LookupEntry(value, Int.MAX_VALUE)))
 
-    constructor(current: T, previous: LookupEntry<T>) : this(listOf(previous, LookupEntry(current, Int.MAX_VALUE)))
+    constructor(current: T, previous: LookupEntry<T>) : this(current, listOf(previous))
 
-    fun add(value: T) = Lookup(entries + LookupEntry(value, getLastUntil() + 1))
+    fun add(newValue: T) = Lookup(newValue, entries + LookupEntry(value, getLastUntil() + 1))
 
     fun canAdd() = getLastUntil() < Int.MAX_VALUE
-    fun canAdd(range: RangeInt) = entries.size < range.max && canAdd()
+    fun canAdd(range: RangeInt) = entries.size + 1 < range.max && canAdd()
 
     fun get(lookupIndex: Int): T {
-        return getOrNull(lookupIndex) ?: entries.last().value
-    }
-
-    fun getOrNull(lookupIndex: Int): T? {
         entries.forEach { (value, until) ->
             if (lookupIndex <= until) {
                 return value
             }
         }
 
-        return null
+        return value
     }
 
     fun getEditRange(until: Int): RangeInt {
@@ -54,6 +50,8 @@ data class Lookup<T>(
         return RangeInt(previousUntil, Int.MAX_VALUE)
     }
 
+    fun getEntries() = entries + LookupEntry(value, Int.MAX_VALUE)
+
     fun getLastUntil() = entries.lastOrNull()?.until ?: 0
 
     fun replaceUntil(old: Int, new: Int): Lookup<T> {
@@ -69,10 +67,14 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(value, u))
         }
 
-        return Lookup(newEntries)
+        return copy(entries = newEntries)
     }
 
     fun replaceValue(until: Int, newValue: T): Lookup<T> {
+        if (until == Int.MAX_VALUE) {
+            return copy(value = value)
+        }
+
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
 
         entries.forEach { (currentValue, currentUntil) ->
@@ -85,7 +87,7 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(value, currentUntil))
         }
 
-        return Lookup(newEntries)
+        return copy(entries = newEntries)
     }
 
 

@@ -37,7 +37,7 @@ fun <T> ShowLookup(
     lookup: Lookup<T>,
     columns: List<TableColumn<LookupEntry<T>>>,
 ) = Table(
-    lookup.entries,
+    lookup.getEntries(),
     listOf(IntTableColumn<LookupEntry<T>>("Until") { it.until }) + columns,
 )
 
@@ -72,7 +72,7 @@ fun <T>EditLookup(
         }
 
         Table(
-            lookup.entries,
+            lookup.getEntries(),
             columns,
         )
     }
