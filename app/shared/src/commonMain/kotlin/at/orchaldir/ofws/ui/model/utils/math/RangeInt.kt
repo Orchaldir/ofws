@@ -4,7 +4,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.SelectInt
 
-val DEFAULT_INT_RANGE = RangeInt(-100, 100)
+val DEFAULT_INT_RANGE = RangeInt(-1000, 1000)
 
 // display
 
