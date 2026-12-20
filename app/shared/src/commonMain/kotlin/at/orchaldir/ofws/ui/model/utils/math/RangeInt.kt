@@ -8,7 +8,11 @@ val DEFAULT_INT_RANGE = RangeInt(-1000, 1000)
 
 // display
 
-fun displayRangeInt(range: RangeInt) = "${range.min} to ${range.max}"
+fun displayRangeInt(range: RangeInt) = if (range.min == range.max) {
+    range.min.toString()
+} else {
+    "${range.min} to ${range.max}"
+}
 
 // edit
 
