@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.ui.model.utils
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
@@ -53,14 +54,19 @@ fun <T>EditLookup(
 ) {
     val columns = listOf(
         GenericTableColumn<LookupEntry<T>>("Until") { entry ->
-            val range = lookup.getEditRange(entry.until)
+            if (entry.until == Int.MAX_VALUE) {
+                Text("Max")
+            }
+            else {
+                val range = lookup.getEditRange(entry.until)
 
-            SelectInt(
-                entry.until,
-                null,
-                range,
-            ) { newUntil ->
-                onChange(lookup.replaceUntil(entry.until, newUntil))
+                SelectInt(
+                    entry.until,
+                    null,
+                    range,
+                ) { newUntil ->
+                    onChange(lookup.replaceUntil(entry.until, newUntil))
+                }
             }
         },
         column,
