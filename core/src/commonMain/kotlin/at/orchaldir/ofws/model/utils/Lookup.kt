@@ -72,7 +72,7 @@ data class Lookup<T>(
 
     fun replaceValue(until: Int, newValue: T): Lookup<T> {
         if (until == Int.MAX_VALUE) {
-            return copy(value = value)
+            return copy(value = newValue)
         }
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
