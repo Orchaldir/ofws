@@ -1,7 +1,8 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.model.*
+import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test

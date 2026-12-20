@@ -1,20 +1,11 @@
 package at.orchaldir.ofws.ui.model.rpg.statistic
 
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.rpg.statistic.*
-import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.Fixed
-import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.GurpsSkill
-import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.Undefined
-import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.entries
 import at.orchaldir.ofws.ui.model.utils.math.DEFAULT_INT_RANGE
 import at.orchaldir.ofws.ui.model.utils.math.EditRangeInt
 import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt
-import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.utils.doNothing
@@ -80,10 +71,12 @@ fun EditStatisticLimit(
                 range = it
                 update()
             }
+
             StatisticLimitType.Relative -> EditRangeInt(range) {
                 range = it
                 update()
             }
+
             StatisticLimitType.Undefined -> doNothing()
             StatisticLimitType.Unmodifiable -> doNothing()
         }
