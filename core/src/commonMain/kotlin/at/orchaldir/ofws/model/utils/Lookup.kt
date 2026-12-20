@@ -20,7 +20,13 @@ data class Lookup<T>(
     fun add(newValue: T) = Lookup(newValue, entries + LookupEntry(value, getLastUntil() + 1))
 
     fun canAdd() = getLastUntil() < Int.MAX_VALUE
-    fun canAdd(range: RangeInt) = entries.size + 1 < range.max && canAdd()
+    fun canAdd(range: RangeInt) = getSize() < range.max && canAdd()
+
+    fun canRemove(range: RangeInt): Boolean {
+        val size = getSize()
+
+        return size > range.min && size > 1
+    }
 
     fun get(lookupIndex: Int): T {
         entries.forEach { (value, until) ->
@@ -53,6 +59,17 @@ data class Lookup<T>(
     fun getEntries() = entries + LookupEntry(value, Int.MAX_VALUE)
 
     fun getLastUntil() = entries.lastOrNull()?.until ?: 0
+
+    fun getSize() = entries.size + 1
+
+    fun remove(until: Int): Lookup<T> {
+        if (until == Int.MAX_VALUE) {
+            val last = entries.last()
+            return Lookup(last.value, entries - last)
+        }
+
+        return copy(entries = entries.filter { it.until != until })
+    }
 
     fun replaceUntil(old: Int, new: Int): Lookup<T> {
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()

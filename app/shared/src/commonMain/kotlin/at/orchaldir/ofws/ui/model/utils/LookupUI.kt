@@ -1,17 +1,21 @@
 package at.orchaldir.ofws.ui.model.utils
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.AddButton
+import at.orchaldir.ofws.ui.utils.DeleteIconButton
+import at.orchaldir.ofws.ui.utils.EditIconButton
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SpacedRow
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
 import at.orchaldir.ofws.ui.utils.table.TableColumn
+import kotlinx.coroutines.launch
 
 // show
 
@@ -52,8 +56,9 @@ fun <T>EditLookup(
     range: RangeInt = RangeInt(1, 100),
     onChange: (Lookup<T>) -> Unit,
 ) {
+    val canDelete = lookup.canRemove(range)
     val columns = listOf(
-        GenericTableColumn<LookupEntry<T>>("Until") { entry ->
+        GenericTableColumn("Until") { entry ->
             if (entry.until == Int.MAX_VALUE) {
                 Text("Max")
             }
@@ -70,6 +75,11 @@ fun <T>EditLookup(
             }
         },
         column,
+        GenericTableColumn("Actions") { entry ->
+            DeleteIconButton(canDelete) {
+                onChange(lookup.remove(entry.until))
+            }
+        }
     )
 
     SpacedRow {
