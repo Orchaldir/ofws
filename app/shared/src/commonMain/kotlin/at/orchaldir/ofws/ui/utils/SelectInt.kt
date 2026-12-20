@@ -90,6 +90,7 @@ fun SelectInt2(
 ) {
     var current by remember { mutableStateOf(value.toString()) }
     val formatter = NumberFormatter(range)
+    val rangeText = displayRangeInt(range)
 
     TextField(
         value = current,
@@ -101,12 +102,14 @@ fun SelectInt2(
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number
         ),
-        label = if (label == null) {
-            null
-        } else {
-            @Composable {
-                Text(label)
-            }
+        label = {
+            Text(
+                if (label == null) {
+                    rangeText
+                } else {
+                    "$label ($rangeText)"
+                }
+            )
         },
         singleLine = true,
     )
