@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.utils.math.RangeInt
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -26,6 +27,13 @@ sealed class StatisticLimit {
         is RelativeStatisticLimit -> range
         UndefinedStatisticLimit -> RangeInt(-default, +default)
         UnmodifiableStatistic -> RangeInt(0, 0)
+    }
+
+    fun validate() = when (this) {
+        is AbsoluteStatisticLimit -> range.validate("Statistic Limit")
+        is RelativeStatisticLimit -> range.validate("Statistic Limit")
+        UndefinedStatisticLimit -> doNothing()
+        UnmodifiableStatistic -> doNothing()
     }
 }
 

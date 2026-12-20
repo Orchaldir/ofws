@@ -3,6 +3,7 @@ package at.orchaldir.ofws.model.rpg.statistic
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.createStatistic
 import at.orchaldir.ofws.model.*
+import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
 
@@ -67,6 +68,20 @@ class StatisticValidateTest {
         val state = createState(statistic)
 
         assertIllegalArgument("Sum requires at least 2 entries!") {
+            statistic.validate(state)
+        }
+    }
+
+    @Test
+    fun `Limit is invalid`() {
+        val statistic = Statistic(
+            STATISTIC_ID_0,
+            STATISTIC_TYPE_ID_0,
+            limit = AbsoluteStatisticLimit(RangeInt(10, 5)),
+        )
+        val state = createState(statistic)
+
+        assertIllegalArgument("Statistic Limit's max must be greater or equal than its min!") {
             statistic.validate(state)
         }
     }

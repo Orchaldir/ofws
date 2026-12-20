@@ -50,6 +50,7 @@ data class Statistic(
 
     fun validate(state: ServerState, usedIds: List<StatisticId>) {
         base.validate(state, usedIds)
+        limit.validate()
     }
 
 }
