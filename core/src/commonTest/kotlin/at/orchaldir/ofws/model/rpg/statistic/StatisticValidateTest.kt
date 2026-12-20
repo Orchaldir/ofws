@@ -31,11 +31,8 @@ class StatisticValidateTest {
     @Test
     fun `Cannot be based on itself`() {
         val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_1))
-        val state = createState(statistic)
 
-        assertIllegalArgument("Statistics are based one each other: [test_1, test_1]") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Statistics are based one each other: [test_1, test_1]")
     }
 
     @Test
@@ -54,22 +51,16 @@ class StatisticValidateTest {
     fun `Product requires at least 2 entries`() {
         val product = ProductOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, product)
-        val state = createState(statistic)
 
-        assertIllegalArgument("Product requires at least 2 entries!") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Product requires at least 2 entries!")
     }
 
     @Test
     fun `Sum requires at least 2 entries`() {
         val sum = SumOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, sum)
-        val state = createState(statistic)
 
-        assertIllegalArgument("Sum requires at least 2 entries!") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Sum requires at least 2 entries!")
     }
 
     @Test
@@ -79,14 +70,19 @@ class StatisticValidateTest {
             STATISTIC_TYPE_ID_0,
             limit = AbsoluteStatisticLimit(RangeInt(10, 5)),
         )
-        val state = createState(statistic)
 
-        assertIllegalArgument("Statistic Limit's max must be greater or equal than its min!") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Statistic Limit's max must be greater or equal than its min!")
     }
 
     private fun createState(statistic: Statistic) =
         ServerState(listOf(Storage(statistic), Storage(type)))
+
+    private fun invalid(statistic: Statistic, message: String) {
+        val state = createState(statistic)
+
+        assertIllegalArgument(message) {
+            statistic.validate(state)
+        }
+    }
 
 }
