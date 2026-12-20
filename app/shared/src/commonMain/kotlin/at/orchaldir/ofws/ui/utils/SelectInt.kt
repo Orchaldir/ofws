@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -16,7 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.utils.math.RangeInt
-import kotlin.text.map
+import at.orchaldir.ofws.ui.utils.formatter.NumberFormatter
 
 @Composable
 fun SelectInt(
@@ -79,25 +77,6 @@ fun SelectInt2(
     onChange,
 )
 
-class DecimalFormatter {
-
-    fun cleanup(input: String): String {
-        if (input.matches("\\D".toRegex())) return "0"
-        if (input.matches("0+".toRegex())) return "0"
-
-        val sb = StringBuilder()
-
-        for (char in input) {
-            if (char.isDigit()) {
-                sb.append(char)
-                continue
-            }
-        }
-
-        return sb.toString()
-    }
-}
-
 
 @Composable
 fun SelectInt2(
@@ -107,7 +86,7 @@ fun SelectInt2(
     onChange: (Int) -> Unit,
 ) {
     var current by remember { mutableStateOf(number.toString()) }
-    val formatter = DecimalFormatter()
+    val formatter = NumberFormatter()
 
     TextField(
         value = current,
