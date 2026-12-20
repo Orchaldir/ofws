@@ -69,7 +69,11 @@ data class IntTableColumn<T>(
         val value = content(item)
 
         if (value != null && (value != 0 || showZero)) {
-            ShowInt(value)
+            if (value == Int.MAX_VALUE) {
+                Text("Max")
+            } else {
+                ShowInt(value)
+            }
         } else {
             Text("")
         }
