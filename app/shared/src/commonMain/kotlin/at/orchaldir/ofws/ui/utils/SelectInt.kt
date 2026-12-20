@@ -31,16 +31,13 @@ fun SelectInt(
     range: RangeInt,
     onChange: (Int) -> Unit,
 ) {
-    var current by remember { mutableStateOf(value.toString()) }
     val formatter = NumberFormatter(range)
     val rangeText = displayRangeInt(range)
 
     TextField(
-        value = current,
+        value = value.toString(),
         onValueChange = {
-            val newValue = formatter.cleanup(it)
-            current = newValue.toString()
-            onChange(newValue)
+            onChange(formatter.cleanup(it))
         },
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number
