@@ -10,12 +10,12 @@ import at.orchaldir.ofws.ui.utils.table.TableColumn
 // show
 
 @Composable
-fun <T> ShowLookup(
-    lookup: Lookup<T>,
+fun ShowLookup(
+    lookup: Lookup<Int>,
     columnName: String,
 ) = ShowLookup(
     lookup,
-    IntTableColumn(columnName) { it.until },
+    IntTableColumn(columnName) { it.value },
 )
 
 @Composable
