@@ -61,6 +61,7 @@ fun <T>EditLookup(
 
             SelectInt2(
                 entry.until,
+                null,
                 range,
             ) { newUntil ->
                 onChange(lookup.replaceUntil(entry.until, newUntil))

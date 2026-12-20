@@ -231,6 +231,7 @@ fun EditStatisticBasedValue(
                 val valueColumn = GenericTableColumn<LookupEntry<Int>>("Base Value") { entry ->
                     SelectInt2(
                         entry.value,
+                        null,
                         valueRange,
                     ) {
                         lookup = lookup.replaceValue(entry.until, it)

@@ -69,11 +69,13 @@ fun SelectInt(
 @Composable
 fun SelectInt2(
     start: Int,
+    label: String?,
     min: Int,
     max: Int,
     onChange: (Int) -> Unit,
 ) = SelectInt2(
     start,
+    label,
     RangeInt(min, max),
     onChange,
 )
@@ -82,6 +84,7 @@ fun SelectInt2(
 @Composable
 fun SelectInt2(
     value: Int,
+    label: String?,
     range: RangeInt,
     onChange: (Int) -> Unit,
 ) {
@@ -98,8 +101,12 @@ fun SelectInt2(
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Number
         ),
-        label = {
-            Text(displayRangeInt(range))
+        label = if (label == null) {
+            null
+        } else {
+            @Composable {
+                Text(label)
+            }
         },
         singleLine = true,
     )
