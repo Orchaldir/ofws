@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.ui.utils.AddButton
 import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.SelectInt2
 import at.orchaldir.ofws.ui.utils.SpacedLazyColumn
 import at.orchaldir.ofws.ui.utils.SpacedRow
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
@@ -55,9 +56,8 @@ fun <T>EditLookup(
     val columns = listOf(
         GenericTableColumn<LookupEntry<T>>("Until") { entry ->
             val range = current.getRange(entry.until)
-            SelectInt(
+            SelectInt2(
                 entry.until,
-                null,
                 range,
             ) { newUntil ->
                 current = current.replaceUntil(entry.until, newUntil)

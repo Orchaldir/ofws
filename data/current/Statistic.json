@@ -108,7 +108,19 @@
    "name": "Experience Award",
    "base": {
     "#type": "Lookup",
-    "statistic": "app_2"
+    "statistic": "app_2",
+    "lookup": {
+     "entries": [
+      {
+       "value": 8,
+       "until": 102
+      },
+      {
+       "value": 10,
+       "until": 2147483647
+      }
+     ]
+    }
    },
    "limit": {
     "#type": "Absolute",

@@ -3,14 +3,18 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import at.orchaldir.ofws.model.utils.math.RangeInt
+import kotlin.text.map
 
 @Composable
 fun SelectInt(
@@ -59,4 +63,38 @@ fun SelectInt(
             valueRange = min.toFloat()..max.toFloat()
         )
     }
+}
+
+@Composable
+fun SelectInt2(
+    start: Int,
+    range: RangeInt,
+    onChange: (Int) -> Unit,
+) = SelectInt2(
+    start,
+    range.min,
+    range.max,
+    onChange,
+)
+
+@Composable
+fun SelectInt2(
+    number: Int,
+    min: Int,
+    max: Int,
+    onChange: (Int) -> Unit,
+) {
+    var current by remember { mutableStateOf(number.toString()) }
+
+    TextField(
+        value = current,
+        onValueChange = {
+            current = it
+            onChange(it.toInt())
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number
+        ),
+        singleLine = true,
+    )
 }
