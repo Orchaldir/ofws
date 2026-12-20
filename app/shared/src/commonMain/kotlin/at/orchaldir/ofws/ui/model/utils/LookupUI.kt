@@ -12,6 +12,15 @@ import at.orchaldir.ofws.ui.utils.table.TableColumn
 @Composable
 fun <T> ShowLookup(
     lookup: Lookup<T>,
+    columnName: String,
+) = ShowLookup(
+    lookup,
+    IntTableColumn(columnName) { it.until },
+)
+
+@Composable
+fun <T> ShowLookup(
+    lookup: Lookup<T>,
     column: TableColumn<LookupEntry<T>>,
 ) = ShowLookup(
     lookup,

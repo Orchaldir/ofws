@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,6 +12,7 @@ enum class StatisticBasedValueType {
     FixedNumber,
     Lookup,
     Product,
+    Statistic,
     Sum,
 }
 
@@ -19,14 +22,16 @@ sealed class StatisticBasedValue {
     fun getType() = when (this) {
         is DivisionOfValues -> StatisticBasedValueType.Division
         is FixedNumber -> StatisticBasedValueType.FixedNumber
+        is NumberLookup -> StatisticBasedValueType.Lookup
         is ProductOfValues -> StatisticBasedValueType.Product
-        is StatisticLookup -> StatisticBasedValueType.Lookup
+        is StatisticLookup -> StatisticBasedValueType.Statistic
         is SumOfValues -> StatisticBasedValueType.Sum
     }
 
     fun isBasedOn(other: StatisticId): Boolean = when (this) {
         is DivisionOfValues -> dividend.isBasedOn(other) || divisor.isBasedOn(other)
         is FixedNumber -> false
+        is NumberLookup -> false
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
@@ -39,6 +44,7 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
+        is NumberLookup -> doNothing()
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
 
         is StatisticLookup -> {
@@ -83,13 +89,19 @@ data class FixedNumber(
 ) : StatisticBasedValue()
 
 @Serializable
+@SerialName("Lookup")
+data class NumberLookup(
+    val lookup: Lookup<Int> = Lookup(10, LookupEntry(8, 100)),
+) : StatisticBasedValue()
+
+@Serializable
 @SerialName("Product")
 data class ProductOfValues(
     val values: List<StatisticBasedValue>,
 ) : StatisticBasedValue()
 
 @Serializable
-@SerialName("Lookup")
+@SerialName("Statistic")
 data class StatisticLookup(
     val statistic: StatisticId,
 ) : StatisticBasedValue()

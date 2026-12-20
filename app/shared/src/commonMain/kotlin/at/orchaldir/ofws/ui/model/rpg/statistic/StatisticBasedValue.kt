@@ -6,7 +6,10 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.ui.model.utils.ShowLookup
 import at.orchaldir.ofws.ui.utils.*
+import at.orchaldir.ofws.ui.utils.table.IntTableColumn
+import at.orchaldir.ofws.utils.doNothing
 
 // display
 
@@ -35,6 +38,7 @@ private fun InternalStatisticBasedValue(
         )
 
         is FixedNumber -> Text(value.default.toString())
+        is NumberLookup -> ShowLookup(value.lookup, "Number")
         is ProductOfValues -> DisplayValues(
             state,
             value.values,
@@ -138,9 +142,10 @@ fun EditStatisticBasedValue(
     }
     val update: () -> Unit = {
         val data = when (type) {
-            StatisticBasedValueType.Lookup -> StatisticLookup(statisticId)
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
             StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
+            StatisticBasedValueType.Lookup -> NumberLookup()
+            StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
             StatisticBasedValueType.Product -> ProductOfValues(values)
             StatisticBasedValueType.Sum -> SumOfValues(values)
         }
@@ -166,22 +171,17 @@ fun EditStatisticBasedValue(
                 }
             }
 
-            StatisticBasedValueType.FixedNumber -> {
-                SelectInt(fixedNumber, "Default", -100, 100) {
-                    fixedNumber = it
-                    update()
-                }
+            StatisticBasedValueType.FixedNumber -> SelectInt(
+                fixedNumber,
+                "Default",
+                -100,
+                100,
+            ) {
+                fixedNumber = it
+                update()
             }
 
-            StatisticBasedValueType.Lookup -> {
-                SelectValue(
-                    statistics,
-                    statisticId,
-                ) {
-                    statisticId = it
-                    update()
-                }
-            }
+            StatisticBasedValueType.Lookup -> doNothing()
 
             StatisticBasedValueType.Product, StatisticBasedValueType.Sum -> {
                 EditList(
@@ -200,6 +200,14 @@ fun EditStatisticBasedValue(
                         updateEntry(updatedEntry)
                     }
                 }
+            }
+
+            StatisticBasedValueType.Statistic -> SelectValue(
+                statistics,
+                statisticId,
+            ) {
+                statisticId = it
+                update()
             }
         }
     }
