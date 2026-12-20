@@ -36,6 +36,12 @@ data class Statistic(
     override fun id() = id
     override fun name() = name
 
+    fun getLimit(type: StatisticType) = if (limit is UndefinedStatisticLimit) {
+        type.limit
+    } else {
+        limit
+    }
+
     override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getCharacterTemplateWith(id))
         .addElements(state.getStatisticsBasedOn(id))

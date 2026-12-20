@@ -12,6 +12,7 @@ import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import kotlin.text.get
 
 // show
 
@@ -79,14 +80,17 @@ private fun EditStatistics(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
-        GenericTableColumn("Modifier") {
+        GenericTableColumn("Modifier") { statistic ->
+            val base = statblock.resolveBase(state.elements(), statistic) ?: 0
+            val limit = statistic.getLimit(statisticType)
+            val range = limit.getRelativeRange(base, 100)
+
             SelectInt(
-                statblock.statistics[it.id] ?: 0,
+                statblock.statistics[statistic.id] ?: 0,
                 null,
-                -100,
-                +100,
+                range,
             ) { newValue ->
-                onChange(it.id, newValue)
+                onChange(statistic.id, newValue)
             }
         },
         IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
