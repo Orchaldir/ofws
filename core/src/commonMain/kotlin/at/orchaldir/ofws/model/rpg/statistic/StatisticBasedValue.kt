@@ -31,7 +31,7 @@ sealed class StatisticBasedValue {
     fun isBasedOn(other: StatisticId): Boolean = when (this) {
         is DivisionOfValues -> dividend.isBasedOn(other) || divisor.isBasedOn(other)
         is FixedNumber -> false
-        is NumberLookup -> false
+        is NumberLookup -> statistic == other
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
@@ -44,24 +44,28 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
-        is NumberLookup -> doNothing()
+        is NumberLookup -> validateStatistic(state, statistic, usedIds)
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
+        is StatisticLookup -> validateStatistic(state, statistic, usedIds)
+        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
+    }
 
-        is StatisticLookup -> {
-            val next = state.elements.getStatisticStorage()
-                .getOrThrow(statistic)
-            val nextUsedIds = usedIds + statistic
+    private fun validateStatistic(
+        state: ServerState,
+        id: StatisticId,
+        usedIds: List<StatisticId>,
+    ) {
+        val next = state.elements.getStatisticStorage()
+            .getOrThrow(id)
+        val nextUsedIds = usedIds + id
 
-            require(statistic !in usedIds) {
-                val nextTexts = nextUsedIds.map { it.identifier() }
+        require(id !in usedIds) {
+            val nextTexts = nextUsedIds.map { it.identifier() }
 
-                "Statistics are based one each other: $nextTexts"
-            }
-
-            next.validate(state, nextUsedIds)
+            "Statistics are based one each other: $nextTexts"
         }
 
-        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
+        next.validate(state, nextUsedIds)
     }
 }
 
@@ -91,6 +95,7 @@ data class FixedNumber(
 @Serializable
 @SerialName("Lookup")
 data class NumberLookup(
+    val statistic: StatisticId,
     val lookup: Lookup<Int> = Lookup(10, LookupEntry(8, 100)),
 ) : StatisticBasedValue()
 

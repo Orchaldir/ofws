@@ -106,6 +106,10 @@
    "id": "app_9",
    "type": "app_0",
    "name": "Experience Award",
+   "base": {
+    "#type": "Lookup",
+    "statistic": "app_2"
+   },
    "limit": {
     "#type": "Absolute",
     "range": {

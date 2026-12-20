@@ -38,7 +38,10 @@ private fun InternalStatisticBasedValue(
         )
 
         is FixedNumber -> Text(value.default.toString())
-        is NumberLookup -> ShowLookup(value.lookup, "Number")
+        is NumberLookup -> SpacedRow {
+            Text("Lookup")
+            ElementDetailsLink(state, value.statistic)
+        }
         is ProductOfValues -> DisplayValues(
             state,
             value.values,
@@ -135,6 +138,7 @@ fun EditStatisticBasedValue(
     var statisticId by remember {
         mutableStateOf(
             when (value) {
+                is NumberLookup -> value.statistic
                 is StatisticLookup -> value.statistic
                 else -> statistics.firstOrNull()?.id ?: STATISTIC_ID_0
             }
@@ -144,7 +148,7 @@ fun EditStatisticBasedValue(
         val data = when (type) {
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
             StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
-            StatisticBasedValueType.Lookup -> NumberLookup()
+            StatisticBasedValueType.Lookup -> NumberLookup(statisticId)
             StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
             StatisticBasedValueType.Product -> ProductOfValues(values)
             StatisticBasedValueType.Sum -> SumOfValues(values)
@@ -181,7 +185,13 @@ fun EditStatisticBasedValue(
                 update()
             }
 
-            StatisticBasedValueType.Lookup -> doNothing()
+            StatisticBasedValueType.Lookup -> SelectValue(
+                statistics,
+                statisticId,
+            ) {
+                statisticId = it
+                update()
+            }
 
             StatisticBasedValueType.Product, StatisticBasedValueType.Sum -> {
                 EditList(
