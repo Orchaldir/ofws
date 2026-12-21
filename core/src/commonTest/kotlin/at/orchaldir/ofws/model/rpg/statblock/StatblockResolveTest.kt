@@ -6,6 +6,8 @@ import at.orchaldir.ofws.model.STATISTIC_ID_1
 import at.orchaldir.ofws.model.STATISTIC_ID_UNKNOWN
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.utils.ElementState
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
@@ -47,6 +49,28 @@ class StatblockResolveTest {
             19,
             mapOf(STATISTIC_ID_0 to 5, STATISTIC_ID_1 to 4),
         )
+    }
+
+    @Test
+    fun `Resolve a number lookup`() {
+        val base = NumberLookup(STATISTIC_ID_0, Lookup(2, LookupEntry(15, 1)))
+
+        (1..5).forEach {
+            assertDerivedStatistic(
+                base,
+                3,
+                mapOf(STATISTIC_ID_0 to it, STATISTIC_ID_1 to 2),
+            )
+        }
+
+        (6..10).forEach {
+            assertDerivedStatistic(
+                base,
+                4,
+                mapOf(STATISTIC_ID_0 to it, STATISTIC_ID_1 to 2),
+            )
+        }
+
     }
 
     @Test
