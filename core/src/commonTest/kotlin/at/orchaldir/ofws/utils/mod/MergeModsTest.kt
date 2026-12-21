@@ -45,4 +45,17 @@ class MergeModsTest {
             mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
+
+    @Test
+    fun `Wrong version`() {
+        val data = buildJsonObject {
+            put(VERSION_KEY, 42)
+            putJsonObject(ELEMENTS_KEY) {
+            }
+        }
+
+        assertIllegalArgument("Mod 'A' has wrong version '42'!") {
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+        }
+    }
 }

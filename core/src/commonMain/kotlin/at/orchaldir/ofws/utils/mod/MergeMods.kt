@@ -3,6 +3,8 @@ package at.orchaldir.ofws.utils.mod
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonPrimitive
 
 const val VERSION_KEY = "version"
 const val ELEMENTS_KEY = "elements"
@@ -29,7 +31,10 @@ private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod:
     if (mod.data !is JsonObject) {
         error("Mod '${mod.modName}' is not a json object!")
     }
-    if (!mod.data.containsKey(VERSION_KEY)) {
-        error("Mod '${mod.modName}' has no version!")
+
+    val modVersion = mod.data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${mod.modName}' has no version!")
+
+    require(version == modVersion) {
+        "Mod '${mod.modName}' has wrong version '$modVersion'!"
     }
 }
