@@ -3,7 +3,10 @@ package at.orchaldir.ofws.ui.utils.formatter
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import kotlin.text.iterator
 
-data class NumberFormatter(val range: RangeInt) {
+data class NumberFormatter(
+    val range: RangeInt,
+    val default: Int = 0,
+) {
 
     fun cleanup(input: String): Int {
         val sb = StringBuilder()
@@ -20,7 +23,7 @@ data class NumberFormatter(val range: RangeInt) {
         val clean = sb.toString()
 
         if (clean.isEmpty()) {
-            return 0
+            return default
         }
 
         val number = clean.toInt()
