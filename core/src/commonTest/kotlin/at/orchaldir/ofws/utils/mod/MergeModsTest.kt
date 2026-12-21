@@ -40,6 +40,13 @@ class MergeModsTest {
             put(id1, element1)
         }
     }
+    private val modWith01 = buildJsonObject {
+        put(VERSION_KEY, testVersion)
+        putJsonObject(ELEMENTS_KEY) {
+            put(id0, element0)
+            put(id1, element1)
+        }
+    }
 
     @Test
     fun `Merge no mods`() {
@@ -58,6 +65,16 @@ class MergeModsTest {
         val mods = listOf(ModFile("A", modWith0))
 
         assertEquals(modWith0, mergeMods(testVersion, mods))
+    }
+
+    @Test
+    fun `Merge 2 mods with different elements`() {
+        val mods = listOf(
+            ModFile("A", modWith0),
+            ModFile("B", modWith1),
+        )
+
+        assertEquals(modWith01, mergeMods(testVersion, mods))
     }
 
     @Test
