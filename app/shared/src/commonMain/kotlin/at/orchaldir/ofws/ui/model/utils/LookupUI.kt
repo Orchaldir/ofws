@@ -6,6 +6,7 @@ import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.AddButton
+import at.orchaldir.ofws.ui.utils.AddIconButton
 import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SpacedRow
@@ -53,6 +54,7 @@ fun <T>EditLookup(
     sizeRange: RangeInt = RangeInt(1, 100),
     onChange: (Lookup<T>) -> Unit,
 ) {
+    val canAdd = lookup.canAdd(sizeRange)
     val canDelete = lookup.canRemove(sizeRange)
     val columns = listOf(
         GenericTableColumn("Until") { entry ->
@@ -73,14 +75,20 @@ fun <T>EditLookup(
         },
         column,
         GenericTableColumn("Actions") { entry ->
-            DeleteIconButton(canDelete) {
-                onChange(lookup.remove(entry.until))
+            SpacedRow {
+                AddIconButton(canAdd && lookup.canInsert(entry.until)) {
+                    onChange(lookup.insert(entry.until, defaultValue))
+                }
+                DeleteIconButton(canDelete) {
+                    onChange(lookup.remove(entry.until))
+                }
             }
+
         }
     )
 
     SpacedRow {
-        AddButton(lookup.canAdd(sizeRange)) {
+        AddButton(canAdd) {
             onChange(lookup.add(defaultValue))
         }
 
