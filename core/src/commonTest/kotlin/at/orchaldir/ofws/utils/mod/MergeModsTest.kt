@@ -121,4 +121,18 @@ class MergeModsTest {
             mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
+
+    @Test
+    fun `Element is not a json object`() {
+        val data = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                put(id0, 42)
+            }
+        }
+
+        assertIllegalArgument("Element 'i_0' of mod 'A' is not a json object!") {
+            mergeMods(testVersion, listOf(ModFile("A", data)))
+        }
+    }
 }

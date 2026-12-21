@@ -46,6 +46,10 @@ private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElemen
     val elements = mod.data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${mod.modName}' has no elements!")
 
     elements.forEach { (id, element) ->
+        require(element is JsonObject) {
+            "Element '$id' of mod '${mod.modName}' is not a json object!"
+        }
+
         mergedElements[id] = element
     }
 }
