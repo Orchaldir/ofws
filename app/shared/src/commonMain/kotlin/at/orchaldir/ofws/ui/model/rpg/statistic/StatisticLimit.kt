@@ -8,7 +8,6 @@ import at.orchaldir.ofws.ui.model.utils.math.EditRangeInt
 import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.utils.doNothing
 
 // show

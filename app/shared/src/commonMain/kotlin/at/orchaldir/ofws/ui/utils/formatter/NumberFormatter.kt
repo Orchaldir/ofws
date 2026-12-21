@@ -1,7 +1,6 @@
 package at.orchaldir.ofws.ui.utils.formatter
 
 import at.orchaldir.ofws.model.utils.math.RangeInt
-import kotlin.text.iterator
 
 data class NumberFormatter(
     val range: RangeInt,

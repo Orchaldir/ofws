@@ -3,7 +3,7 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.input.KeyboardType
 import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt

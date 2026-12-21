@@ -5,8 +5,6 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statistic.AbsoluteStatisticLimit
 import at.orchaldir.ofws.selector.getStatisticsBasedOn
-import at.orchaldir.ofws.ui.utils.SpacedColumn
-import at.orchaldir.ofws.ui.utils.SpacedLazyColumn
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
@@ -32,7 +30,7 @@ fun StatisticLookupOverview(
             }
 
             val columns = mutableListOf<TableColumn<Int>>(
-                IntTableColumn(statistic.name.text) {  it },
+                IntTableColumn(statistic.name.text) { it },
             )
             val baseValue = Statblock().resolve(state.elements(), statistic) ?: 0
 

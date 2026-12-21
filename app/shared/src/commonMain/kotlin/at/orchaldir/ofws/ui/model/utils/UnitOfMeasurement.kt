@@ -7,7 +7,6 @@ import at.orchaldir.ofws.model.utils.name.NotEmptyString
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
 import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.utils.doNothing
 
 // display

@@ -1,15 +1,11 @@
 package at.orchaldir.ofws.ui.model.utils
 
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
-import at.orchaldir.ofws.ui.utils.AddButton
-import at.orchaldir.ofws.ui.utils.AddIconButton
-import at.orchaldir.ofws.ui.utils.DeleteIconButton
-import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SpacedRow
+import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
@@ -47,7 +43,7 @@ fun <T> ShowLookup(
 // edit
 
 @Composable
-fun <T>EditLookup(
+fun <T> EditLookup(
     lookup: Lookup<T>,
     column: TableColumn<LookupEntry<T>>,
     defaultValue: T,
@@ -60,8 +56,7 @@ fun <T>EditLookup(
         GenericTableColumn("Until") { entry ->
             if (entry.until == Int.MAX_VALUE) {
                 Text("Max")
-            }
-            else {
+            } else {
                 val range = lookup.getEditRange(entry.until)
 
                 SelectInt(

@@ -66,6 +66,7 @@ private fun InternalStatisticBasedValue(
             Text("Lookup")
             ElementDetailsLink(state, value.statistic)
         }
+
         is ProductOfValues -> DisplayValues(
             state,
             value.values,

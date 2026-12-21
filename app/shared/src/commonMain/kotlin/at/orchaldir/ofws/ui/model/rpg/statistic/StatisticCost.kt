@@ -10,7 +10,6 @@ import at.orchaldir.ofws.model.rpg.statistic.UndefinedStatisticCost
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
 
 // display
 
