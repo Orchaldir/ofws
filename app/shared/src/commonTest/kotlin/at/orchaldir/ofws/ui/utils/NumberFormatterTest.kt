@@ -8,16 +8,17 @@ import kotlin.test.assertEquals
 class NumberFormatterTest {
 
     private val range = RangeInt(-1, 12)
-    private val formatter = NumberFormatter(range, 42)
+    private val default = 42
+    private val formatter = NumberFormatter(range, default)
 
     @Test
     fun `An empty string`() {
-        assertEquals(42, formatter.cleanup(""))
+        assertEquals(default, formatter.cleanup(""))
     }
 
     @Test
     fun `Only whitespaces`() {
-        assertEquals(42, formatter.cleanup("  "))
+        assertEquals(default, formatter.cleanup("  "))
     }
 
     @Test
@@ -43,7 +44,7 @@ class NumberFormatterTest {
 
     @Test
     fun `Ivalid text`() {
-        assertEquals(42, formatter.cleanup("abc"))
+        assertEquals(default, formatter.cleanup("abc"))
     }
 
 }
