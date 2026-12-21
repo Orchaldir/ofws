@@ -6,8 +6,57 @@
    "type": "app_1",
    "name": "Ray",
    "base": {
-    "#type": "Fixed",
-    "default": 13
+    "#type": "Lookup",
+    "statistic": "app_2",
+    "lookup": {
+     "value": 2,
+     "entries": [
+      {
+       "until": 2,
+       "value": 13
+      },
+      {
+       "until": 3,
+       "value": 12
+      },
+      {
+       "until": 5,
+       "value": 11
+      },
+      {
+       "until": 6,
+       "value": 10
+      },
+      {
+       "until": 8,
+       "value": 9
+      },
+      {
+       "until": 9,
+       "value": 8
+      },
+      {
+       "until": 11,
+       "value": 7
+      },
+      {
+       "until": 12,
+       "value": 6
+      },
+      {
+       "until": 14,
+       "value": 5
+      },
+      {
+       "until": 15,
+       "value": 4
+      },
+      {
+       "until": 17,
+       "value": 3
+      }
+     ]
+    }
    }
   },
   "app_2": {
@@ -37,44 +86,44 @@
      "value": 2,
      "entries": [
       {
-       "value": 12,
-       "until": 2
+       "until": 2,
+       "value": 12
       },
       {
-       "value": 11,
-       "until": 3
+       "until": 3,
+       "value": 11
       },
       {
-       "value": 10,
-       "until": 5
+       "until": 5,
+       "value": 10
       },
       {
-       "value": 9,
-       "until": 6
+       "until": 6,
+       "value": 9
       },
       {
-       "value": 8,
-       "until": 8
+       "until": 8,
+       "value": 8
       },
       {
-       "value": 7,
-       "until": 9
+       "until": 9,
+       "value": 7
       },
       {
-       "value": 6,
-       "until": 11
+       "until": 11,
+       "value": 6
       },
       {
-       "value": 5,
-       "until": 12
+       "until": 12,
+       "value": 5
       },
       {
-       "value": 4,
-       "until": 14
+       "until": 14,
+       "value": 4
       },
       {
-       "value": 3,
-       "until": 15
+       "until": 15,
+       "value": 3
       }
      ]
     }
