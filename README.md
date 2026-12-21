@@ -1,5 +1,7 @@
 # Orchaldir's Fantasy World Simulation
 
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=Orchaldir_ofws&metric=coverage)](https://sonarcloud.io/summary/new_code?id=Orchaldir_ofws)
+
 This is a Kotlin Multiplatform project targeting Web, Desktop (JVM), Server.
 
 * [/app/shared](./app/shared/src) is for code that will be shared across your Compose Multiplatform applications.
@@ -17,7 +19,7 @@ This is a Kotlin Multiplatform project targeting Web, Desktop (JVM), Server.
 
 * [/server](./server/src/main/kotlin) is for the Ktor server application.
 
-### Running the apps
+## Running the apps
 
 Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
 
@@ -26,7 +28,7 @@ Use the run configurations provided by the run widget in your IDE's toolbar. You
   - Wasm target (faster, modern browsers): `./gradlew :app:webApp:wasmJsBrowserDevelopmentRun`
   - JS target (slower, supports older browsers): `./gradlew :app:webApp:jsBrowserDevelopmentRun`
 
-#### Troubleshooting
+### Troubleshooting
 
 > Run the `kotlinUpgradeYarnLock` task to actualize lock file
 
@@ -36,7 +38,7 @@ Execute:
 
 in the ofws folder.
 
-### Running tests
+## Running tests
 
 Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
 
@@ -46,11 +48,16 @@ Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
   - Wasm target: `./gradlew :app:shared:wasmJsTest`
   - JS target: `./gradlew :app:shared:jsTest`
 
----
+## Running Sonar
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html),
-[Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/),
-[Kotlin/Wasm](https://kotl.in/wasm/)…
+* Add the sonar token to [build.gradle.kts](build.gradle.kts):
 
-We would appreciate your feedback on Compose/Web and Kotlin/Wasm in the public Slack channel [#compose-web](https://slack-chats.kotlinlang.org/c/compose-web).
-If you face any issues, please report them on [YouTrack](https://youtrack.jetbrains.com/newIssue?project=CMP).
+> property("sonar.token", "...")
+
+* Run the code coverage in the terminal:
+
+> ./gradlew koverXmlReport
+
+* Run the sonar analysis in the terminal:
+
+> ./gradlew sonar
