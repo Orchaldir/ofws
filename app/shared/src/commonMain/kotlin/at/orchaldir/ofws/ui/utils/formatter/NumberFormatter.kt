@@ -12,11 +12,7 @@ data class NumberFormatter(
         var isFirst = true
 
         for (char in input) {
-            if (char == '-' && isFirst) {
-                sb.append(char)
-                isFirst = false
-            }
-            else if (char.isDigit()) {
+            if (char.isDigit() || (char == '-' && isFirst)) {
                 sb.append(char)
                 isFirst = false
             }
