@@ -10,10 +10,14 @@ plugins {
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
-
-
 sonarqube {
     properties {
+        property("sonar.projectKey", "Orchaldir_ofws")
+        property("sonar.organization", "orchaldir-github")
+        property("sonar.host.url", "https://sonarcloud.io")
+        property("sonar.language", "kotlin")
+        property("sonar.sources", "src/main/kotlin")
+        property("sonar.tests", "src/test/kotlin")
         val koverReport = allprojects.mapNotNull { project ->
             val reportPath = "${project.projectDir}/build/reports/kover/report.xml"
             if (File(reportPath).exists()) reportPath else null
