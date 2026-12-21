@@ -100,6 +100,10 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(until, value))
         }
 
+        if (!hasInserted) {
+            newEntries.add(LookupEntry(newUntil, newValue))
+        }
+
         return copy(entries = newEntries)
     }
 
