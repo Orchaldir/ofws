@@ -14,7 +14,7 @@ class LookupInsertTest {
     ))
 
     @Test
-    fun `Insert before first entry at specific until`() {
+    fun `Insert before first entry`() {
         val result = Lookup(4000, listOf(
             LookupEntry(-10, 42),
             LookupEntry(0, 100),
@@ -23,5 +23,17 @@ class LookupInsertTest {
         ))
 
         assertEquals(result, lookup.insert(-10, 42))
+    }
+
+    @Test
+    fun `Insert at first entry`() {
+        val result = Lookup(4000, listOf(
+            LookupEntry(-1, 42),
+            LookupEntry(0, 100),
+            LookupEntry(1, 200),
+            LookupEntry(3, 300),
+        ))
+
+        assertEquals(result, lookup.insert(0, 42))
     }
 }
