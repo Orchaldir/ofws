@@ -12,17 +12,23 @@ import kotlin.test.assertEquals
 
 class MergeModsTest {
 
-    private val TEST_VERSION = 1
+    private val testVersion = 1
+    private val emptyMod = buildJsonObject {
+        put(VERSION_KEY, testVersion)
+        putJsonObject(ELEMENTS_KEY) {
+        }
+    }
 
     @Test
     fun `Merge no mods`() {
-        val result = buildJsonObject {
-            put(VERSION_KEY, TEST_VERSION)
-            putJsonObject(ELEMENTS_KEY) {
-            }
-        }
+         assertEquals(emptyMod, mergeMods(testVersion, emptyList()))
+    }
 
-        assertEquals(result, mergeMods(TEST_VERSION, emptyList()))
+    @Test
+    fun `Merge empty mod`() {
+        val mods = listOf(ModFile("A", emptyMod))
+
+        assertEquals(emptyMod, mergeMods(testVersion, mods))
     }
 
     @Test
@@ -30,7 +36,7 @@ class MergeModsTest {
         val data = JsonPrimitive("test")
 
         assertIllegalArgument("Mod 'A' is not a json object!") {
-            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+            mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
 
@@ -42,7 +48,7 @@ class MergeModsTest {
         }
 
         assertIllegalState("Mod 'A' has no version!") {
-            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+            mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
 
@@ -55,18 +61,18 @@ class MergeModsTest {
         }
 
         assertIllegalArgument("Mod 'A' has wrong version '42'!") {
-            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+            mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
 
     @Test
     fun `Missing elements`() {
         val data = buildJsonObject {
-            put(VERSION_KEY, TEST_VERSION)
+            put(VERSION_KEY, testVersion)
         }
 
         assertIllegalState("Mod 'A' has no elements!") {
-            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+            mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
 }
