@@ -96,7 +96,7 @@ data class FixedNumber(
 @SerialName("Lookup")
 data class NumberLookup(
     val statistic: StatisticId,
-    val lookup: Lookup<Int> = Lookup(10, LookupEntry(8, 100)),
+    val lookup: Lookup<Int> = Lookup(10, LookupEntry(100, 8)),
 ) : StatisticBasedValue()
 
 @Serializable

@@ -5,8 +5,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class LookupEntry<T>(
-    val value: T,
     val until: Int,
+    val value: T,
 )
 
 @Serializable
@@ -17,7 +17,7 @@ data class Lookup<T>(
 
     constructor(current: T, previous: LookupEntry<T>) : this(current, listOf(previous))
 
-    fun add(newValue: T) = Lookup(newValue, entries + LookupEntry(value, getLastUntil() + 1))
+    fun add(newValue: T) = Lookup(newValue, entries + LookupEntry(getLastUntil() + 1, value))
 
     fun canAdd() = getLastUntil() < Int.MAX_VALUE
     fun canAdd(range: RangeInt) = getSize() < range.max && canAdd()
@@ -25,7 +25,7 @@ data class Lookup<T>(
     fun canInsert(lookupIndex: Int): Boolean {
         var previousUntil = Int.MIN_VALUE
 
-        entries.forEach { (_, until) ->
+        entries.forEach { (until, _) ->
             if (lookupIndex <= until) {
                 return (until - previousUntil) > 1
             }
@@ -43,7 +43,7 @@ data class Lookup<T>(
     }
 
     fun get(lookupIndex: Int): T {
-        entries.forEach { (value, until) ->
+        entries.forEach { (until, value) ->
             if (lookupIndex <= until) {
                 return value
             }
@@ -56,7 +56,7 @@ data class Lookup<T>(
         var previousUntil = Int.MIN_VALUE
         var foundEntry = false
 
-        entries.forEach { (_, currentUntil) ->
+        entries.forEach { (currentUntil, _) ->
             if (foundEntry) {
                 return RangeInt(previousUntil, currentUntil - 1)
             }
@@ -74,7 +74,7 @@ data class Lookup<T>(
         return RangeInt(previousUntil, Int.MAX_VALUE)
     }
 
-    fun getEntries() = entries + LookupEntry(value, Int.MAX_VALUE)
+    fun getEntries() = entries + LookupEntry(Int.MAX_VALUE, value)
 
     fun getLastUntil() = entries.lastOrNull()?.until ?: 0
 
@@ -82,19 +82,19 @@ data class Lookup<T>(
 
     fun insert(newUntil: Int, newValue: T): Lookup<T> {
         if (newUntil == Int.MAX_VALUE) {
-            return copy(entries = entries + LookupEntry(newValue, getLastUntil() + 1))
+            return copy(entries = entries + LookupEntry(getLastUntil() + 1, newValue))
         }
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
 
-        entries.forEach { (value, until) ->
+        entries.forEach { (until, value) ->
             if (newUntil == until) {
-                newEntries.add(LookupEntry(newValue, until - 1))
+                newEntries.add(LookupEntry(until - 1, newValue))
             } else if (newUntil < until) {
-                newEntries.add(LookupEntry(newValue, newUntil))
+                newEntries.add(LookupEntry(newUntil, newValue))
             }
 
-            newEntries.add(LookupEntry(value, until))
+            newEntries.add(LookupEntry(until, value))
         }
 
         return copy(entries = newEntries)
@@ -112,14 +112,14 @@ data class Lookup<T>(
     fun replaceUntil(old: Int, new: Int): Lookup<T> {
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
 
-        entries.forEach { (value, until) ->
+        entries.forEach { (until, value) ->
             val u = if (old == until) {
                 new
             } else {
                 until
             }
 
-            newEntries.add(LookupEntry(value, u))
+            newEntries.add(LookupEntry(u, value))
         }
 
         return copy(entries = newEntries)
@@ -132,14 +132,14 @@ data class Lookup<T>(
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
 
-        entries.forEach { (currentValue, currentUntil) ->
+        entries.forEach { (currentUntil, currentValue) ->
             val value = if (currentUntil == until) {
                 newValue
             } else {
                 currentValue
             }
 
-            newEntries.add(LookupEntry(value, currentUntil))
+            newEntries.add(LookupEntry(currentUntil, value))
         }
 
         return copy(entries = newEntries)
