@@ -9,6 +9,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 const val VERSION_KEY = "version"
 const val ELEMENTS_KEY = "elements"
+const val ID_KEY = "id"
 
 data class ModFile(
     val modName: String,
@@ -17,18 +18,21 @@ data class ModFile(
 
 fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
     val merged = mutableMapOf<String, JsonElement>()
+    val mergedElements = mutableMapOf<String, JsonElement>()
 
     merged[VERSION_KEY] = JsonPrimitive(version)
-    merged[ELEMENTS_KEY] = JsonObject(emptyMap())
 
     mods.forEach {
-        mergeMod(version, merged, it)
+        mergeMod(version, mergedElements, it)
     }
+
+
+    merged[ELEMENTS_KEY] = JsonObject(mergedElements)
 
     return JsonObject(merged)
 }
 
-private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod: ModFile) {
+private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElement>, mod: ModFile) {
     require(mod.data is JsonObject) {
         "Mod '${mod.modName}' is not a json object!"
     }
@@ -40,4 +44,8 @@ private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod:
     }
 
     val elements = mod.data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${mod.modName}' has no elements!")
+
+    elements.forEach { (id, element) ->
+        mergedElements[id] = element
+    }
 }

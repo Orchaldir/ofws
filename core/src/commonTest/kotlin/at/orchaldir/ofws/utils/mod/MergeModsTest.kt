@@ -13,9 +13,31 @@ import kotlin.test.assertEquals
 class MergeModsTest {
 
     private val testVersion = 1
+    private val id0 = "i_0"
+    private val id1 = "i_1"
+    private val element0 = buildJsonObject {
+        put(ID_KEY, id0)
+        put("a", 42)
+    }
+    private val element1 = buildJsonObject {
+        put(ID_KEY, id1)
+        put("b", 100)
+    }
     private val emptyMod = buildJsonObject {
         put(VERSION_KEY, testVersion)
         putJsonObject(ELEMENTS_KEY) {
+        }
+    }
+    private val modWith0 = buildJsonObject {
+        put(VERSION_KEY, testVersion)
+        putJsonObject(ELEMENTS_KEY) {
+            put(id0, element0)
+        }
+    }
+    private val modWith1 = buildJsonObject {
+        put(VERSION_KEY, testVersion)
+        putJsonObject(ELEMENTS_KEY) {
+            put(id1, element1)
         }
     }
 
@@ -29,6 +51,13 @@ class MergeModsTest {
         val mods = listOf(ModFile("A", emptyMod))
 
         assertEquals(emptyMod, mergeMods(testVersion, mods))
+    }
+
+    @Test
+    fun `Merge a mod with 1 element`() {
+        val mods = listOf(ModFile("A", modWith0))
+
+        assertEquals(modWith0, mergeMods(testVersion, mods))
     }
 
     @Test
