@@ -39,6 +39,16 @@ class NumberFormatterTest {
     }
 
     @Test
+    fun `Double minus`() {
+        assertEquals(-2, formatter.cleanup("--2"))
+    }
+
+    @Test
+    fun `Ignore minus after number`() {
+        assertEquals(5, formatter.cleanup("5-"))
+    }
+
+    @Test
     fun `Too small numbers`() {
         assertEquals(-3, formatter.cleanup("-13"))
         assertEquals(-3, formatter.cleanup("-5"))
