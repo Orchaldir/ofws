@@ -21,21 +21,15 @@ class StatisticValidateTest {
     @Test
     fun `Cannot be based on an unknown statistic`() {
         val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_UNKNOWN))
-        val state = ServerState(Storage(type))
 
-        assertIllegalArgument("Requires unknown Statistic test_99!") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Requires unknown Statistic test_99!")
     }
 
     @Test
     fun `Cannot use an unknown statistic for lookup`() {
         val statistic = createStatistic(STATISTIC_ID_1, NumberLookup(STATISTIC_ID_UNKNOWN))
-        val state = ServerState(Storage(type))
 
-        assertIllegalArgument("Requires unknown Statistic test_99!") {
-            statistic.validate(state)
-        }
+        invalid(statistic, "Requires unknown Statistic test_99!")
     }
 
     @Test
