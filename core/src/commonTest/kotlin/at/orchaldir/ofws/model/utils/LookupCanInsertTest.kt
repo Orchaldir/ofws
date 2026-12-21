@@ -4,7 +4,7 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class LookupInsertTest {
+class LookupCanInsertTest {
 
     private val lookup = Lookup(4000, listOf(
         LookupEntry(0, 100),
@@ -31,8 +31,16 @@ class LookupInsertTest {
     }
 
     @Test
-    fun `Can insert before last entry`() {
+    fun `Can insert before last value`() {
         assertTrue(lookup.canInsert(4))
         assertTrue(lookup.canInsert(Int.MAX_VALUE))
+    }
+
+    @Test
+    fun `Can insert without entries`() {
+        val noEntries = Lookup(100)
+
+        assertTrue(noEntries.canInsert(4))
+        assertTrue(noEntries.canInsert(Int.MAX_VALUE))
     }
 }
