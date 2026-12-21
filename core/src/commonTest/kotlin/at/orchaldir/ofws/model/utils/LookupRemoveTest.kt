@@ -14,7 +14,7 @@ class LookupRemoveTest {
     ))
 
     @Test
-    fun `An entry entry`() {
+    fun `Remove an entry`() {
         val result = Lookup(4000, listOf(
             LookupEntry(0, 100),
             LookupEntry(3, 300),
@@ -24,12 +24,12 @@ class LookupRemoveTest {
     }
 
     @Test
-    fun `Another index`() {
+    fun `Do nothing if there is no matching entry`() {
         assertEquals(lookup, lookup.remove(2))
     }
 
     @Test
-    fun `The last value`() {
+    fun `Remove the last value`() {
         val result = Lookup(300, listOf(
             LookupEntry(0, 100),
             LookupEntry(1, 200),
