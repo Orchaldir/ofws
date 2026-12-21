@@ -35,6 +35,7 @@ fun BasicNavigation() {
     val navRoutes = listOf(
         Pair(CharacterTemplateNavRoute.All, "Character Templates"),
         Pair(StatisticNavRoute.All, "Statistics"),
+        Pair(StatisticNavRoute.LookupOverview, "Statistics Lookup Overview"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
         Pair(UserNavRoute.All, "Users"),
     )
@@ -91,6 +92,9 @@ fun BasicNavigation() {
                     }
                     entry<StatisticNavRoute.Edit> { edit ->
                         StatisticEditor(state, edit.id)
+                    }
+                    entry<StatisticNavRoute.LookupOverview> {
+                        StatisticLookupOverview(state)
                     }
                     entry<StatisticTypeNavRoute.All> {
                         StatisticTypeScreen(state)
