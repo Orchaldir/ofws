@@ -20,6 +20,7 @@ class StatblockResolveTest {
     private val state = ElementState(
         Storage(listOf(attribute0, attribute1))
     )
+    val numberLookup = NumberLookup(STATISTIC_ID_0, Lookup(2, LookupEntry(15, 1)))
 
     @Test
     fun `Resolve an unknown statistic`() {
@@ -53,24 +54,21 @@ class StatblockResolveTest {
 
     @Test
     fun `Resolve a number lookup`() {
-        val base = NumberLookup(STATISTIC_ID_0, Lookup(2, LookupEntry(15, 1)))
-
         (1..5).forEach {
-            assertDerivedStatistic(
-                base,
-                3,
-                mapOf(STATISTIC_ID_0 to it, STATISTIC_ID_1 to 2),
-            )
+            assertNumberLookup(it, 3)
         }
 
         (6..10).forEach {
-            assertDerivedStatistic(
-                base,
-                4,
-                mapOf(STATISTIC_ID_0 to it, STATISTIC_ID_1 to 2),
-            )
+            assertNumberLookup(it, 4)
         }
+    }
 
+    private fun assertNumberLookup(input: Int, result: Int) {
+        assertDerivedStatistic(
+            numberLookup,
+            result,
+            mapOf(STATISTIC_ID_0 to input, STATISTIC_ID_1 to 2),
+        )
     }
 
     @Test
