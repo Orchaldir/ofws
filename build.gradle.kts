@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform) apply false
     alias(libs.plugins.ktor) apply false
     alias(libs.plugins.sonarqube) // Important: do not use apply false!
-    alias(libs.plugins.kover) apply false
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
 kover {

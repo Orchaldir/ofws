@@ -13,7 +13,6 @@ material3 = "1.12.0-alpha03"
 navigation3 = "1.1.2"
 kotlinx-serialization-json = "1.11.0"
 sonarqube = "6.1.0.5360"
-kover = "0.9.1"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -43,4 +42,3 @@ kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref =
 ktor = { id = "io.ktor.plugin", version.ref = "ktor" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube" }
-kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
