@@ -172,7 +172,7 @@ fun EditStatisticBasedValue(
         mutableStateOf(
             when (value) {
                 is NumberLookup -> value.lookup
-                else -> Lookup(0)
+                else -> Lookup.create(0)
             }
         )
     }
