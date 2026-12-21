@@ -10,7 +10,7 @@ import at.orchaldir.ofws.utils.Id
 import at.orchaldir.ofws.utils.nameWithSpaces
 
 @Composable
-fun <ID : Id, ELEMENT : Element<ID>> SelectValues(
+fun <ID : Id, ELEMENT : Element<ID>> SelectElements(
     values: List<ELEMENT>,
     selection: Set<ID>,
     onValueChange: (Set<ID>) -> Unit,
@@ -25,7 +25,7 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectValues(
 }
 
 @Composable
-fun <T : Enum<T>> SelectValues(
+fun <T : Enum<T>> SelectEnums(
     values: List<T>,
     selection: Set<T>,
     onSelectionChange: (Set<T>) -> Unit,

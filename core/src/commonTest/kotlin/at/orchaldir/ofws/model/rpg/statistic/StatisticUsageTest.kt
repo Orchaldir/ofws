@@ -22,8 +22,16 @@ class StatisticUsageTest {
     }
 
     @Test
-    fun `A statistic used by another statistic`() {
+    fun `A statistic used by another statistic via statistic lookup`() {
         val other = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_0))
+        val state = ElementState(Storage(listOf(statistic, other)))
+
+        assertUsage(state, statistic, other)
+    }
+
+    @Test
+    fun `A statistic used by another statistic via number lookup`() {
+        val other = createStatistic(STATISTIC_ID_1, NumberLookup(STATISTIC_ID_0))
         val state = ElementState(Storage(listOf(statistic, other)))
 
         assertUsage(state, statistic, other)

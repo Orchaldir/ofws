@@ -6,8 +6,57 @@
    "type": "app_1",
    "name": "Ray",
    "base": {
-    "#type": "Fixed",
-    "default": 13
+    "#type": "Lookup",
+    "statistic": "app_2",
+    "lookup": {
+     "value": 2,
+     "entries": [
+      {
+       "until": 2,
+       "value": 13
+      },
+      {
+       "until": 3,
+       "value": 12
+      },
+      {
+       "until": 5,
+       "value": 11
+      },
+      {
+       "until": 6,
+       "value": 10
+      },
+      {
+       "until": 8,
+       "value": 9
+      },
+      {
+       "until": 9,
+       "value": 8
+      },
+      {
+       "until": 11,
+       "value": 7
+      },
+      {
+       "until": 12,
+       "value": 6
+      },
+      {
+       "until": 14,
+       "value": 5
+      },
+      {
+       "until": 15,
+       "value": 4
+      },
+      {
+       "until": 17,
+       "value": 3
+      }
+     ]
+    }
    }
   },
   "app_2": {
@@ -31,8 +80,53 @@
    "type": "app_1",
    "name": "Doom",
    "base": {
-    "#type": "Fixed",
-    "default": 12
+    "#type": "Lookup",
+    "statistic": "app_2",
+    "lookup": {
+     "value": 2,
+     "entries": [
+      {
+       "until": 2,
+       "value": 12
+      },
+      {
+       "until": 3,
+       "value": 11
+      },
+      {
+       "until": 5,
+       "value": 10
+      },
+      {
+       "until": 6,
+       "value": 9
+      },
+      {
+       "until": 8,
+       "value": 8
+      },
+      {
+       "until": 9,
+       "value": 7
+      },
+      {
+       "until": 11,
+       "value": 6
+      },
+      {
+       "until": 12,
+       "value": 5
+      },
+      {
+       "until": 14,
+       "value": 4
+      },
+      {
+       "until": 15,
+       "value": 3
+      }
+     ]
+    }
    }
   },
   "app_1": {
@@ -99,18 +193,6 @@
     "range": {
      "min": 0,
      "max": 120
-    }
-   }
-  },
-  "app_9": {
-   "id": "app_9",
-   "type": "app_0",
-   "name": "Experience Award",
-   "limit": {
-    "#type": "Absolute",
-    "range": {
-     "min": 0,
-     "max": 100
     }
    }
   },

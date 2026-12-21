@@ -7,9 +7,9 @@ import at.orchaldir.ofws.model.rpg.statistic.GurpsSkillCost
 import at.orchaldir.ofws.model.rpg.statistic.StatisticCost
 import at.orchaldir.ofws.model.rpg.statistic.StatisticCostType.*
 import at.orchaldir.ofws.model.rpg.statistic.UndefinedStatisticCost
+import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.ShowDetails
 
 // display
 
@@ -57,7 +57,7 @@ fun EditStatisticCost(
         onChange(data)
     }
 
-    ShowDetails(label) {
+    EditDetails(label) {
         SelectValue(entries, type) {
             type = it
             update()

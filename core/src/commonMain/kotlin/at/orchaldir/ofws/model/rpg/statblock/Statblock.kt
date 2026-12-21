@@ -42,6 +42,12 @@ data class Statblock(
         }
 
         is FixedNumber -> base.default
+        is NumberLookup -> {
+            val lookupIndex = resolve(state, base.statistic) ?: return null
+
+            base.lookup.get(lookupIndex)
+        }
+
         is ProductOfValues -> base.values
             .mapNotNull { resolveBase(state, it) }
             .reduceOrNull { product, value -> product * value }

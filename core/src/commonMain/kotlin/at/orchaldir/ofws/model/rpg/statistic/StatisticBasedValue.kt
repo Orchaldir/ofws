@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -10,6 +12,7 @@ enum class StatisticBasedValueType {
     FixedNumber,
     Lookup,
     Product,
+    Statistic,
     Sum,
 }
 
@@ -19,14 +22,16 @@ sealed class StatisticBasedValue {
     fun getType() = when (this) {
         is DivisionOfValues -> StatisticBasedValueType.Division
         is FixedNumber -> StatisticBasedValueType.FixedNumber
+        is NumberLookup -> StatisticBasedValueType.Lookup
         is ProductOfValues -> StatisticBasedValueType.Product
-        is StatisticLookup -> StatisticBasedValueType.Lookup
+        is StatisticLookup -> StatisticBasedValueType.Statistic
         is SumOfValues -> StatisticBasedValueType.Sum
     }
 
     fun isBasedOn(other: StatisticId): Boolean = when (this) {
         is DivisionOfValues -> dividend.isBasedOn(other) || divisor.isBasedOn(other)
         is FixedNumber -> false
+        is NumberLookup -> statistic == other
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
@@ -39,23 +44,28 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
+        is NumberLookup -> validateStatistic(state, statistic, usedIds)
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
+        is StatisticLookup -> validateStatistic(state, statistic, usedIds)
+        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
+    }
 
-        is StatisticLookup -> {
-            val next = state.elements.getStatisticStorage()
-                .getOrThrow(statistic)
-            val nextUsedIds = usedIds + statistic
+    private fun validateStatistic(
+        state: ServerState,
+        id: StatisticId,
+        usedIds: List<StatisticId>,
+    ) {
+        val next = state.elements.getStatisticStorage()
+            .getOrThrow(id)
+        val nextUsedIds = usedIds + id
 
-            require(statistic !in usedIds) {
-                val nextTexts = nextUsedIds.map { it.identifier() }
+        require(id !in usedIds) {
+            val nextTexts = nextUsedIds.map { it.identifier() }
 
-                "Statistics are based one each other: $nextTexts"
-            }
-
-            next.validate(state, nextUsedIds)
+            "Statistics are based one each other: $nextTexts"
         }
 
-        is SumOfValues -> validateListOfValues("Sum", state, values, usedIds)
+        next.validate(state, nextUsedIds)
     }
 }
 
@@ -83,13 +93,20 @@ data class FixedNumber(
 ) : StatisticBasedValue()
 
 @Serializable
+@SerialName("Lookup")
+data class NumberLookup(
+    val statistic: StatisticId,
+    val lookup: Lookup<Int> = Lookup(10, LookupEntry(100, 8)),
+) : StatisticBasedValue()
+
+@Serializable
 @SerialName("Product")
 data class ProductOfValues(
     val values: List<StatisticBasedValue>,
 ) : StatisticBasedValue()
 
 @Serializable
-@SerialName("Lookup")
+@SerialName("Statistic")
 data class StatisticLookup(
     val statistic: StatisticId,
 ) : StatisticBasedValue()

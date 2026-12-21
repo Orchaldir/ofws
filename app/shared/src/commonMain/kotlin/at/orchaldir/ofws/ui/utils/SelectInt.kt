@@ -1,30 +1,13 @@
 package at.orchaldir.ofws.ui.utils
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Slider
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.input.KeyboardType
 import at.orchaldir.ofws.model.utils.math.RangeInt
-
-@Composable
-fun SelectInt(
-    start: Int,
-    label: String?,
-    range: RangeInt,
-    onChange: (Int) -> Unit,
-) = SelectInt(
-    start,
-    label,
-    range.min,
-    range.max,
-    onChange,
-)
+import at.orchaldir.ofws.ui.model.utils.math.displayRangeInt
+import at.orchaldir.ofws.ui.utils.formatter.NumberFormatter
 
 @Composable
 fun SelectInt(
@@ -33,30 +16,41 @@ fun SelectInt(
     min: Int,
     max: Int,
     onChange: (Int) -> Unit,
-) {
-    var current by remember { mutableFloatStateOf(start.toFloat()) }
-    val boxWidth = Modifier.width(10.dp)
+) = SelectInt(
+    start,
+    label,
+    RangeInt(min, max),
+    onChange,
+)
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (label != null) {
+
+@Composable
+fun SelectInt(
+    value: Int,
+    label: String?,
+    range: RangeInt,
+    onChange: (Int) -> Unit,
+) {
+    val formatter = NumberFormatter(range)
+    val rangeText = displayRangeInt(range)
+
+    TextField(
+        value = value.toString(),
+        onValueChange = {
+            onChange(formatter.cleanup(it))
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Number
+        ),
+        label = {
             Text(
-                text = "$label:",
-                fontWeight = FontWeight.Bold,
+                if (label == null) {
+                    rangeText
+                } else {
+                    "$label ($rangeText)"
+                }
             )
-        }
-        Box(modifier = boxWidth)
-        Text(text = current.toInt().toString())
-        Box(modifier = boxWidth)
-        Slider(
-            value = current,
-            onValueChange = {
-                current = it
-                onChange(current.toInt())
-            },
-            steps = (max - min - 1),
-            valueRange = min.toFloat()..max.toFloat()
-        )
-    }
+        },
+        singleLine = true,
+    )
 }

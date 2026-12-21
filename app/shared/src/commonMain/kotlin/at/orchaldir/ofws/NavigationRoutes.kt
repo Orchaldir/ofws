@@ -31,6 +31,9 @@ sealed interface StatisticNavRoute : NavRoute {
 
     @Serializable
     data class Edit(val id: StatisticId) : StatisticNavRoute
+
+    @Serializable
+    data object LookupOverview : StatisticNavRoute
 }
 
 @Serializable

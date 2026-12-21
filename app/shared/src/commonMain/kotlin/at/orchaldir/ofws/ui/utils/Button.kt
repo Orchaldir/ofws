@@ -25,6 +25,17 @@ fun AddButton(
 }
 
 @Composable
+fun AddIconButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = IconButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.Add), "Add")
+}
+
+@Composable
 fun <ID : Id, ELEMENT : Element<ID>> DeleteButton(
     state: GuiState,
     element: ELEMENT,

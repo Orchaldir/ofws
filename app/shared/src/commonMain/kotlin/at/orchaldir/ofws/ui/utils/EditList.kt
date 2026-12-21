@@ -22,7 +22,7 @@ fun <T> EditList(
     SpacedLazyColumn {
         itemsIndexed(
             current,
-            { _, entry -> entry.index }
+            { _, entry -> entry.index },
         ) { index, entry ->
             SpacedRow {
                 DeleteIconButton(canDelete) {

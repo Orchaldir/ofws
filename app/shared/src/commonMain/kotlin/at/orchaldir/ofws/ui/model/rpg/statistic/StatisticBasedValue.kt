@@ -6,9 +6,36 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.*
+import at.orchaldir.ofws.model.utils.Lookup
+import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.model.utils.math.RangeInt
+import at.orchaldir.ofws.ui.model.utils.EditLookup
+import at.orchaldir.ofws.ui.model.utils.ShowLookup
 import at.orchaldir.ofws.ui.utils.*
+import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 
 // display
+
+@Composable
+fun ShowStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+) = if (value is NumberLookup) {
+    ShowDetails("Base Value") {
+        FieldElementDetailsLink(state, "Statistic", value.statistic)
+        ShowLookup(value.lookup, "Base Value")
+    }
+} else {
+    FieldStatisticBasedValue(state, value)
+}
+
+@Composable
+fun FieldStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+) = Field("Base Value") {
+    DisplayStatisticBasedValue(state, value)
+}
 
 @Composable
 fun DisplayStatisticBasedValue(
@@ -35,6 +62,11 @@ private fun InternalStatisticBasedValue(
         )
 
         is FixedNumber -> Text(value.default.toString())
+        is NumberLookup -> SpacedRow {
+            Text("Lookup")
+            ElementDetailsLink(state, value.statistic)
+        }
+
         is ProductOfValues -> DisplayValues(
             state,
             value.values,
@@ -131,24 +163,35 @@ fun EditStatisticBasedValue(
     var statisticId by remember {
         mutableStateOf(
             when (value) {
+                is NumberLookup -> value.statistic
                 is StatisticLookup -> value.statistic
                 else -> statistics.firstOrNull()?.id ?: STATISTIC_ID_0
             }
         )
     }
+    var lookup by remember {
+        mutableStateOf(
+            when (value) {
+                is NumberLookup -> value.lookup
+                else -> Lookup.create(0)
+            }
+        )
+    }
     val update: () -> Unit = {
         val data = when (type) {
-            StatisticBasedValueType.Lookup -> StatisticLookup(statisticId)
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
             StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
+            StatisticBasedValueType.Lookup -> NumberLookup(statisticId, lookup)
+            StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
             StatisticBasedValueType.Product -> ProductOfValues(values)
             StatisticBasedValueType.Sum -> SumOfValues(values)
         }
 
         onChange(data)
     }
+    val valueRange = RangeInt(100)
 
-    ShowDetails(label) {
+    EditDetails(label) {
         SelectValue(StatisticBasedValueType.entries, type) {
             type = it
             update()
@@ -166,11 +209,13 @@ fun EditStatisticBasedValue(
                 }
             }
 
-            StatisticBasedValueType.FixedNumber -> {
-                SelectInt(fixedNumber, "Default", -100, 100) {
-                    fixedNumber = it
-                    update()
-                }
+            StatisticBasedValueType.FixedNumber -> SelectInt(
+                fixedNumber,
+                "Default",
+                valueRange,
+            ) {
+                fixedNumber = it
+                update()
             }
 
             StatisticBasedValueType.Lookup -> {
@@ -179,6 +224,24 @@ fun EditStatisticBasedValue(
                     statisticId,
                 ) {
                     statisticId = it
+                    update()
+                }
+                val valueColumn = GenericTableColumn<LookupEntry<Int>>("Base Value") { entry ->
+                    SelectInt(
+                        entry.value,
+                        null,
+                        valueRange,
+                    ) {
+                        lookup = lookup.updateValue(entry.until, it)
+                        update()
+                    }
+                }
+                EditLookup(
+                    lookup,
+                    valueColumn,
+                    0,
+                ) {
+                    lookup = it
                     update()
                 }
             }
@@ -200,6 +263,14 @@ fun EditStatisticBasedValue(
                         updateEntry(updatedEntry)
                     }
                 }
+            }
+
+            StatisticBasedValueType.Statistic -> SelectValue(
+                statistics,
+                statisticId,
+            ) {
+                statisticId = it
+                update()
             }
         }
     }

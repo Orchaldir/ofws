@@ -49,7 +49,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementScreen(
         update()
     }
 
-    SpacedColumn {
+    SpacedMainColumn {
         FloatingActionButton(
             onClick = {
                 scope.launch {
