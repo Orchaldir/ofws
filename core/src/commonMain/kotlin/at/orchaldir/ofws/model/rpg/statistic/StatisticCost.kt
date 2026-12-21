@@ -20,14 +20,11 @@ sealed class StatisticCost {
 
     fun calculate(relativeLevel: Int) = when (this) {
         is FixedStatisticCost -> relativeLevel * cost
-        GurpsSkillCost -> if (relativeLevel <= 0) {
-            0
-        } else if (relativeLevel == 1) {
-            1
-        } else if (relativeLevel <= 2) {
-            2
-        } else {
-            (relativeLevel - 2) * 4
+        GurpsSkillCost -> when {
+            relativeLevel <= 0 -> 0
+            relativeLevel == 1 -> 1
+            relativeLevel <= 2 -> 2
+            else -> (relativeLevel - 2) * 4
         }
 
         UndefinedStatisticCost -> 0

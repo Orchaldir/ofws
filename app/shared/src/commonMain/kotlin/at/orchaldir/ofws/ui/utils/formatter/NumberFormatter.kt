@@ -14,9 +14,8 @@ data class NumberFormatter(
         for (char in input) {
             if (char.isDigit() || (char == '-' && isFirst)) {
                 sb.append(char)
+                isFirst = false
             }
-
-            isFirst = false
         }
 
         val clean = sb.toString()

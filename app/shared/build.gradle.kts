@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
 kotlin {
@@ -48,5 +49,14 @@ kotlin {
         wasmJsMain.dependencies {
             implementation(ktorLibs.client.js)
         }
+    }
+}
+
+sonarqube {
+    properties {
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            layout.buildDirectory.file("reports/kover/report.xml").get().asFile.absolutePath
+        )
     }
 }

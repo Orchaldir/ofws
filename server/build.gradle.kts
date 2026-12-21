@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.kotlinJvm)
     alias(libs.plugins.ktor)
     alias(libs.plugins.kotlinSerialization)
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
 group = "at.orchaldir.ofws"
@@ -22,4 +23,13 @@ dependencies {
     implementation(ktorLibs.server.resources)
     testImplementation(ktorLibs.server.testHost)
     testImplementation(libs.kotlin.testJunit)
+}
+
+sonarqube {
+    properties {
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            layout.buildDirectory.file("reports/kover/report.xml").get().asFile.absolutePath
+        )
+    }
 }
