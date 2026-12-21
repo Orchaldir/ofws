@@ -14,11 +14,13 @@ class LookupUpdateValueTest {
 
     @Test
     fun `Update the value of an entry`() {
-        val result = Lookup.create(4000, listOf(
-            LookupEntry(0, 100),
-            LookupEntry(1, 42),
-            LookupEntry(3, 300),
-        ))
+        val result = Lookup.create(
+            4000, listOf(
+                LookupEntry(0, 100),
+                LookupEntry(1, 42),
+                LookupEntry(3, 300),
+            )
+        )
 
         assertEquals(result, lookup.updateValue(1, 42))
     }

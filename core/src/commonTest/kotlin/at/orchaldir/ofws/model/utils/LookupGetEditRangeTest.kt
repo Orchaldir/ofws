@@ -6,11 +6,13 @@ import kotlin.test.assertEquals
 
 class LookupGetEditRangeTest {
 
-    private val lookup = Lookup.create(4000, listOf(
-        LookupEntry(0, 100),
-        LookupEntry(1, 200),
-        LookupEntry(3, 300),
-    ))
+    private val lookup = Lookup.create(
+        4000, listOf(
+            LookupEntry(0, 100),
+            LookupEntry(1, 200),
+            LookupEntry(3, 300),
+        )
+    )
 
     @Test
     fun `Before first entry`() {

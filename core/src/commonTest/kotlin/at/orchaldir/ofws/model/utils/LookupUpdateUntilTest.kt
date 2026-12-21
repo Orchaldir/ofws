@@ -5,19 +5,23 @@ import kotlin.test.assertEquals
 
 class LookupUpdateUntilTest {
 
-    private val lookup = Lookup.create(4000, listOf(
-        LookupEntry(0, 100),
-        LookupEntry(1, 200),
-        LookupEntry(3, 300),
-    ))
+    private val lookup = Lookup.create(
+        4000, listOf(
+            LookupEntry(0, 100),
+            LookupEntry(1, 200),
+            LookupEntry(3, 300),
+        )
+    )
 
     @Test
     fun `Update the until of an entry`() {
-        val result = Lookup.create(4000, listOf(
-            LookupEntry(0, 100),
-            LookupEntry(2, 200),
-            LookupEntry(3, 300),
-        ))
+        val result = Lookup.create(
+            4000, listOf(
+                LookupEntry(0, 100),
+                LookupEntry(2, 200),
+                LookupEntry(3, 300),
+            )
+        )
 
         assertEquals(result, lookup.updateUntil(1, 2))
     }
@@ -29,11 +33,13 @@ class LookupUpdateUntilTest {
 
     @Test
     fun `Update causes reordering`() {
-        val result = Lookup.create(4000, listOf(
-            LookupEntry(0, 100),
-            LookupEntry(3, 300),
-            LookupEntry(10, 200),
-        ))
+        val result = Lookup.create(
+            4000, listOf(
+                LookupEntry(0, 100),
+                LookupEntry(3, 300),
+                LookupEntry(10, 200),
+            )
+        )
 
         assertEquals(result, lookup.updateUntil(1, 10))
     }

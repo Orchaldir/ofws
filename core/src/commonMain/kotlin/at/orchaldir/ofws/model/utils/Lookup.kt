@@ -67,8 +67,7 @@ data class Lookup<T> private constructor(
         entries.forEach { (currentUntil, _) ->
             if (foundEntry) {
                 return RangeInt(previousUntil, currentUntil - 1)
-            }
-            else if (until <= currentUntil) {
+            } else if (until <= currentUntil) {
                 foundEntry = true
             } else {
                 previousUntil = currentUntil + 1

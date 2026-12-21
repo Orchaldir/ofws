@@ -47,6 +47,7 @@ data class Statblock(
 
             base.lookup.get(lookupIndex)
         }
+
         is ProductOfValues -> base.values
             .mapNotNull { resolveBase(state, it) }
             .reduceOrNull { product, value -> product * value }

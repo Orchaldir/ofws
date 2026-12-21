@@ -7,7 +7,7 @@ data class RangeInt(
     val min: Int,
     val max: Int,
 ) {
-    constructor(limit: Int): this(-limit, limit)
+    constructor(limit: Int) : this(-limit, limit)
 
     fun toRange() = min..max
 
