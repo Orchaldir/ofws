@@ -231,7 +231,7 @@ fun EditStatisticBasedValue(
                         null,
                         valueRange,
                     ) {
-                        lookup = lookup.replaceValue(entry.until, it)
+                        lookup = lookup.updateValue(entry.until, it)
                         update()
                     }
                 }

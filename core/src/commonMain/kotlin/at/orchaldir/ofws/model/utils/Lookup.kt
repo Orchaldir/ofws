@@ -116,7 +116,7 @@ data class Lookup<T>(
         return copy(entries = entries.filter { it.until != until })
     }
 
-    fun replaceUntil(old: Int, new: Int): Lookup<T> {
+    fun updateUntil(old: Int, new: Int): Lookup<T> {
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
 
         entries.forEach { (until, value) ->
@@ -132,7 +132,7 @@ data class Lookup<T>(
         return copy(entries = newEntries)
     }
 
-    fun replaceValue(until: Int, newValue: T): Lookup<T> {
+    fun updateValue(until: Int, newValue: T): Lookup<T> {
         if (until == Int.MAX_VALUE) {
             return copy(value = newValue)
         }

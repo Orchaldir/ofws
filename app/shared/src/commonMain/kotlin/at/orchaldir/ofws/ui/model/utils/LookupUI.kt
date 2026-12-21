@@ -69,7 +69,7 @@ fun <T>EditLookup(
                     null,
                     range,
                 ) { newUntil ->
-                    onChange(lookup.replaceUntil(entry.until, newUntil))
+                    onChange(lookup.updateUntil(entry.until, newUntil))
                 }
             }
         },
