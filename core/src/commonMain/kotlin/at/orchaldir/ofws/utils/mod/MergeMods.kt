@@ -29,4 +29,7 @@ private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod:
     if (mod.data !is JsonObject) {
         error("Mod '${mod.modName}' is not a json object!")
     }
+    if (!mod.data.containsKey(VERSION_KEY)) {
+        error("Mod '${mod.modName}' has no version!")
+    }
 }

@@ -41,7 +41,7 @@ class MergeModsTest {
             }
         }
 
-        assertIllegalArgument("Mod 'A' is not a json object!") {
+        assertIllegalState("Mod 'A' has no version!") {
             mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
