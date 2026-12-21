@@ -25,11 +25,8 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementDetails(
     val scope = rememberCoroutineScope()
     val usage = element.getUsage(state.elements())
 
-    SpacedColumn(
-        Modifier
-            .padding(20.dp)
-            .verticalScroll(rememberScrollState()),
-        Alignment.Start,
+    SpacedMainColumn(
+        horizontalAlignment = Alignment.Start,
     ) {
         Header1("${element.id().type()} ${element.name().text}")
 

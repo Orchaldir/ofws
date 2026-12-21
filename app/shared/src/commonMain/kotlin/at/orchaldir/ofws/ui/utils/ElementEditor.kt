@@ -24,11 +24,7 @@ fun <ID : Id, ELEMENT : Element<ID>> ElementEditor(
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf(element.name()) }
 
-    SpacedColumn(
-        Modifier
-            .padding(20.dp)
-            .verticalScroll(rememberScrollState()),
-    ) {
+    SpacedMainColumn {
         Header1("Edit ${name.text}")
 
         SelectName(name) {
