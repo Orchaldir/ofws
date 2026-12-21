@@ -53,6 +53,11 @@ class StatblockResolveTest {
     }
 
     @Test
+    fun `Resolve the default value a derived statistic`() {
+        assertDerivedStatistic(StatisticLookup(STATISTIC_ID_0), 10)
+    }
+
+    @Test
     fun `Resolve a number lookup`() {
         (1..5).forEach {
             assertNumberLookup(it, 3)
@@ -63,18 +68,24 @@ class StatblockResolveTest {
         }
     }
 
-    private fun assertNumberLookup(input: Int, result: Int) {
-        assertDerivedStatistic(
-            numberLookup,
-            result,
-            mapOf(STATISTIC_ID_0 to input, STATISTIC_ID_1 to 2),
+    @Test
+    fun `Resolve the default value for a number lookup`() {
+        assertNumberLookup(
+            mapOf(STATISTIC_ID_1 to 3),
+            4,
         )
     }
 
-    @Test
-    fun `Resolve the default value a derived statistic`() {
-        assertDerivedStatistic(StatisticLookup(STATISTIC_ID_0), 10)
-    }
+    private fun assertNumberLookup(input: Int, result: Int) = assertNumberLookup(
+        mapOf(STATISTIC_ID_0 to input, STATISTIC_ID_1 to 2),
+        result,
+    )
+
+    private fun assertNumberLookup(map: Map<StatisticId, Int>, result: Int) = assertDerivedStatistic(
+        numberLookup,
+        result,
+        map,
+    )
 
     @Test
     fun `Resolve a sum`() {
