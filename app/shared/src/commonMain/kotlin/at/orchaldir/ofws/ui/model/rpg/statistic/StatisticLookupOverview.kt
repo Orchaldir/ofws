@@ -34,10 +34,11 @@ fun StatisticLookupOverview(
             val columns = mutableListOf<TableColumn<Int>>(
                 IntTableColumn(statistic.name.text) {  it },
             )
+            val baseValue = Statblock().resolve(state.elements(), statistic) ?: 0
 
             dependents.forEach { dependent ->
                 val column = IntTableColumn<Int>(dependent.name.text) {
-                    Statblock(statistic.id, it).resolve(state.elements(), dependent)
+                    Statblock(statistic.id, it - baseValue).resolve(state.elements(), dependent)
                 }
                 columns.add(column)
             }
