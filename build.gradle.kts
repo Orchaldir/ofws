@@ -23,5 +23,9 @@ sonarqube {
 }
 
 tasks.named("sonar") {
-    dependsOn(subprojects.map { it.tasks.named("koverXmlReport") })
+    dependsOn(
+        ":core:koverXmlReport",
+        ":server:koverXmlReport",
+        ":app:shared:koverXmlReport",
+    )
 }
