@@ -23,7 +23,7 @@ fun ShowLookup(
     columnName: String,
 ) = ShowLookup(
     lookup,
-    IntTableColumn(columnName) { it.value },
+    IntTableColumn(columnName, showZero = true) { it.value },
 )
 
 @Composable
@@ -41,7 +41,7 @@ fun <T> ShowLookup(
     columns: List<TableColumn<LookupEntry<T>>>,
 ) = Table(
     lookup.getEntries(),
-    listOf(IntTableColumn<LookupEntry<T>>("Until") { it.until }) + columns,
+    listOf(IntTableColumn<LookupEntry<T>>("Until", showZero = true) { it.until }) + columns,
 )
 
 // edit
