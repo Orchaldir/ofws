@@ -27,13 +27,13 @@ data class Lookup<T>(
 
         entries.forEach { (until, _) ->
             if (lookupIndex <= until) {
-                return (until - previousUntil) > 1
+                return (until.toLong() - previousUntil.toLong()) > 1
             }
 
             previousUntil = until
         }
 
-        return (Int.MAX_VALUE - previousUntil) > 1
+        return (Int.MAX_VALUE.toLong() - previousUntil.toLong()) > 1
     }
 
     fun canRemove(range: RangeInt): Boolean {
