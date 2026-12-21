@@ -20,4 +20,27 @@ class LookupGetEditRangeTest {
         assertEquals(expected, lookup.getEditRange(-1))
         assertEquals(expected, lookup.getEditRange(0))
     }
+
+    @Test
+    fun `Short entry`() {
+        val expected = RangeInt(1, 2)
+
+        assertEquals(expected, lookup.getEditRange(1))
+    }
+
+    @Test
+    fun `Big entry`() {
+        val expected = RangeInt(2, Int.MAX_VALUE - 1)
+
+        assertEquals(expected, lookup.getEditRange(2))
+        assertEquals(expected, lookup.getEditRange(3))
+    }
+
+    @Test
+    fun `After last until`() {
+        val expected = RangeInt(4, Int.MAX_VALUE)
+
+        assertEquals(expected, lookup.getEditRange(4))
+        assertEquals(expected, lookup.getEditRange(Int.MAX_VALUE))
+    }
 }
