@@ -26,3 +26,12 @@ kotlin {
         }
     }
 }
+
+sonarqube {
+    properties {
+        property(
+            "sonar.coverage.jacoco.xmlReportPaths",
+            layout.buildDirectory.file("reports/kover/report.xml").get().asFile.absolutePath
+        )
+    }
+}
