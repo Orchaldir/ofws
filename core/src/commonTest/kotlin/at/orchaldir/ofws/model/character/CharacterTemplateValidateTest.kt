@@ -29,6 +29,6 @@ class CharacterTemplateValidateTest {
         val statblock = Statblock(mapOf(STATISTIC_ID_UNKNOWN to 5))
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = statblock)
 
-        assertIllegalArgument("Requires unknown Statistic test_99!") { template.validate(state) }
+        assertIllegalArgument("Requires unknown Statistic test_9!") { template.validate(state) }
     }
 }
