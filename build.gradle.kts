@@ -10,15 +10,7 @@ plugins {
     id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
-kover {
-    reports {
-        filters {
-            excludes {
-                annotatedBy("androidx.compose.runtime.Composable")
-            }
-        }
-    }
-}
+
 
 sonarqube {
     properties {
