@@ -1,0 +1,41 @@
+package at.orchaldir.ofws.model.utils
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class LookupRemoveTest {
+
+    private val lookup = Lookup(4000, listOf(
+        LookupEntry(0, 100),
+        LookupEntry(1, 200),
+        LookupEntry(3, 300),
+    ))
+
+    @Test
+    fun `An entry entry`() {
+        val result = Lookup(4000, listOf(
+            LookupEntry(0, 100),
+            LookupEntry(3, 300),
+        ))
+
+        assertEquals(result, lookup.remove(1))
+    }
+
+    @Test
+    fun `Another index`() {
+        assertEquals(lookup, lookup.remove(2))
+    }
+
+    @Test
+    fun `The last value`() {
+        val result = Lookup(300, listOf(
+            LookupEntry(0, 100),
+            LookupEntry(1, 200),
+        ))
+
+        assertEquals(result, lookup.remove(Int.MAX_VALUE))
+    }
+
+}
