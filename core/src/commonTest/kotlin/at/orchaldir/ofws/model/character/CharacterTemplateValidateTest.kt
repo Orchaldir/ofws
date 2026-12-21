@@ -4,12 +4,17 @@ import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
 
 class CharacterTemplateValidateTest {
     private val attribute0 = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
-    private val state = ServerState(Storage(attribute0))
+    private val type0 = StatisticType(STATISTIC_TYPE_ID_0)
+    private val state = ServerState(listOf(
+        Storage(attribute0),
+        Storage(type0),
+    ))
 
     @Test
     fun `A valid template`() {
