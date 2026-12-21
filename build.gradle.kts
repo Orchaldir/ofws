@@ -10,6 +10,16 @@ plugins {
     alias(libs.plugins.kover) apply false
 }
 
+kover {
+    reports {
+        filters {
+            excludes {
+                annotatedBy("androidx.compose.runtime.Composable")
+            }
+        }
+    }
+}
+
 sonarqube {
     properties {
         val koverReport = allprojects.mapNotNull { project ->
@@ -19,6 +29,7 @@ sonarqube {
         property("sonar.coverage.jacoco.xmlReportPaths", koverReport)
     }
 }
+
 tasks.named("sonar") {
     dependsOn(subprojects.map { it.tasks.named("koverXmlReport") })
 }
