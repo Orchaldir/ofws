@@ -12,11 +12,14 @@ data class NumberFormatter(
         var isFirst = true
 
         for (char in input) {
-            if (char.isDigit() || (char == '-' && isFirst)) {
+            if (char == '-' && isFirst) {
                 sb.append(char)
+                isFirst = false
             }
-
-            isFirst = false
+            else if (char.isDigit()) {
+                sb.append(char)
+                isFirst = false
+            }
         }
 
         val clean = sb.toString()

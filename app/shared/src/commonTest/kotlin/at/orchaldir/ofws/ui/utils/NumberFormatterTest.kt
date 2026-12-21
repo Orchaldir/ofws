@@ -7,7 +7,7 @@ import kotlin.test.assertEquals
 
 class NumberFormatterTest {
 
-    private val range = RangeInt(-1, 12)
+    private val range = RangeInt(-3, 12)
     private val default = 42
     private val formatter = NumberFormatter(range, default)
 
@@ -29,10 +29,20 @@ class NumberFormatterTest {
     }
 
     @Test
+    fun `Whitespaces around a valid number`() {
+        assertEquals(5, formatter.cleanup(" 5  "))
+    }
+
+    @Test
+    fun `Whitespaces around a valid negative number`() {
+        assertEquals(-2, formatter.cleanup(" -2  "))
+    }
+
+    @Test
     fun `Too small numbers`() {
-        assertEquals(-1, formatter.cleanup("-13"))
-        assertEquals(-1, formatter.cleanup("-3"))
-        assertEquals(-1, formatter.cleanup("-2"))
+        assertEquals(-3, formatter.cleanup("-13"))
+        assertEquals(-3, formatter.cleanup("-5"))
+        assertEquals(-3, formatter.cleanup("-4"))
     }
 
     @Test
@@ -43,7 +53,7 @@ class NumberFormatterTest {
     }
 
     @Test
-    fun `Ivalid text`() {
+    fun `Invalid text`() {
         assertEquals(default, formatter.cleanup("abc"))
     }
 
