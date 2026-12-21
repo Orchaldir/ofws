@@ -11,38 +11,38 @@ class NumberFormatterTest {
     private val formatter = NumberFormatter(range, 42)
 
     @Test
-    fun `Format empty string`() {
+    fun `An empty string`() {
         assertEquals(42, formatter.cleanup(""))
     }
 
     @Test
-    fun `Format whitespaces`() {
+    fun `Only whitespaces`() {
         assertEquals(42, formatter.cleanup("  "))
     }
 
     @Test
-    fun `Format valid numbers`() {
+    fun `A valid numbers`() {
         range.toRange().forEach { number ->
             assertEquals(number, formatter.cleanup(number.toString()))
         }
     }
 
     @Test
-    fun `Format too small numbers`() {
+    fun `Too small numbers`() {
         assertEquals(-1, formatter.cleanup("-13"))
         assertEquals(-1, formatter.cleanup("-3"))
         assertEquals(-1, formatter.cleanup("-2"))
     }
 
     @Test
-    fun `Format too big numbers`() {
+    fun `Too big numbers`() {
         assertEquals(12, formatter.cleanup("13"))
         assertEquals(12, formatter.cleanup("14"))
         assertEquals(12, formatter.cleanup("200"))
     }
 
     @Test
-    fun `Format text`() {
+    fun `Ivalid text`() {
         assertEquals(42, formatter.cleanup("abc"))
     }
 
