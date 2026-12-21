@@ -4,6 +4,7 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 const val VERSION_KEY = "version"
@@ -37,4 +38,6 @@ private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod:
     require(version == modVersion) {
         "Mod '${mod.modName}' has wrong version '$modVersion'!"
     }
+
+    val elements = mod.data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${mod.modName}' has no elements!")
 }

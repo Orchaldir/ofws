@@ -58,4 +58,15 @@ class MergeModsTest {
             mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
+
+    @Test
+    fun `Missing elements`() {
+        val data = buildJsonObject {
+            put(VERSION_KEY, TEST_VERSION)
+        }
+
+        assertIllegalState("Mod 'A' has no elements!") {
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
+        }
+    }
 }
