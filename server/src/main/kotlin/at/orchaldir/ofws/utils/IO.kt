@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.utils
 
+import at.orchaldir.ofws.model.MODEL_VERSION
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KotlinLogging
@@ -12,7 +13,6 @@ val prettyJson = Json {
     prettyPrint = true
     prettyPrintIndent = " "
 }
-const val VERSION = 1
 
 @Serializable
 data class StorageIO<I, E>(val version: Int, val elements: Map<I, E>)
@@ -21,7 +21,7 @@ inline fun <reified ID : Id, reified ELEMENT : Element<ID>> saveStorage(
     path: String,
     storage: Storage<ID, ELEMENT>,
 ) {
-    val data = StorageIO(VERSION, storage.getMap())
+    val data = StorageIO(MODEL_VERSION, storage.getMap())
 
     save(path, storage.getType(), data)
 }

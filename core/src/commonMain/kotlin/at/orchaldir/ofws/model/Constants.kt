@@ -5,6 +5,8 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.UserId
 
+const val MODEL_VERSION = 1
+
 const val TEST_ORIGIN = "test"
 
 val CHARACTER_TEMPLATE_ID_0 = CharacterTemplateId(TEST_ORIGIN, 0)
