@@ -9,13 +9,21 @@ data class LookupEntry<T>(
     val value: T,
 )
 
+@ConsistentCopyVisibility
 @Serializable
-data class Lookup<T>(
+data class Lookup<T> private constructor(
     private val value: T,
     private val entries: List<LookupEntry<T>> = emptyList(),
 ) {
 
     constructor(current: T, previous: LookupEntry<T>) : this(current, listOf(previous))
+
+    companion object {
+        fun <T> create(value: T, entries: List<LookupEntry<T>> = emptyList()) = Lookup<T>(
+            value,
+            entries.sortedBy { it.until },
+        )
+    }
 
     fun add(newValue: T) = Lookup(newValue, entries + LookupEntry(getLastUntil() + 1, value))
 
@@ -82,7 +90,7 @@ data class Lookup<T>(
 
     fun insert(newUntil: Int, newValue: T): Lookup<T> {
         if (newUntil == Int.MAX_VALUE) {
-            return copy(entries = entries + LookupEntry(getLastUntil() + 1, newValue))
+            return Lookup(value, entries + LookupEntry(getLastUntil() + 1, newValue))
         }
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
@@ -104,7 +112,7 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(newUntil, newValue))
         }
 
-        return copy(entries = newEntries)
+        return Lookup(value, newEntries)
     }
 
     fun remove(until: Int): Lookup<T> {
@@ -113,7 +121,7 @@ data class Lookup<T>(
             return Lookup(last.value, entries - last)
         }
 
-        return copy(entries = entries.filter { it.until != until })
+        return Lookup(value, entries.filter { it.until != until })
     }
 
     fun updateUntil(old: Int, new: Int): Lookup<T> {
@@ -129,12 +137,12 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(u, value))
         }
 
-        return copy(entries = newEntries)
+        return create(value, newEntries)
     }
 
     fun updateValue(until: Int, newValue: T): Lookup<T> {
         if (until == Int.MAX_VALUE) {
-            return copy(value = newValue)
+            return Lookup(newValue, entries)
         }
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
@@ -149,7 +157,7 @@ data class Lookup<T>(
             newEntries.add(LookupEntry(currentUntil, value))
         }
 
-        return copy(entries = newEntries)
+        return Lookup(value, newEntries)
     }
 
 

@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 
 class LookupGetTest {
 
-    private val lookup = Lookup(4000, listOf(
+    private val lookup = Lookup.create(4000, listOf(
         LookupEntry(0, 100),
         LookupEntry(1, 200),
         LookupEntry(3, 300),

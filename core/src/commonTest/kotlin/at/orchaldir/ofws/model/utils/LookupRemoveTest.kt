@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 
 class LookupRemoveTest {
 
-    private val lookup = Lookup(4000, listOf(
+    private val lookup = Lookup.create(4000, listOf(
         LookupEntry(0, 100),
         LookupEntry(1, 200),
         LookupEntry(3, 300),
@@ -15,7 +15,7 @@ class LookupRemoveTest {
 
     @Test
     fun `Remove an entry`() {
-        val result = Lookup(4000, listOf(
+        val result = Lookup.create(4000, listOf(
             LookupEntry(0, 100),
             LookupEntry(3, 300),
         ))
@@ -30,7 +30,7 @@ class LookupRemoveTest {
 
     @Test
     fun `Remove the last value`() {
-        val result = Lookup(300, listOf(
+        val result = Lookup.create(300, listOf(
             LookupEntry(0, 100),
             LookupEntry(1, 200),
         ))

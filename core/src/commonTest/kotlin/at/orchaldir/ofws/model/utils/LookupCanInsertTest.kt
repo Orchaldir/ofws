@@ -6,7 +6,7 @@ import kotlin.test.assertTrue
 
 class LookupCanInsertTest {
 
-    private val lookup = Lookup(4000, listOf(
+    private val lookup = Lookup.create(4000, listOf(
         LookupEntry(0, 100),
         LookupEntry(1, 200),
         LookupEntry(3, 300),
@@ -38,7 +38,7 @@ class LookupCanInsertTest {
 
     @Test
     fun `Can insert without entries`() {
-        val noEntries = Lookup(100)
+        val noEntries = Lookup.create(100)
 
         assertTrue(noEntries.canInsert(4))
         assertTrue(noEntries.canInsert(Int.MAX_VALUE))
