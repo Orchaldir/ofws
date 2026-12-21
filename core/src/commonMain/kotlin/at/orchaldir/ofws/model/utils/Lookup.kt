@@ -86,12 +86,15 @@ data class Lookup<T>(
         }
 
         val newEntries: MutableList<LookupEntry<T>> = mutableListOf()
+        var hasInserted = false
 
         entries.forEach { (until, value) ->
-            if (newUntil == until) {
+            if (!hasInserted && newUntil == until) {
                 newEntries.add(LookupEntry(until - 1, newValue))
-            } else if (newUntil < until) {
+                hasInserted = true
+            } else if (!hasInserted && newUntil < until) {
                 newEntries.add(LookupEntry(newUntil, newValue))
+                hasInserted = true
             }
 
             newEntries.add(LookupEntry(until, value))
