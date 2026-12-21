@@ -14,6 +14,8 @@ import at.orchaldir.ofws.ui.model.utils.ShowLookup
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 
+private const val LABEL = "Base Value"
+
 // display
 
 @Composable
@@ -21,9 +23,9 @@ fun ShowStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
 ) = if (value is NumberLookup) {
-    ShowDetails("Base Value") {
+    ShowDetails(LABEL) {
         FieldElementDetailsLink(state, "Statistic", value.statistic)
-        ShowLookup(value.lookup, "Base Value")
+        ShowLookup(value.lookup, LABEL)
     }
 } else {
     FieldStatisticBasedValue(state, value)
@@ -33,7 +35,7 @@ fun ShowStatisticBasedValue(
 fun FieldStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
-) = Field("Base Value") {
+) = Field(LABEL) {
     DisplayStatisticBasedValue(state, value)
 }
 
@@ -226,7 +228,7 @@ fun EditStatisticBasedValue(
                     statisticId = it
                     update()
                 }
-                val valueColumn = GenericTableColumn<LookupEntry<Int>>("Base Value") { entry ->
+                val valueColumn = GenericTableColumn<LookupEntry<Int>>(LABEL) { entry ->
                     SelectInt(
                         entry.value,
                         null,

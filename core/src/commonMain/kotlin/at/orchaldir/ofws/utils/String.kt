@@ -10,11 +10,9 @@ fun <T : Enum<T>> T.splitName(): List<String> {
     name.forEach { char ->
         val isUpperCase = char.isUpperCase()
 
-        if (isUpperCase && !wasUpperCase) {
-            if (current.isNotEmpty()) {
-                parts.add(current)
-                current = ""
-            }
+        if (isUpperCase && !wasUpperCase && current.isNotEmpty()) {
+            parts.add(current)
+            current = ""
         }
 
         current += char
