@@ -28,8 +28,8 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
 }
 
 private fun mergeMod(version: Int, merged: MutableMap<String, JsonElement>, mod: ModFile) {
-    if (mod.data !is JsonObject) {
-        error("Mod '${mod.modName}' is not a json object!")
+    require(mod.data is JsonObject) {
+        "Mod '${mod.modName}' is not a json object!"
     }
 
     val modVersion = mod.data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${mod.modName}' has no version!")
