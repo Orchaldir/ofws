@@ -2,67 +2,8 @@ package at.orchaldir.ofws.utils.mod
 
 import at.orchaldir.ofws.assertIllegalState
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
 import kotlin.test.Test
 import kotlin.test.assertEquals
-
-private val modName = "mod0"
-private val elementName = "e_0"
-private val id = "i_0"
-private val key0 = "a"
-private val key1 = "b"
-
-private val emptyElement = buildJsonObject {
-    put(ID_KEY, id)
-}
-val element = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, 42)
-}
-val otherKey = buildJsonObject {
-    put(ID_KEY, id)
-    put(key1, 100)
-}
-private val otherValue = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, 200)
-}
-val bothKeys = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, 42)
-    put(key1, 100)
-}
-private val recursive = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, element)
-}
-private val recursiveOtherKey = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, otherKey)
-}
-private val recursiveBothKeys = buildJsonObject {
-    put(ID_KEY, id)
-    put(key0, bothKeys)
-}
-private val list0 = buildJsonObject {
-    put(ID_KEY, id)
-    putJsonArray(key0) {
-        add("a")
-        add("b")
-        add("c")
-    }
-}
-private val list1 = buildJsonObject {
-    put(ID_KEY, id)
-    putJsonArray(key0) {
-        add("x")
-        add("y")
-        add("z")
-    }
-}
 
 class MergeElementsTest {
 
@@ -127,5 +68,5 @@ class MergeElementsTest {
     }
 
     private fun merge(base: JsonObject, update: JsonObject) =
-        mergeElements(modName, elementName, base, update)
+        mergeElements(MOD_NAME_0, ELEMENT_NAME_0, base, update)
 }
