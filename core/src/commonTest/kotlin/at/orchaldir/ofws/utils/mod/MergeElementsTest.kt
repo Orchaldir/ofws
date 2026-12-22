@@ -21,6 +21,10 @@ class MergeElementsTest {
         put(ID_KEY, id)
         put("b", 100)
     }
+    private val otherValue = buildJsonObject {
+        put(ID_KEY, id)
+        put("a", 200)
+    }
     private val bothKeys = buildJsonObject {
         put(ID_KEY, id)
         put("a", 42)
@@ -42,6 +46,12 @@ class MergeElementsTest {
     fun `Merge 2 elements with different keys`() {
         assertMerge(element, otherKey, bothKeys)
         assertMerge(otherKey, element, bothKeys)
+    }
+
+    @Test
+    fun `Overwrite a value`() {
+        assertMerge(element, otherValue, otherValue)
+        assertMerge(otherValue, element, element)
     }
 
     private fun assertMerge(base: JsonObject, update: JsonObject, result: JsonObject) {
