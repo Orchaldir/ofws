@@ -14,20 +14,20 @@ class MergeElementsTest {
 
     @Test
     fun `Merge a element with an empty element`() {
-        assertMerge(element, emptyElement, element)
-        assertMerge(emptyElement, element, element)
+        assertMerge(element0, emptyElement, element0)
+        assertMerge(emptyElement, element0, element0)
     }
 
     @Test
     fun `Merge 2 elements with different keys`() {
-        assertMerge(element, elementWithOtherKey, elementWithBothKeys)
-        assertMerge(elementWithOtherKey, element, elementWithBothKeys)
+        assertMerge(element0, elementWithOtherKey, elementWithBothKeys)
+        assertMerge(elementWithOtherKey, element0, elementWithBothKeys)
     }
 
     @Test
     fun `Primitives overwrite each other`() {
-        assertMerge(element, elementWithOtherValue, elementWithOtherValue)
-        assertMerge(elementWithOtherValue, element, element)
+        assertMerge(element0, elementWithOtherValue, elementWithOtherValue)
+        assertMerge(elementWithOtherValue, element0, element0)
     }
 
     @Test
@@ -45,21 +45,21 @@ class MergeElementsTest {
     @Test
     fun `Cannot overwrite an object with a primitive`() {
         assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not an object!") {
-            merge(recursive, element)
+            merge(recursive, element0)
         }
     }
 
     @Test
     fun `Cannot overwrite a list with a primitive`() {
         assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a list!") {
-            merge(elementWithList0, element)
+            merge(elementWithList0, element0)
         }
     }
 
     @Test
     fun `Cannot overwrite a primitive with an object`() {
         assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a primitive!") {
-            merge(element, recursive)
+            merge(element0, recursive)
         }
     }
 

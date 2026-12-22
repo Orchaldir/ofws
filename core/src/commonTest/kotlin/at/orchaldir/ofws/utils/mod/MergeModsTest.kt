@@ -13,16 +13,6 @@ import kotlin.test.assertEquals
 class MergeModsTest {
 
     private val testVersion = 1
-    private val id0 = "i_0"
-    private val id1 = "i_1"
-    private val element0 = buildJsonObject {
-        put(ID_KEY, id0)
-        put("a", 42)
-    }
-    private val element1 = buildJsonObject {
-        put(ID_KEY, id1)
-        put("b", 100)
-    }
     private val emptyMod = buildJsonObject {
         put(VERSION_KEY, testVersion)
         putJsonObject(ELEMENTS_KEY) {
@@ -31,20 +21,20 @@ class MergeModsTest {
     private val modWith0 = buildJsonObject {
         put(VERSION_KEY, testVersion)
         putJsonObject(ELEMENTS_KEY) {
-            put(id0, element0)
+            put(ID_0, element0)
         }
     }
     private val modWith1 = buildJsonObject {
         put(VERSION_KEY, testVersion)
         putJsonObject(ELEMENTS_KEY) {
-            put(id1, element1)
+            put(ID_1, element1)
         }
     }
     private val modWith01 = buildJsonObject {
         put(VERSION_KEY, testVersion)
         putJsonObject(ELEMENTS_KEY) {
-            put(id0, element0)
-            put(id1, element1)
+            put(ID_0, element0)
+            put(ID_1, element1)
         }
     }
 
@@ -82,19 +72,19 @@ class MergeModsTest {
         val mod0 = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, element)
+                put(ID_0, element0)
             }
         }
         val mod1 = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, elementWithOtherKey)
+                put(ID_0, elementWithOtherKey)
             }
         }
         val result = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, elementWithBothKeys)
+                put(ID_0, elementWithBothKeys)
             }
         }
         val mods = listOf(
@@ -155,7 +145,7 @@ class MergeModsTest {
         val data = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, 42)
+                put(ID_0, 42)
             }
         }
 
@@ -169,7 +159,7 @@ class MergeModsTest {
         val data = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                putJsonObject(id0) {
+                putJsonObject(ID_0) {
                     put("a", 42)
                 }
             }
@@ -185,7 +175,7 @@ class MergeModsTest {
         val data = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                putJsonObject(id0) {
+                putJsonObject(ID_0) {
                     put(ID_KEY, "test")
                 }
             }

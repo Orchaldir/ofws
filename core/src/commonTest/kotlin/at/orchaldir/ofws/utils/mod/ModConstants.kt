@@ -8,15 +8,20 @@ import kotlinx.serialization.json.putJsonArray
 const val MOD_NAME_0 = "mod0"
 const val ELEMENT_NAME_0 = "e_0"
 const val ID_0 = "i_0"
+const val ID_1 = "i_1"
 const val KEY_0 = "a"
 const val KEY_1 = "b"
 
 val emptyElement = buildJsonObject {
     put(ID_KEY, ID_0)
 }
-val element = buildJsonObject {
+val element0 = buildJsonObject {
     put(ID_KEY, ID_0)
     put(KEY_0, 42)
+}
+val element1 = buildJsonObject {
+    put(ID_KEY, ID_1)
+    put(KEY_1, 100)
 }
 val elementWithOtherKey = buildJsonObject {
     put(ID_KEY, ID_0)
@@ -33,7 +38,7 @@ val elementWithBothKeys = buildJsonObject {
 }
 val recursive = buildJsonObject {
     put(ID_KEY, ID_0)
-    put(KEY_0, element)
+    put(KEY_0, element0)
 }
 val recursiveOtherKey = buildJsonObject {
     put(ID_KEY, ID_0)
