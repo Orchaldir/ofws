@@ -14,5 +14,9 @@ fun mergeElements(base: JsonObject, update: JsonObject): JsonObject {
         merged[key] = value
     }
 
+    update.forEach { (key, value) ->
+        merged[key] = value
+    }
+
     return JsonObject(merged)
 }
