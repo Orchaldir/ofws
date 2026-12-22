@@ -151,4 +151,20 @@ class MergeModsTest {
             mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
+
+    @Test
+    fun `Element has wrong id`() {
+        val data = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                putJsonObject(id0) {
+                    put(ID_KEY, "test")
+                }
+            }
+        }
+
+        assertIllegalArgument("Element 'i_0' of mod 'A' has wrong id 'test'!") {
+            mergeMods(testVersion, listOf(ModFile("A", data)))
+        }
+    }
 }

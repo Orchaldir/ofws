@@ -52,6 +52,10 @@ private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElemen
 
         val innerId = element[ID_KEY]?.jsonPrimitive?.content ?: error("Element '$id' of mod '${mod.modName}' has no id!")
 
+        require(id == innerId) {
+            "Element '$id' of mod '${mod.modName}' has wrong id '$innerId'!"
+        }
+
         mergedElements[id] = element
     }
 }
