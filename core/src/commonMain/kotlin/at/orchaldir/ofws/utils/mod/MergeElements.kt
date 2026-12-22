@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.utils.mod
 
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.int
@@ -14,8 +16,24 @@ fun mergeElements(base: JsonObject, update: JsonObject): JsonObject {
         merged[key] = value
     }
 
-    update.forEach { (key, value) ->
-        merged[key] = value
+    update.forEach { (key, updateValue) ->
+        if (merged.containsKey(key)) {
+            when (val baseValue = merged[key]!!) {
+                is JsonArray -> TODO()
+                is JsonObject -> if (updateValue is JsonObject) {
+                    merged[key] = mergeElements(baseValue, updateValue)
+                } else {
+                    TODO()
+                }
+                is JsonPrimitive -> if (updateValue is JsonPrimitive) {
+                    merged[key] = updateValue
+                } else {
+                    TODO()
+                }
+            }
+        } else {
+            merged[key] = updateValue
+        }
     }
 
     return JsonObject(merged)
