@@ -9,7 +9,7 @@ import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-fun mergeElements(base: JsonObject, update: JsonObject): JsonObject {
+fun mergeElements(modName: String, base: JsonObject, update: JsonObject): JsonObject {
     val merged = mutableMapOf<String, JsonElement>()
 
     base.forEach { (key, value) ->
@@ -21,7 +21,7 @@ fun mergeElements(base: JsonObject, update: JsonObject): JsonObject {
             when (val baseValue = merged[key]!!) {
                 is JsonArray -> TODO()
                 is JsonObject -> if (updateValue is JsonObject) {
-                    merged[key] = mergeElements(baseValue, updateValue)
+                    merged[key] = mergeElements(modName, baseValue, updateValue)
                 } else {
                     TODO()
                 }
