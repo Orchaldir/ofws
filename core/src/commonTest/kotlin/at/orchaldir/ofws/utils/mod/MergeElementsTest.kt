@@ -1,6 +1,5 @@
 package at.orchaldir.ofws.utils.mod
 
-import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.assertIllegalState
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -90,6 +89,18 @@ class MergeElementsTest {
 
         assertIllegalState("Json element 'r' of element 'e_0' of mod 'mod0' is not an object!") {
             merge(recursive, update)
+        }
+    }
+
+    @Test
+    fun `Cannot overwrite a primitive with an object`() {
+        val base = buildJsonObject {
+            put(ID_KEY, id)
+            put(recursiveKey, "Primitive")
+        }
+
+        assertIllegalState("Json element 'r' of element 'e_0' of mod 'mod0' is not a primitive!") {
+            merge(base, recursive)
         }
     }
 

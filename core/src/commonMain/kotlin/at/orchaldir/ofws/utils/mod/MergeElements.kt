@@ -30,7 +30,7 @@ fun mergeElements(
                 is JsonPrimitive -> if (updateValue is JsonPrimitive) {
                     merged[key] = updateValue
                 } else {
-                    TODO()
+                    error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a primitive!")
                 }
             }
         } else {
