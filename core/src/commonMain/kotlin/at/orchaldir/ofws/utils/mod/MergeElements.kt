@@ -21,7 +21,9 @@ fun mergeElements(
     update.forEach { (key, updateValue) ->
         if (merged.containsKey(key)) {
             when (val baseValue = merged[key]!!) {
-                is JsonArray -> TODO()
+                is JsonArray -> {
+                    merged[key] = updateValue
+                }
                 is JsonObject -> if (updateValue is JsonObject) {
                     merged[key] = mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
                 } else {
