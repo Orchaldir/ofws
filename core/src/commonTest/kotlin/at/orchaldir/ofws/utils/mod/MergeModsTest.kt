@@ -135,4 +135,20 @@ class MergeModsTest {
             mergeMods(testVersion, listOf(ModFile("A", data)))
         }
     }
+
+    @Test
+    fun `Element has no id`() {
+        val data = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                putJsonObject(id0) {
+                    put("a", 42)
+                }
+            }
+        }
+
+        assertIllegalState("Element 'i_0' of mod 'A' has no id!") {
+            mergeMods(testVersion, listOf(ModFile("A", data)))
+        }
+    }
 }

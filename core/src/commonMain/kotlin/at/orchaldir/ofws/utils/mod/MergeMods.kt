@@ -50,6 +50,8 @@ private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElemen
             "Element '$id' of mod '${mod.modName}' is not a json object!"
         }
 
+        val innerId = element[ID_KEY]?.jsonPrimitive?.content ?: error("Element '$id' of mod '${mod.modName}' has no id!")
+
         mergedElements[id] = element
     }
 }
