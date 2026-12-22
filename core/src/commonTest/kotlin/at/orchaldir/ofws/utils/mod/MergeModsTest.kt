@@ -88,13 +88,13 @@ class MergeModsTest {
         val mod1 = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, otherKey)
+                put(id0, elementWithOtherKey)
             }
         }
         val result = buildJsonObject {
             put(VERSION_KEY, testVersion)
             putJsonObject(ELEMENTS_KEY) {
-                put(id0, bothKeys)
+                put(id0, elementWithBothKeys)
             }
         }
         val mods = listOf(

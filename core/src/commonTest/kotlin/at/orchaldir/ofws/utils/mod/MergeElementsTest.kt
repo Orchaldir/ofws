@@ -20,20 +20,20 @@ class MergeElementsTest {
 
     @Test
     fun `Merge 2 elements with different keys`() {
-        assertMerge(element, otherKey, bothKeys)
-        assertMerge(otherKey, element, bothKeys)
+        assertMerge(element, elementWithOtherKey, elementWithBothKeys)
+        assertMerge(elementWithOtherKey, element, elementWithBothKeys)
     }
 
     @Test
     fun `Primitives overwrite each other`() {
-        assertMerge(element, otherValue, otherValue)
-        assertMerge(otherValue, element, element)
+        assertMerge(element, elementWithOtherValue, elementWithOtherValue)
+        assertMerge(elementWithOtherValue, element, element)
     }
 
     @Test
     fun `Lists overwrite each other`() {
-        assertMerge(list0, list1, list1)
-        assertMerge(list1, list0, list0)
+        assertMerge(elementWithList0, elementWithList1, elementWithList1)
+        assertMerge(elementWithList1, elementWithList0, elementWithList0)
     }
 
     @Test
@@ -52,7 +52,7 @@ class MergeElementsTest {
     @Test
     fun `Cannot overwrite a list with a primitive`() {
         assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a list!") {
-            merge(list0, element)
+            merge(elementWithList0, element)
         }
     }
 

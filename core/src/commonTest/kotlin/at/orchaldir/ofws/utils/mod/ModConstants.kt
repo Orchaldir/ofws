@@ -18,15 +18,15 @@ val element = buildJsonObject {
     put(ID_KEY, ID_0)
     put(KEY_0, 42)
 }
-val otherKey = buildJsonObject {
+val elementWithOtherKey = buildJsonObject {
     put(ID_KEY, ID_0)
     put(KEY_1, 100)
 }
-val otherValue = buildJsonObject {
+val elementWithOtherValue = buildJsonObject {
     put(ID_KEY, ID_0)
     put(KEY_0, 200)
 }
-val bothKeys = buildJsonObject {
+val elementWithBothKeys = buildJsonObject {
     put(ID_KEY, ID_0)
     put(KEY_0, 42)
     put(KEY_1, 100)
@@ -37,13 +37,13 @@ val recursive = buildJsonObject {
 }
 val recursiveOtherKey = buildJsonObject {
     put(ID_KEY, ID_0)
-    put(KEY_0, otherKey)
+    put(KEY_0, elementWithOtherKey)
 }
 val recursiveBothKeys = buildJsonObject {
     put(ID_KEY, ID_0)
-    put(KEY_0, bothKeys)
+    put(KEY_0, elementWithBothKeys)
 }
-val list0 = buildJsonObject {
+val elementWithList0 = buildJsonObject {
     put(ID_KEY, ID_0)
     putJsonArray(KEY_0) {
         add("a")
@@ -51,7 +51,7 @@ val list0 = buildJsonObject {
         add("c")
     }
 }
-val list1 = buildJsonObject {
+val elementWithList1 = buildJsonObject {
     put(ID_KEY, ID_0)
     putJsonArray(KEY_0) {
         add("x")
