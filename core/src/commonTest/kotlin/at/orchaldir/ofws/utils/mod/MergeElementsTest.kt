@@ -13,12 +13,17 @@ class MergeElementsTest {
     private val emptyElement = buildJsonObject {
         put(ID_KEY, id)
     }
-    private val element0 = buildJsonObject {
+    private val element = buildJsonObject {
         put(ID_KEY, id)
         put("a", 42)
     }
-    private val element1 = buildJsonObject {
+    private val otherKey = buildJsonObject {
         put(ID_KEY, id)
+        put("b", 100)
+    }
+    private val bothKeys = buildJsonObject {
+        put(ID_KEY, id)
+        put("a", 42)
         put("b", 100)
     }
 
@@ -29,8 +34,14 @@ class MergeElementsTest {
 
     @Test
     fun `Merge a element with an empty element`() {
-        assertMerge(element0, emptyElement, element0)
-        assertMerge(emptyElement, element0, element0)
+        assertMerge(element, emptyElement, element)
+        assertMerge(emptyElement, element, element)
+    }
+
+    @Test
+    fun `Merge 2 elements with different keys`() {
+        assertMerge(element, otherKey, bothKeys)
+        assertMerge(otherKey, element, bothKeys)
     }
 
     private fun assertMerge(base: JsonObject, update: JsonObject, result: JsonObject) {
