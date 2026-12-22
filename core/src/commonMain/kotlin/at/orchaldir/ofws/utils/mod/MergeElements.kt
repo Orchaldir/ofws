@@ -20,34 +20,35 @@ fun mergeElements(
 
     update.forEach { (key, updateValue) ->
         merged[key] = if (merged.containsKey(key)) {
-            when (val baseValue = merged[key]!!) {
-                is JsonArray -> updateValue as? JsonArray
-                    ?: error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a list!")
-
-                // TODO: full overwrite for different subclasses?
-                is JsonObject -> if (updateValue is JsonObject) {
-                    mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
-                } else {
-                    error(
-                        "Json element '${
-                            updatePath(path, key)
-                        }' of element '$element' of mod '$mod' is not an object!"
-                    )
-                }
-
-                is JsonPrimitive -> updateValue as? JsonPrimitive
-                    ?: error(
-                        "Json element '${
-                            updatePath(path, key)
-                        }' of element '$element' of mod '$mod' is not a primitive!"
-                    )
-            }
+            mergeEntry(mod, element, path, merged, key, updateValue)
         } else {
             updateValue
         }
     }
 
     return JsonObject(merged)
+}
+
+private fun mergeEntry(
+    mod: String,
+    element: String,
+    path: String,
+    merged: MutableMap<String, JsonElement>,
+    key: String,
+    updateValue: JsonElement,
+) = when (val baseValue = merged[key]!!) {
+    is JsonArray -> updateValue as? JsonArray
+        ?: error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a list!")
+
+    // TODO: full overwrite for different subclasses?
+    is JsonObject -> if (updateValue is JsonObject) {
+        mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
+    } else {
+        error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not an object!")
+    }
+
+    is JsonPrimitive -> updateValue as? JsonPrimitive
+        ?: error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a primitive!")
 }
 
 private fun updatePath(path: String, key: String) = if (path.isEmpty()) {
