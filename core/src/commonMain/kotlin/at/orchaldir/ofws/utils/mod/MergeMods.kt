@@ -1,11 +1,6 @@
 package at.orchaldir.ofws.utils.mod
 
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.int
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.*
 
 const val VERSION_KEY = "version"
 const val ELEMENTS_KEY = "elements"
@@ -50,7 +45,8 @@ private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonObject
             "Element '$id' of mod '${mod.modName}' is not a json object!"
         }
 
-        val innerId = element[ID_KEY]?.jsonPrimitive?.content ?: error("Element '$id' of mod '${mod.modName}' has no id!")
+        val innerId =
+            element[ID_KEY]?.jsonPrimitive?.content ?: error("Element '$id' of mod '${mod.modName}' has no id!")
 
         require(id == innerId) {
             "Element '$id' of mod '${mod.modName}' has wrong id '$innerId'!"

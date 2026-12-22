@@ -11,10 +11,12 @@ import kotlin.test.Test
 class CharacterTemplateValidateTest {
     private val attribute0 = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
     private val type0 = StatisticType(STATISTIC_TYPE_ID_0)
-    private val state = ServerState(listOf(
-        Storage(attribute0),
-        Storage(type0),
-    ))
+    private val state = ServerState(
+        listOf(
+            Storage(attribute0),
+            Storage(type0),
+        )
+    )
 
     @Test
     fun `A valid template`() {

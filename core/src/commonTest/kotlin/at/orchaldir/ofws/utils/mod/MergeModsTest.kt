@@ -40,7 +40,7 @@ class MergeModsTest {
 
     @Test
     fun `Merge no mods`() {
-         assertEquals(emptyMod, mergeMods(testVersion, emptyList()))
+        assertEquals(emptyMod, mergeMods(testVersion, emptyList()))
     }
 
     @Test
