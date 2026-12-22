@@ -2,14 +2,16 @@ package at.orchaldir.ofws.utils.mod
 
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.int
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 
-fun mergeElements(modName: String, base: JsonObject, update: JsonObject): JsonObject {
+fun mergeElements(
+    mod: String,
+    element: String,
+    base: JsonObject,
+    update: JsonObject,
+    path: String = "",
+): JsonObject {
     val merged = mutableMapOf<String, JsonElement>()
 
     base.forEach { (key, value) ->
@@ -21,9 +23,9 @@ fun mergeElements(modName: String, base: JsonObject, update: JsonObject): JsonOb
             when (val baseValue = merged[key]!!) {
                 is JsonArray -> TODO()
                 is JsonObject -> if (updateValue is JsonObject) {
-                    merged[key] = mergeElements(modName, baseValue, updateValue)
+                    merged[key] = mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
                 } else {
-                    TODO()
+                    error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not an object!")
                 }
                 is JsonPrimitive -> if (updateValue is JsonPrimitive) {
                     merged[key] = updateValue
@@ -37,4 +39,10 @@ fun mergeElements(modName: String, base: JsonObject, update: JsonObject): JsonOb
     }
 
     return JsonObject(merged)
+}
+
+private fun updatePath(path: String, key: String) = if (path.isEmpty()) {
+    key
+} else {
+    "$path.$key"
 }

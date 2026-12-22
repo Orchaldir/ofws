@@ -1,8 +1,8 @@
 package at.orchaldir.ofws.utils.mod
 
 import at.orchaldir.ofws.assertIllegalArgument
+import at.orchaldir.ofws.assertIllegalState
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlin.test.Test
@@ -12,7 +12,8 @@ import kotlin.test.assertEquals
 
 class MergeElementsTest {
 
-    private val mod = "mod0"
+    private val modName = "mod0"
+    private val elementName = "e_0"
     private val id = "i_0"
     private val key0 = "a"
     private val key1 = "b"
@@ -87,12 +88,15 @@ class MergeElementsTest {
             put(recursiveKey, "Primitive")
         }
 
-        assertIllegalArgument("Mod 'A' is not a json object!") {
-            mergeElements(mod, recursive, update)
+        assertIllegalState("Json element 'r' of element 'e_0' of mod 'mod0' is not an object!") {
+            merge(recursive, update)
         }
     }
 
     private fun assertMerge(base: JsonObject, update: JsonObject, result: JsonObject) {
-        assertEquals(result, mergeElements(mod, base, update))
+        assertEquals(result, merge(base, update))
     }
+
+    private fun merge(base: JsonObject, update: JsonObject) =
+        mergeElements(modName, elementName, base, update)
 }
