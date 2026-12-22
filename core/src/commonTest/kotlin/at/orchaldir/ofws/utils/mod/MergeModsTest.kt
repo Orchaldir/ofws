@@ -78,6 +78,34 @@ class MergeModsTest {
     }
 
     @Test
+    fun `Merge 2 mods with different versions of the same element`() {
+        val mod0 = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                put(id0, element)
+            }
+        }
+        val mod1 = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                put(id0, otherKey)
+            }
+        }
+        val result = buildJsonObject {
+            put(VERSION_KEY, testVersion)
+            putJsonObject(ELEMENTS_KEY) {
+                put(id0, bothKeys)
+            }
+        }
+        val mods = listOf(
+            ModFile("A", mod0),
+            ModFile("B", mod1),
+        )
+
+        assertEquals(result, mergeMods(testVersion, mods))
+    }
+
+    @Test
     fun `File is not a json object`() {
         val data = JsonPrimitive("test")
 

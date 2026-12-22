@@ -18,7 +18,7 @@ data class ModFile(
 
 fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
     val merged = mutableMapOf<String, JsonElement>()
-    val mergedElements = mutableMapOf<String, JsonElement>()
+    val mergedElements = mutableMapOf<String, JsonObject>()
 
     merged[VERSION_KEY] = JsonPrimitive(version)
 
@@ -32,7 +32,7 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
     return JsonObject(merged)
 }
 
-private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElement>, mod: ModFile) {
+private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonObject>, mod: ModFile) {
     require(mod.data is JsonObject) {
         "Mod '${mod.modName}' is not a json object!"
     }
@@ -56,6 +56,10 @@ private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonElemen
             "Element '$id' of mod '${mod.modName}' has wrong id '$innerId'!"
         }
 
-        mergedElements[id] = element
+        mergedElements[id] = if (mergedElements.containsKey(id)) {
+            mergeElements(mod.modName, id, mergedElements[id]!!, element)
+        } else {
+            element
+        }
     }
 }

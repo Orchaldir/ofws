@@ -27,6 +27,7 @@ fun mergeElements(
                     error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a list!")
                 }
                 is JsonObject -> if (updateValue is JsonObject) {
+                    // TODO: full overwrite for different subclasses?
                     merged[key] = mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
                 } else {
                     error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not an object!")
