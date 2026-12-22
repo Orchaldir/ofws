@@ -16,7 +16,6 @@ class MergeElementsTest {
     private val id = "i_0"
     private val key0 = "a"
     private val key1 = "b"
-    private val recursiveKey = "r"
 
     private val emptyElement = buildJsonObject {
         put(ID_KEY, id)
@@ -40,15 +39,15 @@ class MergeElementsTest {
     }
     private val recursive = buildJsonObject {
         put(ID_KEY, id)
-        put(recursiveKey, element)
+        put(key0, element)
     }
     private val recursiveOtherKey = buildJsonObject {
         put(ID_KEY, id)
-        put(recursiveKey, otherKey)
+        put(key0, otherKey)
     }
     private val recursiveBothKeys = buildJsonObject {
         put(ID_KEY, id)
-        put(recursiveKey, bothKeys)
+        put(key0, bothKeys)
     }
 
     @Test
@@ -82,25 +81,15 @@ class MergeElementsTest {
 
     @Test
     fun `Cannot overwrite an object with a primitive`() {
-        val update = buildJsonObject {
-            put(ID_KEY, id)
-            put(recursiveKey, "Primitive")
-        }
-
-        assertIllegalState("Json element 'r' of element 'e_0' of mod 'mod0' is not an object!") {
-            merge(recursive, update)
+        assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not an object!") {
+            merge(recursive, element)
         }
     }
 
     @Test
     fun `Cannot overwrite a primitive with an object`() {
-        val base = buildJsonObject {
-            put(ID_KEY, id)
-            put(recursiveKey, "Primitive")
-        }
-
-        assertIllegalState("Json element 'r' of element 'e_0' of mod 'mod0' is not a primitive!") {
-            merge(base, recursive)
+        assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a primitive!") {
+            merge(element, recursive)
         }
     }
 
