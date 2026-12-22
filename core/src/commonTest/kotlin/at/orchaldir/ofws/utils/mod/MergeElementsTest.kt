@@ -111,6 +111,13 @@ class MergeElementsTest {
     }
 
     @Test
+    fun `Cannot overwrite a list with a primitive`() {
+        assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a list!") {
+            merge(list0, element)
+        }
+    }
+
+    @Test
     fun `Cannot overwrite a primitive with an object`() {
         assertIllegalState("Json element 'a' of element 'e_0' of mod 'mod0' is not a primitive!") {
             merge(element, recursive)

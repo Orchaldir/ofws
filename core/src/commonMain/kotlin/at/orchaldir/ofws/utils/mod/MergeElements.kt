@@ -21,8 +21,10 @@ fun mergeElements(
     update.forEach { (key, updateValue) ->
         if (merged.containsKey(key)) {
             when (val baseValue = merged[key]!!) {
-                is JsonArray -> {
+                is JsonArray -> if (updateValue is JsonArray) {
                     merged[key] = updateValue
+                } else {
+                    error("Json element '${updatePath(path, key)}' of element '$element' of mod '$mod' is not a list!")
                 }
                 is JsonObject -> if (updateValue is JsonObject) {
                     merged[key] = mergeElements(mod, element, baseValue, updateValue, updatePath(path, key))
