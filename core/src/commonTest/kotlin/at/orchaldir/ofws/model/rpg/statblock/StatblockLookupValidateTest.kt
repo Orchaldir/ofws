@@ -69,6 +69,23 @@ class StatblockLookupValidateTest {
         )
     }
 
+    @Test
+    fun `Unique statblock with a known statistic`() {
+        val statblock = Statblock(STATISTIC_ID_0, 5)
+
+        valid(UniqueStatblock(statblock))
+    }
+
+    @Test
+    fun `Unique statblock with an unknown statistic`() {
+        val statblock = Statblock(STATISTIC_ID_UNKNOWN, 5)
+
+        invalid(
+            UniqueStatblock(statblock),
+            "Requires unknown Statistic test_99!",
+        )
+    }
+
     private fun valid(lookup: StatblockLookup) {
         lookup.validate(state)
     }

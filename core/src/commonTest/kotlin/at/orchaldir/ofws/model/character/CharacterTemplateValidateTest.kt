@@ -29,7 +29,7 @@ class CharacterTemplateValidateTest {
     }
 
     @Test
-    fun `Validate an unknown statistic`() {
+    fun `Validate the statblock`() {
         val statblock = Statblock(mapOf(STATISTIC_ID_UNKNOWN to 5))
         val lookup = UniqueStatblock(statblock)
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
