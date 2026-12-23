@@ -1,8 +1,11 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.utils.detectDependencyCircle
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -41,12 +44,24 @@ sealed class StatblockLookup {
 
     fun validate(state: ServerState, usedIds: List<CharacterTemplateId> = emptyList()) = when (this) {
         is ModifyStatblockOfTemplate -> {
-            state.elements.getCharacterTemplateStorage().require(template)
+            validateCharacterTemplate(state, template, usedIds)
             update.validate(state)
         }
         UndefinedStatblockLookup -> doNothing()
         is UniqueStatblock -> statblock.validate(state)
-        is UseStatblockOfTemplate -> state.elements.getCharacterTemplateStorage().require(template)
+        is UseStatblockOfTemplate -> validateCharacterTemplate(state, template, usedIds)
+    }
+
+    private fun validateCharacterTemplate(
+        state: ServerState,
+        id: CharacterTemplateId,
+        usedIds: List<CharacterTemplateId>,
+    ) {
+        state.elements.getCharacterTemplateStorage().require(id)
+
+        detectDependencyCircle<CharacterTemplateId, CharacterTemplate>(state, id, usedIds) { next, nextUsedIds ->
+            next.validate(state, nextUsedIds)
+        }
     }
 
 }
