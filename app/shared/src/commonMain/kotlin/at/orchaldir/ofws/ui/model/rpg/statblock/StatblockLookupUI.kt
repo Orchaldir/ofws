@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.model.rpg.statblock.*
+import at.orchaldir.ofws.selector.getStatblock
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.doNothing
 
@@ -51,8 +52,11 @@ fun ShowStatblockLookup(
 
         when (lookup) {
             is ModifyStatblockOfTemplate -> {
+                val base = state.elements().getStatblock(lookup.template)
+                val result = lookup.update.applyTo(base)
+
                 FieldElementDetailsLink(state, "Character Template", lookup.template)
-                ShowStatblock(state, lookup.update)
+                ShowStatblock(state, base, lookup.update, result)
             }
             UndefinedStatblockLookup -> doNothing()
             is UniqueStatblock -> ShowStatblock(state, lookup.statblock)

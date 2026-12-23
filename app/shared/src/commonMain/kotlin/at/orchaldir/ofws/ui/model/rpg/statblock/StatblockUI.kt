@@ -20,10 +20,23 @@ import at.orchaldir.ofws.ui.utils.table.Table
 fun ShowStatblock(
     state: GuiState,
     statblock: Statblock,
+) = ShowStatblock(
+    state,
+    Statblock(),
+    statblock,
+    statblock,
+)
+
+@Composable
+fun ShowStatblock(
+    state: GuiState,
+    base: Statblock,
+    update: Statblock,
+    result: Statblock,
 ) {
     ShowDetails("Statblock") {
         state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
-            ShowStatistics(state, statblock, statisticType)
+            ShowStatistics(state, base, update, result, statisticType)
         }
     }
 }
@@ -31,15 +44,17 @@ fun ShowStatblock(
 @Composable
 private fun ShowStatistics(
     state: GuiState,
-    statblock: Statblock,
+    base: Statblock,
+    update: Statblock,
+    result: Statblock,
     statisticType: StatisticType,
 ) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
-        IntTableColumn("Base") { statblock.resolveBase(state.elements(), it) },
-        IntTableColumn("Modifier") { statblock.statistics[it.id] },
-        IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
+        IntTableColumn("Base") { base.resolve(state.elements(), it) },
+        IntTableColumn("Modifier") { update.statistics[it.id] },
+        IntTableColumn("Result") { result.resolve(state.elements(), it) },
     ),
 )
 
