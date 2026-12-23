@@ -2,7 +2,7 @@ package at.orchaldir.ofws.utils
 
 import at.orchaldir.ofws.model.ServerState
 
-fun <ID: Id, ELEMENT: Element<ID>> detectDependencyCircle(
+fun <ID : Id, ELEMENT : Element<ID>> detectDependencyCircle(
     state: ServerState,
     id: ID,
     usedIds: List<ID>,
@@ -21,7 +21,7 @@ fun <ID: Id, ELEMENT: Element<ID>> detectDependencyCircle(
     validate(next, nextUsedIds)
 }
 
-fun <ID: Id, ELEMENT: Element<ID>> getDependencies(
+fun <ID : Id, ELEMENT : Element<ID>> getDependencies(
     state: ElementState,
     id: ID,
     process: (ELEMENT, (ID) -> Unit) -> Unit,
@@ -33,7 +33,7 @@ fun <ID: Id, ELEMENT: Element<ID>> getDependencies(
     return usedIds
 }
 
-private fun <ID: Id, ELEMENT: Element<ID>> getDependencies(
+private fun <ID : Id, ELEMENT : Element<ID>> getDependencies(
     state: ElementState,
     id: ID,
     usedIds: MutableSet<ID>,
@@ -46,7 +46,7 @@ private fun <ID: Id, ELEMENT: Element<ID>> getDependencies(
     val next = state.getStorage<ID, ELEMENT>(id).getOrThrow(id)
     usedIds.add(id)
 
-    process(next) {  nextId ->
+    process(next) { nextId ->
         getDependencies(state, nextId, usedIds, process)
     }
 }

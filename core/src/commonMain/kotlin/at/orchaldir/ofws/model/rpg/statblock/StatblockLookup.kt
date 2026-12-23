@@ -36,12 +36,12 @@ sealed class StatblockLookup {
 
     fun contains(id: CharacterTemplateId) = when (this) {
         UndefinedStatblockLookup -> false
-        is UniqueStatblock ->false
+        is UniqueStatblock -> false
         is UseStatblockOfTemplate -> template == id
         is ModifyStatblockOfTemplate -> template == id
     }
 
-    fun processTemplates(process: (CharacterTemplateId) -> Unit)= when (this) {
+    fun processTemplates(process: (CharacterTemplateId) -> Unit) = when (this) {
         is ModifyStatblockOfTemplate -> process(template)
         UndefinedStatblockLookup -> doNothing()
         is UniqueStatblock -> doNothing()
@@ -53,6 +53,7 @@ sealed class StatblockLookup {
             validateCharacterTemplate(state, template, usedIds)
             update.validate(state)
         }
+
         UndefinedStatblockLookup -> doNothing()
         is UniqueStatblock -> statblock.validate(state)
         is UseStatblockOfTemplate -> validateCharacterTemplate(state, template, usedIds)

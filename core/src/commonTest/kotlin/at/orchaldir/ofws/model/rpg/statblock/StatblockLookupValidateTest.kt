@@ -1,18 +1,10 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
 import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
-import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_UNKNOWN
-import at.orchaldir.ofws.model.STATISTIC_ID_0
-import at.orchaldir.ofws.model.STATISTIC_ID_UNKNOWN
-import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.model.character.CharacterTemplate
-import at.orchaldir.ofws.model.rpg.statistic.AbsoluteStatisticLimit
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
-import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
 
@@ -20,11 +12,13 @@ class StatblockLookupValidateTest {
     private val statistic = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
     private val type = StatisticType(STATISTIC_TYPE_ID_0)
     private val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
-    private val state = ServerState(listOf(
-        Storage(statistic),
-        Storage(template),
-        Storage(type),
-    ))
+    private val state = ServerState(
+        listOf(
+            Storage(statistic),
+            Storage(template),
+            Storage(type),
+        )
+    )
 
     @Test
     fun `Modifying a known character template`() {

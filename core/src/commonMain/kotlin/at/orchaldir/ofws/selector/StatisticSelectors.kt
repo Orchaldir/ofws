@@ -1,7 +1,5 @@
 package at.orchaldir.ofws.selector
 
-import at.orchaldir.ofws.model.character.CharacterTemplate
-import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType

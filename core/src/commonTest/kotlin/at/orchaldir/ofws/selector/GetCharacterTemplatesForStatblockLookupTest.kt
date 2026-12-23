@@ -37,7 +37,8 @@ class GetCharacterTemplatesForStatblockLookupTest {
     @Test
     fun `Cannot lookup each other`() {
         val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
-        val template1 = CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
+        val template1 =
+            CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
         val state = ElementState(Storage(listOf(template0, template1)))
 
         assertEquals(
@@ -49,8 +50,10 @@ class GetCharacterTemplatesForStatblockLookupTest {
     @Test
     fun `Cannot form a circle`() {
         val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
-        val template1 = CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_2))
-        val template2 = CharacterTemplate(CHARACTER_TEMPLATE_ID_2, statblock = UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
+        val template1 =
+            CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_2))
+        val template2 =
+            CharacterTemplate(CHARACTER_TEMPLATE_ID_2, statblock = UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
         val state = ElementState(Storage(listOf(template0, template1, template2)))
 
         assertEquals(

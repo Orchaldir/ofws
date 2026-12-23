@@ -1,16 +1,12 @@
 package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.createStatistic
 import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
 import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
-import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test

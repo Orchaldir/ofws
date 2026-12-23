@@ -58,6 +58,7 @@ fun ShowStatblockLookup(
                 FieldElementDetailsLink(state, "Character Template", lookup.template)
                 ShowStatblock(state, base, lookup.update, result)
             }
+
             UndefinedStatblockLookup -> doNothing()
             is UniqueStatblock -> ShowStatblock(state, lookup.statblock)
             is UseStatblockOfTemplate -> FieldElementDetailsLink(state, "Character Template", lookup.template)
