@@ -3,10 +3,13 @@ package at.orchaldir.ofws.model.character
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.createStatistic
 import at.orchaldir.ofws.model.*
+import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
 import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
@@ -14,12 +17,10 @@ import kotlin.test.Test
 
 class CharacterTemplateValidateTest {
     private val attribute0 = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0)
-    private val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
     private val type0 = StatisticType(STATISTIC_TYPE_ID_0)
     private val state = ServerState(
         listOf(
             Storage(attribute0),
-            Storage(template0),
             Storage(type0),
         )
     )
@@ -46,9 +47,31 @@ class CharacterTemplateValidateTest {
     fun `Cannot lookup statblock from itself`() {
         val lookup = UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0)
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
+        val newState = state.update {
+            it.updateStorage(template)
+        }
 
         assertIllegalArgument("CharacterTemplates are based one each other: [test_0, test_0]") {
-            template.validate(state)
+            template.validate(newState)
         }
     }
+
+    @Test
+    fun `Cannot form a dependency circle`() {
+        val template0 = create(CHARACTER_TEMPLATE_ID_0, CHARACTER_TEMPLATE_ID_2)
+        val template1 = create(CHARACTER_TEMPLATE_ID_1, CHARACTER_TEMPLATE_ID_0)
+        val template2 = create(CHARACTER_TEMPLATE_ID_2, CHARACTER_TEMPLATE_ID_1)
+        val newState = state.update {
+            it.updateStorage(listOf(template0, template1, template2))
+        }
+
+        assertIllegalArgument("CharacterTemplates are based one each other: [test_0, test_2, test_1, test_0]") {
+            template0.validate(newState)
+        }
+    }
+
+    private fun create(id: CharacterTemplateId, modify: CharacterTemplateId) = CharacterTemplate(
+        id,
+        statblock = ModifyStatblockOfTemplate(modify),
+    )
 }
