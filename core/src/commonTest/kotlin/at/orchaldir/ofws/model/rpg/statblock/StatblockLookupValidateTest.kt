@@ -22,6 +22,19 @@ class StatblockLookupValidateTest {
     private val state = ServerState(listOf(Storage(template), Storage(statistic)))
 
     @Test
+    fun `Modifying an known character template`() {
+        valid(ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
+    }
+
+    @Test
+    fun `Modifying an unknown character template`() {
+        invalid(
+            ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_UNKNOWN),
+            "Requires unknown CharacterTemplate test_99!",
+        )
+    }
+
+    @Test
     fun `Using an known character template`() {
         valid(UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_0))
     }
