@@ -84,7 +84,14 @@ fun EditStatblockLookup(
         }
         mutableStateOf(value)
     }
-    var statblock by remember { mutableStateOf(Statblock()) }
+    var statblock by remember {
+        val value = when (lookup) {
+            is ModifyStatblockOfTemplate -> lookup.update
+            is UniqueStatblock -> lookup.statblock
+            else -> Statblock()
+        }
+        mutableStateOf(value)
+    }
     val update: () -> Unit = {
         val data = when (type) {
             StatblockLookupType.ModifyTemplate -> ModifyStatblockOfTemplate(

@@ -8,17 +8,27 @@
     "#type": "Unique",
     "statblock": {
      "statistics": {
-      "app_2": 1
+      "app_2": 1,
+      "app_8": 40,
+      "app_6": 10,
+      "app_3": -1,
+      "app_0": 7
      }
     }
    }
   },
   "app_1": {
    "id": "app_1",
-   "name": "Big Worlf",
+   "name": "Big Wolf",
    "statblock": {
     "#type": "Modify",
-    "template": "app_0"
+    "template": "app_0",
+    "update": {
+     "statistics": {
+      "app_2": 3,
+      "app_10": 7
+     }
+    }
    }
   }
  }
