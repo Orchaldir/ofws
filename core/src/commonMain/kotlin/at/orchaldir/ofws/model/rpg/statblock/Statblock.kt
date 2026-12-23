@@ -11,6 +11,16 @@ data class Statblock(
 ) {
     constructor(statistic: StatisticId, value: Int) : this(mapOf(statistic to value))
 
+    fun applyTo(statblock: Statblock): Statblock {
+        val newStatistics = statblock.statistics.toMutableMap()
+
+        statistics.forEach { (id, modifier) ->
+            newStatistics[id] = (newStatistics[id] ?: 0) + modifier
+        }
+
+        return Statblock(newStatistics)
+    }
+
     fun resolve(state: ElementState, statistic: StatisticId) = resolve(
         state,
         state.getStatisticStorage().getOrThrow(statistic),
