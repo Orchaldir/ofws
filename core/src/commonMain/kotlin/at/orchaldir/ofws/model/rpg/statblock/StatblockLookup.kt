@@ -40,7 +40,10 @@ sealed class StatblockLookup {
     }
 
     fun validate(state: ServerState) = when (this) {
-        is ModifyStatblockOfTemplate -> state.elements.getCharacterTemplateStorage().require(template)
+        is ModifyStatblockOfTemplate -> {
+            state.elements.getCharacterTemplateStorage().require(template)
+            update.validate(state)
+        }
         UndefinedStatblockLookup -> doNothing()
         is UniqueStatblock -> statblock.validate(state)
         is UseStatblockOfTemplate -> state.elements.getCharacterTemplateStorage().require(template)
