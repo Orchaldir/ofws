@@ -4,6 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_UNKNOWN
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.model.rpg.statblock.*
 import at.orchaldir.ofws.ui.utils.*
@@ -66,13 +67,10 @@ fun ShowStatblockLookup(
 fun EditStatblockLookup(
     state: GuiState,
     lookup: StatblockLookup,
-    unavailableTemplates: Set<CharacterTemplateId> = emptySet(),
+    availableTemplates: List<CharacterTemplate>,
     onChange: (StatblockLookup) -> Unit,
 ) {
     var type by remember { mutableStateOf(lookup.getType()) }
-    val availableTemplates = state.elements()
-        .getCharacterTemplateStorage()
-        .getAllExcept(unavailableTemplates)
     var template by remember {
         val value = when (lookup) {
             is ModifyStatblockOfTemplate -> lookup.template
