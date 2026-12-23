@@ -3,6 +3,7 @@ package at.orchaldir.ofws.model.rpg.statistic
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.utils.detectDependencyCircle
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -54,19 +55,9 @@ sealed class StatisticBasedValue {
         state: ServerState,
         id: StatisticId,
         usedIds: List<StatisticId>,
-    ) {
-        val next = state.elements.getStatisticStorage()
-            .getOrThrow(id)
-        val nextUsedIds = usedIds + id
-
-        require(id !in usedIds) {
-            val nextTexts = nextUsedIds.map { it.identifier() }
-
-            "Statistics are based one each other: $nextTexts"
+    ) = detectDependencyCircle<StatisticId, Statistic>(state, id, usedIds) { next, nextUsedIds ->
+            next.validate(state, nextUsedIds)
         }
-
-        next.validate(state, nextUsedIds)
-    }
 }
 
 private fun validateListOfValues(

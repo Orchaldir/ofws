@@ -39,7 +39,7 @@ sealed class StatblockLookup {
         is ModifyStatblockOfTemplate -> template == id
     }
 
-    fun validate(state: ServerState) = when (this) {
+    fun validate(state: ServerState, usedIds: List<CharacterTemplateId> = emptyList()) = when (this) {
         is ModifyStatblockOfTemplate -> {
             state.elements.getCharacterTemplateStorage().require(template)
             update.validate(state)
