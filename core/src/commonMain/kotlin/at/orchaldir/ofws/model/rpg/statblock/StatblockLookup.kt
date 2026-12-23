@@ -3,7 +3,6 @@ package at.orchaldir.ofws.model.rpg.statblock
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
-import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.utils.detectDependencyCircle
 import at.orchaldir.ofws.utils.doNothing
@@ -40,6 +39,13 @@ sealed class StatblockLookup {
         is UniqueStatblock ->false
         is UseStatblockOfTemplate -> template == id
         is ModifyStatblockOfTemplate -> template == id
+    }
+
+    fun processTemplates(process: (CharacterTemplateId) -> Unit)= when (this) {
+        is ModifyStatblockOfTemplate -> process(template)
+        UndefinedStatblockLookup -> doNothing()
+        is UniqueStatblock -> doNothing()
+        is UseStatblockOfTemplate -> process(template)
     }
 
     fun validate(state: ServerState, usedIds: List<CharacterTemplateId> = emptyList()) = when (this) {
