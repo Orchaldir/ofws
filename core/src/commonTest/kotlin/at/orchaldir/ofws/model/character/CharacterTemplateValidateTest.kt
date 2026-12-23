@@ -3,6 +3,7 @@ package at.orchaldir.ofws.model.character
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
+import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
@@ -21,7 +22,8 @@ class CharacterTemplateValidateTest {
     @Test
     fun `A valid template`() {
         val statblock = Statblock(mapOf(STATISTIC_ID_0 to 5))
-        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = statblock)
+        val lookup = UniqueStatblock(statblock)
+        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
 
         template.validate(state)
     }
@@ -29,7 +31,8 @@ class CharacterTemplateValidateTest {
     @Test
     fun `Validate an unknown statistic`() {
         val statblock = Statblock(mapOf(STATISTIC_ID_UNKNOWN to 5))
-        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = statblock)
+        val lookup = UniqueStatblock(statblock)
+        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
 
         assertIllegalArgument("Requires unknown Statistic test_99!") { template.validate(state) }
     }

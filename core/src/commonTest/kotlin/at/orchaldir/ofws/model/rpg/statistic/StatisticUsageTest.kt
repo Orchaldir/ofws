@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.STATISTIC_ID_1
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
+import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
 import at.orchaldir.ofws.utils.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -40,7 +41,8 @@ class StatisticUsageTest {
     @Test
     fun `A statistic used by a character template`() {
         val statblock = Statblock(mapOf(STATISTIC_ID_0 to 5))
-        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = statblock)
+        val lookup = UniqueStatblock(statblock)
+        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
         val state = ElementState(listOf(Storage(template), Storage(statistic)))
 
         assertUsage(state, statistic, template)

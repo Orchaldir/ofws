@@ -39,7 +39,12 @@ sealed class StatblockLookup {
         is ModifyStatblockOfTemplate -> template == id
     }
 
-    fun validate(state: ServerState) = doNothing()
+    fun validate(state: ServerState) = when (this) {
+        is ModifyStatblockOfTemplate -> doNothing()
+        UndefinedStatblockLookup -> doNothing()
+        is UniqueStatblock -> statblock.validate(state)
+        is UseStatblockOfTemplate -> doNothing()
+    }
 
 }
 
