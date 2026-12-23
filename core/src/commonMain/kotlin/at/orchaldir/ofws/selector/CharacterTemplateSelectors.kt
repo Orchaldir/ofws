@@ -22,13 +22,15 @@ fun ElementState.getCharacterTemplatesBasedOn(template: CharacterTemplateId) = g
 fun ElementState.getCharacterTemplatesForStatblockLookup(id: CharacterTemplateId) = getCharacterTemplateStorage()
     .getAll()
     .filter { template ->
-        getDependencies<CharacterTemplateId, CharacterTemplate>(this, template.id) { it, process ->
+        val dependencies = getDependencies<CharacterTemplateId, CharacterTemplate>(this, template.id) { it, process ->
             when (it.statblock) {
                 is ModifyStatblockOfTemplate -> process(it.statblock.template)
                 UndefinedStatblockLookup -> doNothing()
                 is UniqueStatblock -> doNothing()
                 is UseStatblockOfTemplate -> process(it.statblock.template)
             }
-        }.contains(id)
+        }
+
+        !dependencies.contains(id)
     }
 
