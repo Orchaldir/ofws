@@ -1,7 +1,9 @@
 package at.orchaldir.ofws.model.rpg.statblock
 
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -36,6 +38,8 @@ sealed class StatblockLookup {
         is UseStatblockOfTemplate -> template == id
         is ModifyStatblockOfTemplate -> template == id
     }
+
+    fun validate(state: ServerState) = doNothing()
 
 }
 

@@ -5,4 +5,4 @@ import at.orchaldir.ofws.utils.ElementState
 
 fun ElementState.getCharacterTemplateWith(statistic: StatisticId) = getCharacterTemplateStorage()
     .getAll()
-    .filter { it.statblock.statistics.containsKey(statistic) }
+    .filter { it.statblock.contains(statistic) }
