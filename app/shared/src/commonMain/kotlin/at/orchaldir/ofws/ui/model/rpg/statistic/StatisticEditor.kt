@@ -7,7 +7,7 @@ import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.ui.model.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementEditor
-import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.ui.utils.SelectElement
 
 @Composable
 fun StatisticEditor(
@@ -60,7 +60,7 @@ private fun StatisticEditor(
             )
         },
     ) {
-        SelectValue(types, type) {
+        SelectElement(types, type) {
             type = it
         }
         EditStatisticBasedValue(others, baseValue, "Base Value") {

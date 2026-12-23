@@ -221,7 +221,7 @@ fun EditStatisticBasedValue(
             }
 
             StatisticBasedValueType.Lookup -> {
-                SelectValue(
+                SelectElement(
                     statistics,
                     statisticId,
                 ) {
@@ -267,7 +267,7 @@ fun EditStatisticBasedValue(
                 }
             }
 
-            StatisticBasedValueType.Statistic -> SelectValue(
+            StatisticBasedValueType.Statistic -> SelectElement(
                 statistics,
                 statisticId,
             ) {

@@ -6,28 +6,28 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 enum class StatblockLookupType {
-    Unique,
-    UseTemplate,
     ModifyTemplate,
     Undefined,
+    Unique,
+    UseTemplate,
 }
 
 @Serializable
 sealed class StatblockLookup {
 
     fun getType() = when (this) {
+        is ModifyStatblockOfTemplate -> StatblockLookupType.ModifyTemplate
         UndefinedStatblockLookup -> StatblockLookupType.Undefined
         is UniqueStatblock -> StatblockLookupType.Unique
         is UseStatblockOfTemplate -> StatblockLookupType.UseTemplate
-        is ModifyStatblockOfTemplate -> StatblockLookupType.ModifyTemplate
     }
 
 
     fun contains(statistic: StatisticId) = when (this) {
+        is ModifyStatblockOfTemplate -> update.statistics.containsKey(statistic)
         UndefinedStatblockLookup -> false
         is UniqueStatblock -> statblock.statistics.containsKey(statistic)
         is UseStatblockOfTemplate -> false
-        is ModifyStatblockOfTemplate -> update.statistics.containsKey(statistic)
     }
 
     fun contains(id: CharacterTemplateId) = when (this) {
@@ -40,6 +40,17 @@ sealed class StatblockLookup {
 }
 
 @Serializable
+@SerialName("Modify")
+data class ModifyStatblockOfTemplate(
+    val template: CharacterTemplateId,
+    val update: Statblock,
+) : StatblockLookup()
+
+@Serializable
+@SerialName("Undefined")
+data object UndefinedStatblockLookup : StatblockLookup()
+
+@Serializable
 @SerialName("Unique")
 data class UniqueStatblock(
     val statblock: Statblock,
@@ -50,14 +61,3 @@ data class UniqueStatblock(
 data class UseStatblockOfTemplate(
     val template: CharacterTemplateId,
 ) : StatblockLookup()
-
-@Serializable
-@SerialName("Modify")
-data class ModifyStatblockOfTemplate(
-    val template: CharacterTemplateId,
-    val update: Statblock,
-) : StatblockLookup()
-
-@Serializable
-@SerialName("Undefined")
-data object UndefinedStatblockLookup : StatblockLookup()
