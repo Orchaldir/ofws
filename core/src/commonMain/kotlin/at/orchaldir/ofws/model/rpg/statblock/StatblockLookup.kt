@@ -43,7 +43,7 @@ sealed class StatblockLookup {
         is ModifyStatblockOfTemplate -> doNothing()
         UndefinedStatblockLookup -> doNothing()
         is UniqueStatblock -> statblock.validate(state)
-        is UseStatblockOfTemplate -> doNothing()
+        is UseStatblockOfTemplate -> state.elements.getCharacterTemplateStorage().require(template)
     }
 
 }
