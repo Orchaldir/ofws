@@ -10,6 +10,8 @@ const val MODEL_VERSION = 1
 const val TEST_ORIGIN = "test"
 
 val CHARACTER_TEMPLATE_ID_0 = CharacterTemplateId(TEST_ORIGIN, 0)
+val CHARACTER_TEMPLATE_ID_1 = CharacterTemplateId(TEST_ORIGIN, 1)
+val CHARACTER_TEMPLATE_ID_2 = CharacterTemplateId(TEST_ORIGIN, 2)
 val CHARACTER_TEMPLATE_ID_UNKNOWN = CharacterTemplateId(TEST_ORIGIN, 99)
 val STATISTIC_ID_0 = StatisticId(TEST_ORIGIN, 0)
 val STATISTIC_ID_1 = StatisticId(TEST_ORIGIN, 1)

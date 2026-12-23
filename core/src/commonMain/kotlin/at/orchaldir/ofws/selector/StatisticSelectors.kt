@@ -1,9 +1,11 @@
 package at.orchaldir.ofws.selector
 
+import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.utils.ElementState
+import at.orchaldir.ofws.utils.getDependencies
 
 fun ElementState.getStatisticsBasedOn(statistic: StatisticId) = getStatisticStorage()
     .getAll()
@@ -15,3 +17,13 @@ fun ElementState.getStatisticsOfType(type: StatisticTypeId) = getStatisticStorag
     .getAll()
     .filter { it.type == type }
 
+
+fun ElementState.getStatisticsForBase(id: StatisticId) = getStatisticStorage()
+    .getAll()
+    .filter { statistic ->
+        val dependencies = getDependencies<StatisticId, Statistic>(this, statistic.id) { it, process ->
+            it.base.processStatistics(process)
+        }
+
+        !dependencies.contains(id)
+    }

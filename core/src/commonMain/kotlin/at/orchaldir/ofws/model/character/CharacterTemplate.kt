@@ -1,8 +1,10 @@
 package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.model.ServerState
-import at.orchaldir.ofws.model.rpg.statblock.Statblock
+import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
+import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getCharacterTemplatesBasedOn
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
@@ -23,14 +25,19 @@ value class CharacterTemplateId(val identifier: String) : Id {
 data class CharacterTemplate(
     val id: CharacterTemplateId,
     val name: Name = Name.init(id),
-    val statblock: Statblock = Statblock(),
+    val statblock: StatblockLookup = UndefinedStatblockLookup,
 ) : Element<CharacterTemplateId> {
 
     override fun id() = id
     override fun name() = name
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
+        .addElements(state.getCharacterTemplatesBasedOn(id))
 
-    override fun validate(state: ServerState) = statblock.validate(state)
+    override fun validate(state: ServerState) = validate(state, listOf(id))
+
+    fun validate(state: ServerState, usedIds: List<CharacterTemplateId>) {
+        statblock.validate(state, usedIds)
+    }
 
 }

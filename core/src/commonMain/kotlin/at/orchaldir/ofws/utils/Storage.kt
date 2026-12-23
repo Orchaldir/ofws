@@ -104,6 +104,9 @@ data class Storage<ID : Id, ELEMENT : Element<ID>>(
     fun getAllExcept(id: ID?) = elements.values
         .filter { it.id() != id }
 
+    fun getAllExcept(ids: Set<ID>) = elements.values
+        .filter { !ids.contains(it.id()) }
+
     fun getAllExcept(element: ELEMENT) = getAllExcept(element.id())
 
     fun get(id: ID) = elements[id]

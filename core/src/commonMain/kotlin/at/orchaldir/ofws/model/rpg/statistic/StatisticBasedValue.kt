@@ -3,6 +3,7 @@ package at.orchaldir.ofws.model.rpg.statistic
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.utils.detectDependencyCircle
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -37,6 +38,19 @@ sealed class StatisticBasedValue {
         is SumOfValues -> values.any { it.isBasedOn(other) }
     }
 
+    fun processStatistics(process: (StatisticId) -> Unit): Unit = when (this) {
+        is DivisionOfValues -> {
+            dividend.processStatistics(process)
+            divisor.processStatistics(process)
+        }
+
+        is FixedNumber -> doNothing()
+        is NumberLookup -> process(statistic)
+        is ProductOfValues -> values.forEach { it.processStatistics(process) }
+        is StatisticLookup -> process(statistic)
+        is SumOfValues -> values.forEach { it.processStatistics(process) }
+    }
+
     fun validate(state: ServerState, usedIds: List<StatisticId>): Unit = when (this) {
         is DivisionOfValues -> {
             dividend.validate(state, usedIds)
@@ -54,17 +68,7 @@ sealed class StatisticBasedValue {
         state: ServerState,
         id: StatisticId,
         usedIds: List<StatisticId>,
-    ) {
-        val next = state.elements.getStatisticStorage()
-            .getOrThrow(id)
-        val nextUsedIds = usedIds + id
-
-        require(id !in usedIds) {
-            val nextTexts = nextUsedIds.map { it.identifier() }
-
-            "Statistics are based one each other: $nextTexts"
-        }
-
+    ) = detectDependencyCircle<StatisticId, Statistic>(state, id, usedIds) { next, nextUsedIds ->
         next.validate(state, nextUsedIds)
     }
 }
