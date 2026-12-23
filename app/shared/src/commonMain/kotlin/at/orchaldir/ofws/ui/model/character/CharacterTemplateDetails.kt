@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.ui.model.rpg.statblock.ShowStatblock
+import at.orchaldir.ofws.ui.model.rpg.statblock.ShowStatblockLookup
 import at.orchaldir.ofws.ui.utils.ElementDetails
 
 @Composable
@@ -24,6 +25,6 @@ fun CharacterTemplateDetails(
         template,
         onDelete = onDelete,
     ) {
-        //ShowStatblock(state, template.statblock)
+        ShowStatblockLookup(state, template.statblock)
     }
 }

@@ -5,18 +5,8 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_UNKNOWN
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplateId
-import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
-import at.orchaldir.ofws.model.rpg.statblock.Statblock
-import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
-import at.orchaldir.ofws.model.rpg.statblock.StatblockLookupType
-import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
-import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
-import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
-import at.orchaldir.ofws.ui.utils.EditDetails
-import at.orchaldir.ofws.ui.utils.ElementDetailsLink
-import at.orchaldir.ofws.ui.utils.SelectValue
-import at.orchaldir.ofws.ui.utils.SelectElement
-import at.orchaldir.ofws.ui.utils.SpacedRow
+import at.orchaldir.ofws.model.rpg.statblock.*
+import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.doNothing
 
 // display
@@ -32,6 +22,7 @@ fun DisplayStatblockLookup(
         UndefinedStatblockLookup -> if (showUndefined) {
             Text("Undefined")
         }
+
         is UniqueStatblock -> Text("Unique")
         is UseStatblockOfTemplate -> displayLink(state, "Use", lookup.template)
     }
@@ -46,6 +37,26 @@ private fun displayLink(
     SpacedRow {
         Text(text)
         ElementDetailsLink(state, id)
+    }
+}
+
+@Composable
+fun ShowStatblockLookup(
+    state: GuiState,
+    lookup: StatblockLookup,
+) {
+    ShowDetails("Statblock Lookup") {
+        Field("Type", lookup.getType())
+
+        when (lookup) {
+            is ModifyStatblockOfTemplate -> {
+                FieldElementDetailsLink(state, "Character Template", lookup.template)
+                ShowStatblock(state, lookup.update)
+            }
+            UndefinedStatblockLookup -> doNothing()
+            is UniqueStatblock -> ShowStatblock(state, lookup.statblock)
+            is UseStatblockOfTemplate -> FieldElementDetailsLink(state, "Character Template", lookup.template)
+        }
     }
 }
 
@@ -78,10 +89,12 @@ fun EditStatblockLookup(
                 template,
                 statblock,
             )
+
             StatblockLookupType.Undefined -> UndefinedStatblockLookup
             StatblockLookupType.Unique -> UniqueStatblock(
                 statblock
             )
+
             StatblockLookupType.UseTemplate -> UseStatblockOfTemplate(template)
         }
 
@@ -92,10 +105,11 @@ fun EditStatblockLookup(
         SelectValue(
             StatblockLookupType.entries,
             type,
-            { it -> when (it) {
-                StatblockLookupType.ModifyTemplate, StatblockLookupType.UseTemplate -> availableTemplates.isNotEmpty()
-                else -> true
-            }
+            {
+                when (it) {
+                    StatblockLookupType.ModifyTemplate, StatblockLookupType.UseTemplate -> availableTemplates.isNotEmpty()
+                    else -> true
+                }
             },
         ) {
             type = it
@@ -113,11 +127,13 @@ fun EditStatblockLookup(
                     update()
                 }
             }
+
             StatblockLookupType.Undefined -> doNothing()
             StatblockLookupType.Unique -> EditStatblock(state, statblock) {
                 statblock = it
                 update()
             }
+
             StatblockLookupType.UseTemplate -> SelectElement(state, template) {
                 template = it
                 update()
