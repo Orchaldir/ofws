@@ -5,6 +5,8 @@ import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
 import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getCharacterTemplatesUsing
+import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
@@ -32,6 +34,7 @@ data class CharacterTemplate(
     override fun name() = name
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
+        .addElements(state.getCharacterTemplatesUsing(id))
 
     override fun validate(state: ServerState) = statblock.validate(state)
 
