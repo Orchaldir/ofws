@@ -5,6 +5,7 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
+import at.orchaldir.ofws.selector.getStatisticsForBase
 import at.orchaldir.ofws.ui.model.utils.EditUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementEditor
 import at.orchaldir.ofws.ui.utils.SelectElement
@@ -40,7 +41,7 @@ private fun StatisticEditor(
     var limit by remember { mutableStateOf(statistic.limit) }
 
     LaunchedEffect(statistic.id) {
-        others = state.elements().getStatisticStorage().getAllExcept(statistic)
+        others = state.elements().getStatisticsForBase(statistic.id)
         types = state.elements().getStatisticTypeStorage().getList()
     }
 

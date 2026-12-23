@@ -1,6 +1,11 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
+import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
+import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
+import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.utils.detectDependencyCircle
@@ -36,6 +41,18 @@ sealed class StatisticBasedValue {
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
         is SumOfValues -> values.any { it.isBasedOn(other) }
+    }
+
+    fun processStatistics(process: (StatisticId) -> Unit): Unit = when (this) {
+        is DivisionOfValues -> {
+            dividend.processStatistics(process)
+            divisor.processStatistics(process)
+        }
+        is FixedNumber -> doNothing()
+        is NumberLookup -> process(statistic)
+        is ProductOfValues -> values.forEach { it.processStatistics(process) }
+        is StatisticLookup -> process(statistic)
+        is SumOfValues -> values.forEach { it.processStatistics(process) }
     }
 
     fun validate(state: ServerState, usedIds: List<StatisticId>): Unit = when (this) {
