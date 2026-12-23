@@ -52,7 +52,7 @@ sealed class StatblockLookup {
 @SerialName("Modify")
 data class ModifyStatblockOfTemplate(
     val template: CharacterTemplateId,
-    val update: Statblock,
+    val update: Statblock = Statblock(),
 ) : StatblockLookup()
 
 @Serializable
@@ -62,7 +62,7 @@ data object UndefinedStatblockLookup : StatblockLookup()
 @Serializable
 @SerialName("Unique")
 data class UniqueStatblock(
-    val statblock: Statblock,
+    val statblock: Statblock = Statblock(),
 ) : StatblockLookup()
 
 @Serializable
