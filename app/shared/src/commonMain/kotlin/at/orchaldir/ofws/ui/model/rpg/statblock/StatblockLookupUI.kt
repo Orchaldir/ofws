@@ -116,7 +116,7 @@ fun EditStatblockLookup(
 
         when (type) {
             StatblockLookupType.ModifyTemplate -> {
-                SelectElement(state, template) {
+                SelectElement(availableTemplates, template) {
                     template = it
                     update()
                 }

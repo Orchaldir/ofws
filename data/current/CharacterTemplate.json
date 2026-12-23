@@ -12,6 +12,14 @@
      }
     }
    }
+  },
+  "app_1": {
+   "id": "app_1",
+   "name": "Big Worlf",
+   "statblock": {
+    "#type": "Modify",
+    "template": "app_0"
+   }
   }
  }
 }
