@@ -25,7 +25,7 @@ import at.orchaldir.ofws.utils.doNothing
 fun DisplayStatblockLookup(
     state: GuiState,
     lookup: StatblockLookup,
-    showUndefined: Boolean = true,
+    showUndefined: Boolean = false,
 ) {
     when (lookup) {
         is ModifyStatblockOfTemplate -> displayLink(state, "Modify", lookup.template)

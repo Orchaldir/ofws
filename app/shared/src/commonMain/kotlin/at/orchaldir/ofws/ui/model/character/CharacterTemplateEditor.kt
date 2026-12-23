@@ -5,6 +5,7 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.ui.model.rpg.statblock.EditStatblock
+import at.orchaldir.ofws.ui.model.rpg.statblock.EditStatblockLookup
 import at.orchaldir.ofws.ui.utils.ElementEditor
 
 @Composable
@@ -43,7 +44,7 @@ private fun CharacterTemplateEditor(
             )
         },
     ) {
-        EditStatblock(state, statblock) {
+        EditStatblockLookup(state, statblock) {
             statblock = it
         }
     }

@@ -24,6 +24,6 @@ fun CharacterTemplateDetails(
         template,
         onDelete = onDelete,
     ) {
-        ShowStatblock(state, template.statblock)
+        //ShowStatblock(state, template.statblock)
     }
 }
