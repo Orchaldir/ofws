@@ -14,10 +14,12 @@ import at.orchaldir.ofws.utils.nameWithSpaces
 fun <ID : Id, ELEMENT : Element<ID>> SelectElement(
     guiState: GuiState,
     id: ID,
+    isEnabled: (ELEMENT) -> Boolean = { true },
     onValueChange: (ID) -> Unit,
 ) = SelectElement(
     guiState.elements().getStorage<ID, ELEMENT>(id).getAll().toList(),
     id,
+    isEnabled,
     onValueChange,
 )
 
@@ -25,11 +27,13 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectElement(
 fun <ID : Id, ELEMENT : Element<ID>> SelectElement(
     values: List<ELEMENT>,
     id: ID,
+    isEnabled: (ELEMENT) -> Boolean = { true },
     onValueChange: (ID) -> Unit,
 ) = SelectValue(
     values,
     values.indexOfFirst { it.id() == id },
     { it.name().text },
+    isEnabled,
 ) {
     onValueChange(it.id())
 }
@@ -38,11 +42,13 @@ fun <ID : Id, ELEMENT : Element<ID>> SelectElement(
 fun <T : Enum<T>> SelectValue(
     values: List<T>,
     current: T,
+    isEnabled: (T) -> Boolean = { true },
     onValueChange: (T) -> Unit,
 ) = SelectValue(
     values,
     current.ordinal,
     { it.nameWithSpaces() },
+    isEnabled,
     onValueChange,
 )
 
@@ -51,11 +57,13 @@ fun <T> SelectValue(
     values: List<T>,
     currentIndex: Int,
     getName: (T) -> String,
+    isEnabled: (T) -> Boolean = { true },
     onValueChange: (T) -> Unit,
 ) {
     SingleChoiceSegmentedButtonRow {
         values.forEachIndexed { index, value ->
             SegmentedButton(
+                enabled = isEnabled(value),
                 shape = SegmentedButtonDefaults.itemShape(
                     index = index,
                     count = values.size

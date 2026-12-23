@@ -3,7 +3,15 @@
  "elements": {
   "app_0": {
    "id": "app_0",
-   "name": "Wolf"
+   "name": "Wolf",
+   "statblock": {
+    "#type": "Unique",
+    "statblock": {
+     "statistics": {
+      "app_2": 1
+     }
+    }
+   }
   }
  }
 }

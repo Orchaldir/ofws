@@ -55,17 +55,18 @@ private fun displayLink(
 fun EditStatblockLookup(
     state: GuiState,
     lookup: StatblockLookup,
+    unavailableTemplates: Set<CharacterTemplateId> = emptySet(),
     onChange: (StatblockLookup) -> Unit,
 ) {
     var type by remember { mutableStateOf(lookup.getType()) }
+    val availableTemplates = state.elements()
+        .getCharacterTemplateStorage()
+        .getAllExcept(unavailableTemplates)
     var template by remember {
         val value = when (lookup) {
             is ModifyStatblockOfTemplate -> lookup.template
             is UseStatblockOfTemplate -> lookup.template
-            else -> state.elements()
-                .getCharacterTemplateStorage()
-                .getIds()
-                .firstOrNull()
+            else -> availableTemplates.firstOrNull()?.id
                 ?: CHARACTER_TEMPLATE_ID_UNKNOWN
         }
         mutableStateOf(value)
@@ -88,7 +89,15 @@ fun EditStatblockLookup(
     }
 
     EditDetails("Statblock Lookup") {
-        SelectValue(StatblockLookupType.entries, type) {
+        SelectValue(
+            StatblockLookupType.entries,
+            type,
+            { it -> when (it) {
+                StatblockLookupType.ModifyTemplate, StatblockLookupType.UseTemplate -> availableTemplates.isNotEmpty()
+                else -> true
+            }
+            },
+        ) {
             type = it
             update()
         }

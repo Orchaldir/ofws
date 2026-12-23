@@ -44,7 +44,7 @@ private fun CharacterTemplateEditor(
             )
         },
     ) {
-        EditStatblockLookup(state, statblock) {
+        EditStatblockLookup(state, statblock, setOf(template.id)) {
             statblock = it
         }
     }
