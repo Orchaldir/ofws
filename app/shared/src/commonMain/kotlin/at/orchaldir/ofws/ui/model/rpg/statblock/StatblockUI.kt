@@ -33,11 +33,9 @@ fun ShowStatblock(
     base: Statblock,
     update: Statblock,
     result: Statblock,
-) {
-    ShowDetails("Statblock") {
-        state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
-            ShowStatistics(state, base, update, result, statisticType)
-        }
+) = ShowDetails("Statblock") {
+    state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
+        ShowStatistics(state, base, update, result, statisticType)
     }
 }
 
@@ -66,8 +64,21 @@ fun EditStatblock(
     state: GuiState,
     statblock: Statblock,
     onChange: (Statblock) -> Unit,
+) = EditStatblock(
+    state,
+    Statblock(),
+    statblock,
+    onChange,
+)
+
+@Composable
+fun EditStatblock(
+    state: GuiState,
+    base: Statblock,
+    update: Statblock,
+    onChange: (Statblock) -> Unit,
 ) {
-    var statisticMap by remember { mutableStateOf(statblock.statistics) }
+    var statisticMap by remember { mutableStateOf(update.statistics) }
     val update: () -> Unit = {
         val newStatblock = Statblock(
             statisticMap.filter { it.value != 0 },
@@ -75,10 +86,18 @@ fun EditStatblock(
 
         onChange(newStatblock)
     }
+    val currentUpdate = Statblock(statisticMap)
 
     EditDetails("Statblock") {
         state.elements().getStatisticTypeStorage().getAll().forEach { statisticType ->
-            EditStatistics(state, Statblock(statisticMap), statisticType) { statistic, newValue ->
+
+            EditStatistics(
+                state,
+                base,
+                currentUpdate,
+                currentUpdate.applyTo(base),
+                statisticType,
+            ) { statistic, newValue ->
                 statisticMap += statistic to newValue
                 update()
             }
@@ -89,27 +108,29 @@ fun EditStatblock(
 @Composable
 private fun EditStatistics(
     state: GuiState,
-    statblock: Statblock,
+    base: Statblock,
+    update: Statblock,
+    result: Statblock,
     statisticType: StatisticType,
     onChange: (StatisticId, Int) -> Unit,
 ) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
         NameTableColumn(state, statisticType.name.text),
-        IntTableColumn("Base") { statblock.resolveBase(state.elements(), it) },
+        IntTableColumn("Base") { base.resolve(state.elements(), it) },
         GenericTableColumn("Modifier") { statistic ->
-            val base = statblock.resolveBase(state.elements(), statistic) ?: 0
+            val baseValue = base.resolve(state.elements(), statistic) ?: 0
             val limit = statistic.getLimit(statisticType)
-            val range = limit.getRelativeRange(base, 100)
+            val range = limit.getRelativeRange(baseValue, 100)
 
             SelectInt(
-                statblock.statistics[statistic.id] ?: 0,
+                update.statistics[statistic.id] ?: 0,
                 null,
                 range,
             ) { newValue ->
                 onChange(statistic.id, newValue)
             }
         },
-        IntTableColumn("Result") { statblock.resolve(state.elements(), it) },
+        IntTableColumn("Result") { result.resolve(state.elements(), it) },
     ),
 )

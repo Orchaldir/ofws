@@ -120,11 +120,13 @@ fun EditStatblockLookup(
 
         when (type) {
             StatblockLookupType.ModifyTemplate -> {
+                val base = state.elements().getStatblock(template)
+
                 SelectElement(availableTemplates, template) {
                     template = it
                     update()
                 }
-                EditStatblock(state, statblock) {
+                EditStatblock(state, base, statblock) {
                     statblock = it
                     update()
                 }
