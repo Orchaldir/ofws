@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.selector
 
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
+import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_1
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.utils.ElementState
 import at.orchaldir.ofws.utils.Storage
@@ -15,6 +16,15 @@ class GetCharacterTemplatesForStatblockLookupTest {
         val state = ElementState(Storage(template))
 
         assertEquals(emptyList(), state.getCharacterTemplatesForStatblockLookup(CHARACTER_TEMPLATE_ID_0))
+    }
+
+    @Test
+    fun `Can lookup another template`() {
+        val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
+        val template1 = CharacterTemplate(CHARACTER_TEMPLATE_ID_1)
+        val state = ElementState(Storage(listOf(template0, template1)))
+
+        assertEquals(listOf(template1), state.getCharacterTemplatesForStatblockLookup(CHARACTER_TEMPLATE_ID_0))
     }
 
 }
