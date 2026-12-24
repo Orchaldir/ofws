@@ -18,5 +18,13 @@ fun calculateModDiff(old: ModFile, new: ModFile): JsonObject {
     diff[VERSION_KEY] = JsonPrimitive(newVersion)
     diff[ELEMENTS_KEY] = JsonObject(changedElements)
 
+    new.getElements().forEach { (id, element) ->
+        require(element is JsonObject) {
+            "Element '$id' of new state is not a json object!"
+        }
+
+        changedElements[id] = element
+    }
+
     return JsonObject(diff)
 }

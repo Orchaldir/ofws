@@ -2,6 +2,7 @@ package at.orchaldir.ofws.utils.mod
 
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 const val VERSION_KEY = "version"
@@ -14,5 +15,6 @@ data class ModFile(
 ) {
 
     fun getVersion() = data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${modName}' has no version!")
+    fun getElements() = data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${modName}' has no elements!")
 
 }

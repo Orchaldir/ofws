@@ -28,6 +28,11 @@ class CalculateModDiffTest {
         fail(emptyMod, otherVersion, "Cannot calculate the difference of 2 mods with different version!")
     }
 
+    @Test
+    fun `The difference between an empty mod & a mod is the mod`() {
+        assert(emptyMod, modWith0, modWith0)
+    }
+
     fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
         assertEquals(diff, calculateModDiff(old, new))
     }
