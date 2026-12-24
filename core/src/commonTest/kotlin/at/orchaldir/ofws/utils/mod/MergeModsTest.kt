@@ -70,15 +70,6 @@ class MergeModsTest {
     }
 
     @Test
-    fun `File is not a json object`() {
-        val data = JsonPrimitive("test")
-
-        assertIllegalArgument("Mod 'A' is not a json object!") {
-            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
-        }
-    }
-
-    @Test
     fun `Missing version`() {
         val data = buildJsonObject {
             putJsonObject(ELEMENTS_KEY) {
