@@ -17,6 +17,17 @@ class CalculateElementDiffTest {
         assert(emptyElement, emptyElement, null)
     }
 
+    @Test
+    fun `Element is unchanged`() {
+        assert(element0, element0, null)
+        assert(element1, element1, null)
+    }
+
+    @Test
+    fun `Add a field`() {
+        assert(emptyElement, element0, diff0)
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
         assertEquals(diff, calculateElementDiff(old, new))
     }

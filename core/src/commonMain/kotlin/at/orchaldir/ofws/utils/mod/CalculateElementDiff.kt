@@ -4,10 +4,19 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlin.collections.set
 
 fun calculateElementDiff(old: JsonObject, new: JsonObject): JsonObject? {
     val changed = mutableMapOf<String, JsonElement>()
     val removed = mutableListOf<String>()
+
+    new.forEach { (id, field) ->
+        val oldElement = old[id]
+
+        if (oldElement == null) {
+            changed[id] = field
+        }
+    }
 
     if (changed.isEmpty() && removed.isEmpty()) {
         return null

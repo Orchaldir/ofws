@@ -14,6 +14,12 @@ const val KEY_0 = "a"
 const val KEY_1 = "b"
 const val TEST_VERSION = 1
 
+// diff
+
+val diff0 = buildJsonObject {
+    put(KEY_0, 42)
+}
+
 // elements
 
 val emptyElement = buildJsonObject {
@@ -68,6 +74,10 @@ val elementWithList1 = buildJsonObject {
         add("z")
     }
 }
+
+// diff
+
+
 
 // mods
 
