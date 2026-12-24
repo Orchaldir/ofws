@@ -24,8 +24,11 @@ fun calculateModDiff(old: ModFile, new: ModFile): JsonObject {
         require(element is JsonObject) {
             "Element '$id' of new state is not a json object!"
         }
+        val oldElement = oldElements[id]
 
-        changedElements[id] = element
+        if (oldElement == null) {
+            changedElements[id] = element
+        }
     }
 
     oldElements.keys.forEach { id ->

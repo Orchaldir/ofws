@@ -32,8 +32,8 @@ class CalculateModDiffTest {
     }
 
     @Test
-    fun `No changes`() {
-        //assert(modWith0, modWith0, emptyMod)
+    fun `Same element`() {
+        assert(modWith0, modWith0, emptyMod)
     }
 
     @Test
