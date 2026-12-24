@@ -11,7 +11,7 @@ data class ModFile(
     val data: JsonElement,
 )
 
-fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
+fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {
     val merged = mutableMapOf<String, JsonElement>()
     val mergedElements = mutableMapOf<String, JsonObject>()
 
@@ -20,7 +20,6 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
     mods.forEach {
         mergeMod(version, mergedElements, it)
     }
-
 
     merged[ELEMENTS_KEY] = JsonObject(mergedElements)
 
