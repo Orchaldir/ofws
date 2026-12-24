@@ -24,8 +24,13 @@ class CalculateElementDiffTest {
     }
 
     @Test
-    fun `Change a field`() {
+    fun `Change a primitive`() {
         assert(element0, elementWithOtherValue, changed0)
+    }
+
+    @Test
+    fun `Change a list`() {
+        assert(elementWithList0, elementWithList1, changedList)
     }
 
     @Test

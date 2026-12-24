@@ -25,6 +25,13 @@ val added1 = buildJsonObject {
 val changed0 = buildJsonObject {
     put(KEY_0, 200)
 }
+val changedList = buildJsonObject {
+    putJsonArray(KEY_0) {
+        add("x")
+        add("y")
+        add("z")
+    }
+}
 val removed0 = buildJsonObject {
     putJsonArray(FIELDS_REMOVED_KEY) {
         add(KEY_0)
