@@ -7,6 +7,7 @@ import kotlinx.serialization.json.jsonPrimitive
 
 const val VERSION_KEY = "version"
 const val ELEMENTS_KEY = "elements"
+const val ELEMENTS_REMOVED_KEY = "elementsRemoved"
 const val ID_KEY = "id"
 
 data class ModFile(
@@ -15,6 +16,6 @@ data class ModFile(
 ) {
 
     fun getVersion() = data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${modName}' has no version!")
-    fun getElements() = data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${modName}' has no elements!")
+    fun getElements() = data[ELEMENTS_KEY]?.jsonObject ?: JsonObject(emptyMap())
 
 }

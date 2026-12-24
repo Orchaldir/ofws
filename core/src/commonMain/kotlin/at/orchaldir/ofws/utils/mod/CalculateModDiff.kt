@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.utils.mod
 
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -7,6 +8,7 @@ import kotlinx.serialization.json.JsonPrimitive
 fun calculateModDiff(old: ModFile, new: ModFile): JsonObject {
     val diff = mutableMapOf<String, JsonElement>()
     val changedElements = mutableMapOf<String, JsonObject>()
+    val removedElements = mutableListOf<String>()
 
     val oldVersion = old.getVersion()
     val newVersion = new.getVersion()
@@ -15,15 +17,31 @@ fun calculateModDiff(old: ModFile, new: ModFile): JsonObject {
         "Cannot calculate the difference of 2 mods with different version!"
     }
 
-    diff[VERSION_KEY] = JsonPrimitive(newVersion)
-    diff[ELEMENTS_KEY] = JsonObject(changedElements)
+    val oldElements = old.getElements()
+    val newElements = new.getElements()
 
-    new.getElements().forEach { (id, element) ->
+    newElements.forEach { (id, element) ->
         require(element is JsonObject) {
             "Element '$id' of new state is not a json object!"
         }
 
         changedElements[id] = element
+    }
+
+    oldElements.keys.forEach { id ->
+        if (!newElements.containsKey(id)) {
+            removedElements.add(id)
+        }
+    }
+
+    diff[VERSION_KEY] = JsonPrimitive(newVersion)
+
+    if (changedElements.isNotEmpty()) {
+        diff[ELEMENTS_KEY] = JsonObject(changedElements)
+    }
+
+    if (removedElements.isNotEmpty()) {
+        diff[ELEMENTS_REMOVED_KEY] = JsonArray(removedElements.sorted().map { JsonPrimitive(it) })
     }
 
     return JsonObject(diff)

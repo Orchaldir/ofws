@@ -73,6 +73,9 @@ val elementWithList1 = buildJsonObject {
 
 val emptyMod = buildJsonObject {
     put(VERSION_KEY, TEST_VERSION)
+}
+val noElementsMod = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
     putJsonObject(ELEMENTS_KEY) {
     }
 }
@@ -93,5 +96,11 @@ val modWith01 = buildJsonObject {
     putJsonObject(ELEMENTS_KEY) {
         put(ID_0, element0)
         put(ID_1, element1)
+    }
+}
+val modRemoving0 = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonArray(ELEMENTS_REMOVED_KEY) {
+        add(ID_0)
     }
 }

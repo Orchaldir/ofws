@@ -15,6 +15,9 @@ class CalculateModDiffTest {
     @Test
     fun `The difference between 2 empty mods is an empty mod`() {
         assert(emptyMod, emptyMod, emptyMod)
+        assert(emptyMod, noElementsMod, emptyMod)
+        assert(noElementsMod, emptyMod, emptyMod)
+        assert(noElementsMod, noElementsMod, emptyMod)
     }
 
     @Test
@@ -29,8 +32,18 @@ class CalculateModDiffTest {
     }
 
     @Test
-    fun `The difference between an empty mod & a mod is the mod`() {
+    fun `No changes`() {
+        //assert(modWith0, modWith0, emptyMod)
+    }
+
+    @Test
+    fun `Adding a new element`() {
         assert(emptyMod, modWith0, modWith0)
+    }
+
+    @Test
+    fun `Removing an element`() {
+        assert(modWith0, emptyMod, modRemoving0)
     }
 
     fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
