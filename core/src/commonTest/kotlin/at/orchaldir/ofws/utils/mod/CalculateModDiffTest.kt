@@ -37,8 +37,13 @@ class CalculateModDiffTest {
     }
 
     @Test
-    fun `Adding a new element`() {
+    fun `Adding the first element`() {
         assert(emptyMod, modWith0, modWith0)
+    }
+
+    @Test
+    fun `Adding the another element`() {
+        assert(modWith0, modWith01, modWith1)
     }
 
     @Test
