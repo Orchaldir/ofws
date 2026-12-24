@@ -56,17 +56,17 @@ class CalculateModDiffTest {
         assert(modWith01, modWith1, modRemoving0)
     }
 
-    fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
+    private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
         assertEquals(diff, calculateModDiff(old, new))
     }
 
-    fun fail(old: JsonObject, new: JsonObject, message: String) {
+    private fun fail(old: JsonObject, new: JsonObject, message: String) {
         assertIllegalArgument(message) {
             calculateModDiff(old, new)
         }
     }
 
-    fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
+    private fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
         val oldFile = ModFile("old", old)
         val newFile = ModFile("new", new)
 
