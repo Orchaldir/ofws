@@ -35,6 +35,12 @@ class CalculateElementDiffTest {
         assert(element1, emptyElement, remove1)
     }
 
+    @Test
+    fun `Remove a field`() {
+        assert(elementWithBothKeys, element0, remove1)
+        assert(elementWithBothKeys, element1, remove0)
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
         assertEquals(diff, calculateElementDiff(old, new))
     }
