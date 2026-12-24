@@ -10,11 +10,22 @@ fun calculateElementDiff(old: JsonObject, new: JsonObject): JsonObject? {
     val changed = mutableMapOf<String, JsonElement>()
     val removed = mutableListOf<String>()
 
-    new.forEach { (id, field) ->
-        val oldElement = old[id]
+    new.forEach { (id, newField) ->
+        val oldField = old[id]
 
-        if (oldElement == null) {
-            changed[id] = field
+        changed[id] = when (oldField) {
+            is JsonArray -> newField as? JsonArray ?: error("")
+            is JsonObject -> newField as? JsonObject ?: error("")
+            is JsonPrimitive -> if (newField is JsonPrimitive) {
+                if (oldField.content != newField.content) {
+                    newField
+                } else {
+                    return@forEach
+                }
+            } else {
+                error("")
+            }
+            null -> newField
         }
     }
 

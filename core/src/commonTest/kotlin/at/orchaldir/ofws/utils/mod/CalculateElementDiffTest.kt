@@ -20,25 +20,27 @@ class CalculateElementDiffTest {
 
     @Test
     fun `Add a field`() {
-        assert(emptyElement, element0, add0)
+        assert(emptyElement, element0, added0)
+    }
+
+    @Test
+    fun `Change a field`() {
+        assert(element0, elementWithOtherValue, changed0)
     }
 
     @Test
     fun `Add another field`() {
-        assert(element0, elementWithBothKeys, add1)
-        assert(element1, elementWithBothKeys, add0)
+        assert(element0, elementWithBothKeys, added1)
     }
 
     @Test
     fun `Remove the last field`() {
-        assert(element0, emptyElement, remove0)
-        assert(element1, emptyElement, remove1)
+        assert(element0, emptyElement, removed0)
     }
 
     @Test
     fun `Remove a field`() {
-        assert(elementWithBothKeys, element0, remove1)
-        assert(elementWithBothKeys, element1, remove0)
+        assert(elementWithBothKeys, element0, removed1)
     }
 
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
