@@ -4,6 +4,7 @@ import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
 
 const val MOD_NAME_0 = "mod0"
 const val ELEMENT_NAME_0 = "e_0"
@@ -11,6 +12,9 @@ const val ID_0 = "i_0"
 const val ID_1 = "i_1"
 const val KEY_0 = "a"
 const val KEY_1 = "b"
+const val TEST_VERSION = 1
+
+// elements
 
 val emptyElement = buildJsonObject {
     put(ID_KEY, ID_0)
@@ -62,5 +66,32 @@ val elementWithList1 = buildJsonObject {
         add("x")
         add("y")
         add("z")
+    }
+}
+
+// mods
+
+val emptyMod = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonObject(ELEMENTS_KEY) {
+    }
+}
+val modWith0 = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonObject(ELEMENTS_KEY) {
+        put(ID_0, element0)
+    }
+}
+val modWith1 = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonObject(ELEMENTS_KEY) {
+        put(ID_1, element1)
+    }
+}
+val modWith01 = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonObject(ELEMENTS_KEY) {
+        put(ID_0, element0)
+        put(ID_1, element1)
     }
 }

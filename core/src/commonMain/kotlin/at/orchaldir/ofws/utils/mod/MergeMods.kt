@@ -2,10 +2,6 @@ package at.orchaldir.ofws.utils.mod
 
 import kotlinx.serialization.json.*
 
-data class ModFile(
-    val modName: String,
-    val data: JsonElement,
-)
 
 fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {
     val merged = mutableMapOf<String, JsonElement>()
