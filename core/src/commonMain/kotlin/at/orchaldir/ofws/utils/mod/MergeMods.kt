@@ -19,7 +19,7 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {
 }
 
 private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonObject>, mod: ModFile) {
-    val modVersion = mod.data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${mod.modName}' has no version!")
+    val modVersion = mod.getVersion()
 
     require(version == modVersion) {
         "Mod '${mod.modName}' has wrong version '$modVersion'!"
