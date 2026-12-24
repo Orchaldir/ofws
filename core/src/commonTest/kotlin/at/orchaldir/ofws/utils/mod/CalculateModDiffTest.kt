@@ -47,8 +47,13 @@ class CalculateModDiffTest {
     }
 
     @Test
-    fun `Removing an element`() {
+    fun `Removing the last element`() {
         assert(modWith0, emptyMod, modRemoving0)
+    }
+
+    @Test
+    fun `Removing an element`() {
+        assert(modWith01, modWith1, modRemoving0)
     }
 
     fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
