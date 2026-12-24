@@ -28,6 +28,12 @@ class CalculateElementDiffTest {
         assert(emptyElement, element0, diff0)
     }
 
+    @Test
+    fun `Add another field`() {
+        assert(element0, elementWithBothKeys, diff1)
+        assert(element1, elementWithBothKeys, diff0)
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
         assertEquals(diff, calculateElementDiff(old, new))
     }

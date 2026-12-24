@@ -19,6 +19,9 @@ const val TEST_VERSION = 1
 val diff0 = buildJsonObject {
     put(KEY_0, 42)
 }
+val diff1 = buildJsonObject {
+    put(KEY_1, 100)
+}
 
 // elements
 
