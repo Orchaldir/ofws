@@ -13,7 +13,9 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {
         mergeMod(version, mergedElements, it)
     }
 
-    merged[ELEMENTS_KEY] = JsonObject(mergedElements)
+    if (mergedElements.isNotEmpty()) {
+        merged[ELEMENTS_KEY] = JsonObject(mergedElements)
+    }
 
     return JsonObject(merged)
 }
