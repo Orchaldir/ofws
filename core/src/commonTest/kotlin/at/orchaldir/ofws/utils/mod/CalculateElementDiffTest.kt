@@ -1,11 +1,6 @@
 package at.orchaldir.ofws.utils.mod
 
-import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.assertIllegalState
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonObject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -25,13 +20,19 @@ class CalculateElementDiffTest {
 
     @Test
     fun `Add a field`() {
-        assert(emptyElement, element0, diff0)
+        assert(emptyElement, element0, add0)
     }
 
     @Test
     fun `Add another field`() {
-        assert(element0, elementWithBothKeys, diff1)
-        assert(element1, elementWithBothKeys, diff0)
+        assert(element0, elementWithBothKeys, add1)
+        assert(element1, elementWithBothKeys, add0)
+    }
+
+    @Test
+    fun `Remove the last field`() {
+        assert(element0, emptyElement, remove0)
+        assert(element1, emptyElement, remove1)
     }
 
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {

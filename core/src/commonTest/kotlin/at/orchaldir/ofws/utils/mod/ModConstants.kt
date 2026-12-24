@@ -16,11 +16,21 @@ const val TEST_VERSION = 1
 
 // diff
 
-val diff0 = buildJsonObject {
+val add0 = buildJsonObject {
     put(KEY_0, 42)
 }
-val diff1 = buildJsonObject {
+val add1 = buildJsonObject {
     put(KEY_1, 100)
+}
+val remove0 = buildJsonObject {
+    putJsonArray(FIELDS_REMOVED_KEY) {
+        add(KEY_0)
+    }
+}
+val remove1 = buildJsonObject {
+    putJsonArray(FIELDS_REMOVED_KEY) {
+        add(KEY_1)
+    }
 }
 
 // elements

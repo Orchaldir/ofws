@@ -18,6 +18,12 @@ fun calculateElementDiff(old: JsonObject, new: JsonObject): JsonObject? {
         }
     }
 
+    old.keys.forEach { id ->
+        if (!new.containsKey(id)) {
+            removed.add(id)
+        }
+    }
+
     if (changed.isEmpty() && removed.isEmpty()) {
         return null
     }
