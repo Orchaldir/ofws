@@ -6,17 +6,23 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlin.collections.set
 
-fun calculateElementDiff(old: JsonObject, new: JsonObject): JsonObject? {
+fun calculateElementDiff(
+    element: String,
+    old: JsonObject,
+    new: JsonObject,
+    path: String = "",
+): JsonObject? {
     val changed = mutableMapOf<String, JsonElement>()
     val removed = mutableListOf<String>()
 
-    new.forEach { (id, newField) ->
-        val oldField = old[id]
+    new.forEach { (key, newField) ->
+        val oldField = old[key]
 
-        changed[id] = when (oldField) {
-            is JsonArray -> newField as? JsonArray ?: error("")
+        changed[key] = when (oldField) {
+            is JsonArray -> newField as? JsonArray ?: error("Field '$key' of element '$element' must stay an list!")
             is JsonObject -> if (newField is JsonObject) {
-                calculateElementDiff(oldField, newField) ?: return@forEach
+                calculateElementDiff(element, oldField, newField, "$path$key.")
+                    ?: return@forEach
             } else {
                 error("")
             }

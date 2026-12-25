@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.utils.mod
 
+import at.orchaldir.ofws.assertIllegalState
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
@@ -81,8 +82,24 @@ class CalculateElementDiffTest {
         assert(recursiveBothKeys, recursiveOtherKey, recursiveRemoved0)
     }
 
+    @Test
+    fun `Cannot overwrite a list with something else`() {
+        val invalid = buildJsonObject {
+            put(ID_KEY, ID_0)
+            put(KEY_0, "Not a list")
+        }
+
+        fail(elementWithList0, invalid, "Field 'a' of element 'i_0' must stay an list!")
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
-        assertEquals(diff, calculateElementDiff(old, new))
+        assertEquals(diff, calculateElementDiff(ID_0, old, new))
+    }
+
+    private fun fail(old: JsonObject, new: JsonObject, message: String) {
+        assertIllegalState(message) {
+            calculateElementDiff(ID_0, old, new)
+        }
     }
 
 }

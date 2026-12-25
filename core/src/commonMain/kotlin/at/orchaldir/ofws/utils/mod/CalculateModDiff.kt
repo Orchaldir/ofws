@@ -33,7 +33,7 @@ fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
             require(oldElement is JsonObject) {
                 "Element '$id' of the old state is not a json object!"
             }
-            calculateElementDiff(oldElement, element) ?: return@forEach
+            calculateElementDiff(id, oldElement, element) ?: return@forEach
         }
     }
 
