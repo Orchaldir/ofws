@@ -89,7 +89,17 @@ class CalculateElementDiffTest {
             put(KEY_0, "Not a list")
         }
 
-        fail(elementWithList0, invalid, "Field 'a' of element 'i_0' must stay an list!")
+        fail(elementWithList0, invalid, "Field 'a' of element 'i_0' must stay a list!")
+    }
+
+    @Test
+    fun `Cannot overwrite a object with something else`() {
+        val invalid = buildJsonObject {
+            put(ID_KEY, ID_0)
+            put(KEY_0, "Not an object")
+        }
+
+        fail(recursive, invalid, "Field 'a' of element 'i_0' must stay an object!")
     }
 
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
