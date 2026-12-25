@@ -93,13 +93,23 @@ class CalculateElementDiffTest {
     }
 
     @Test
-    fun `Cannot overwrite a object with something else`() {
+    fun `Cannot overwrite an object with something else`() {
         val invalid = buildJsonObject {
             put(ID_KEY, ID_0)
             put(KEY_0, "Not an object")
         }
 
         fail(recursive, invalid, "Field 'a' of element 'i_0' must stay an object!")
+    }
+
+    @Test
+    fun `Cannot overwrite a primitive with something else`() {
+        val invalid = buildJsonObject {
+            put(ID_KEY, ID_0)
+            put(KEY_0, recursive)
+        }
+
+        fail(recursive, invalid, "Field 'a.a' of element 'i_0' must stay a primitive!")
     }
 
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {

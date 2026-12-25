@@ -20,12 +20,12 @@ fun calculateElementDiff(
 
         changed[key] = when (oldField) {
             is JsonArray -> newField as? JsonArray
-                ?: error("Field '$key' of element '$element' must stay a list!")
+                ?: error("Field '$path$key' of element '$element' must stay a list!")
             is JsonObject -> if (newField is JsonObject) {
                 calculateElementDiff(element, oldField, newField, "$path$key.")
                     ?: return@forEach
             } else {
-                error("Field '$key' of element '$element' must stay an object!")
+                error("Field '$path$key' of element '$element' must stay an object!")
             }
             is JsonPrimitive -> if (newField is JsonPrimitive) {
                 if (oldField.content != newField.content) {
@@ -34,7 +34,7 @@ fun calculateElementDiff(
                     return@forEach
                 }
             } else {
-                error("")
+                error("Field '$path$key' of element '$element' must stay a primitive!")
             }
             null -> newField
         }
