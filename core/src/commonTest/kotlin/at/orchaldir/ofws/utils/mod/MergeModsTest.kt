@@ -43,27 +43,15 @@ class MergeModsTest {
 
     @Test
     fun `Merge 2 mods with different versions of the same element`() {
-        val mod0 = buildJsonObject {
-            put(VERSION_KEY, TEST_VERSION)
-            putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, element0)
-            }
-        }
-        val mod1 = buildJsonObject {
-            put(VERSION_KEY, TEST_VERSION)
-            putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, elementWithOtherKey)
-            }
-        }
         val result = buildJsonObject {
             put(VERSION_KEY, TEST_VERSION)
             putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, elementWithBothKeys)
+                put(ID_0, elementWithOtherValue)
             }
         }
         val mods = listOf(
-            ModFile("A", mod0),
-            ModFile("B", mod1),
+            ModFile("A", modWith0),
+            ModFile("B", modWithAlternate0),
         )
 
         assertEquals(result, mergeMods(TEST_VERSION, mods))

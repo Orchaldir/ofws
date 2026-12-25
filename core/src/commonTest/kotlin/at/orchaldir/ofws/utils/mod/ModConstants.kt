@@ -126,6 +126,12 @@ val modWith0 = buildJsonObject {
         put(ID_0, element0)
     }
 }
+val modWithAlternate0 = buildJsonObject {
+    put(VERSION_KEY, TEST_VERSION)
+    putJsonObject(ELEMENTS_KEY) {
+        put(ID_0, elementWithOtherValue)
+    }
+}
 val modWith1 = buildJsonObject {
     put(VERSION_KEY, TEST_VERSION)
     putJsonObject(ELEMENTS_KEY) {

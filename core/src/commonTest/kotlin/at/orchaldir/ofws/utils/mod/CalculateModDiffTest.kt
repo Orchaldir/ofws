@@ -56,6 +56,18 @@ class CalculateModDiffTest {
         assert(modWith01, modWith1, modRemoving0)
     }
 
+    @Test
+    fun `Changing an element`() {
+        val diff = buildJsonObject {
+            put(VERSION_KEY, TEST_VERSION)
+            putJsonObject(ELEMENTS_KEY) {
+                put(ID_0, changed0)
+            }
+        }
+
+        assert(modWith0, modWithAlternate0, diff)
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
         assertEquals(diff, calculateModDiff(old, new))
     }
