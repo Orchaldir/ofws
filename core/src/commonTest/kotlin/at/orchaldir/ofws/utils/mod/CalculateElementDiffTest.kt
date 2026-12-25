@@ -69,6 +69,12 @@ class CalculateElementDiffTest {
         assert(elementWithBothKeys, element0, removed1)
     }
 
+    @Test
+    fun `Add another field to a sub object`() {
+        assert(recursive, recursiveBothKeys, recursiveAdded1)
+        assert(recursiveOtherKey, recursiveBothKeys, recursiveAdded0)
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject?) {
         assertEquals(diff, calculateElementDiff(old, new))
     }

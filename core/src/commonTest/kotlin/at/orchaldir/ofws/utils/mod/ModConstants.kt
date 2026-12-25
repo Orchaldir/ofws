@@ -42,6 +42,12 @@ val removed1 = buildJsonObject {
         add(KEY_1)
     }
 }
+val recursiveAdded0 = buildJsonObject {
+    put(KEY_0, added0)
+}
+val recursiveAdded1 = buildJsonObject {
+    put(KEY_0, added1)
+}
 
 // elements
 
@@ -97,10 +103,6 @@ val elementWithList1 = buildJsonObject {
         add("z")
     }
 }
-
-// diff
-
-
 
 // mods
 

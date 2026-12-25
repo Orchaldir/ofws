@@ -15,7 +15,11 @@ fun calculateElementDiff(old: JsonObject, new: JsonObject): JsonObject? {
 
         changed[id] = when (oldField) {
             is JsonArray -> newField as? JsonArray ?: error("")
-            is JsonObject -> newField as? JsonObject ?: error("")
+            is JsonObject -> if (newField is JsonObject) {
+                calculateElementDiff(oldField, newField) ?: return@forEach
+            } else {
+                error("")
+            }
             is JsonPrimitive -> if (newField is JsonPrimitive) {
                 if (oldField.content != newField.content) {
                     newField
