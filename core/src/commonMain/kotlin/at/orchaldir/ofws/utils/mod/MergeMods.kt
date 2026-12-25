@@ -1,17 +1,12 @@
 package at.orchaldir.ofws.utils.mod
 
-import kotlinx.serialization.json.*
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
 
-const val VERSION_KEY = "version"
-const val ELEMENTS_KEY = "elements"
-const val ID_KEY = "id"
 
-data class ModFile(
-    val modName: String,
-    val data: JsonElement,
-)
-
-fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
+fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {
     val merged = mutableMapOf<String, JsonElement>()
     val mergedElements = mutableMapOf<String, JsonObject>()
 
@@ -21,24 +16,21 @@ fun mergeMods(version: Int, mods: List<ModFile>): JsonElement {
         mergeMod(version, mergedElements, it)
     }
 
-
-    merged[ELEMENTS_KEY] = JsonObject(mergedElements)
+    if (mergedElements.isNotEmpty()) {
+        merged[ELEMENTS_KEY] = JsonObject(mergedElements)
+    }
 
     return JsonObject(merged)
 }
 
 private fun mergeMod(version: Int, mergedElements: MutableMap<String, JsonObject>, mod: ModFile) {
-    require(mod.data is JsonObject) {
-        "Mod '${mod.modName}' is not a json object!"
-    }
-
-    val modVersion = mod.data[VERSION_KEY]?.jsonPrimitive?.int ?: error("Mod '${mod.modName}' has no version!")
+    val modVersion = mod.getVersion()
 
     require(version == modVersion) {
         "Mod '${mod.modName}' has wrong version '$modVersion'!"
     }
 
-    val elements = mod.data[ELEMENTS_KEY]?.jsonObject ?: error("Mod '${mod.modName}' has no elements!")
+    val elements = mod.getElements()
 
     elements.forEach { (id, element) ->
         require(element is JsonObject) {

@@ -2,7 +2,6 @@ package at.orchaldir.ofws.utils.mod
 
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.assertIllegalState
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
@@ -12,49 +11,23 @@ import kotlin.test.assertEquals
 
 class MergeModsTest {
 
-    private val testVersion = 1
-    private val emptyMod = buildJsonObject {
-        put(VERSION_KEY, testVersion)
-        putJsonObject(ELEMENTS_KEY) {
-        }
-    }
-    private val modWith0 = buildJsonObject {
-        put(VERSION_KEY, testVersion)
-        putJsonObject(ELEMENTS_KEY) {
-            put(ID_0, element0)
-        }
-    }
-    private val modWith1 = buildJsonObject {
-        put(VERSION_KEY, testVersion)
-        putJsonObject(ELEMENTS_KEY) {
-            put(ID_1, element1)
-        }
-    }
-    private val modWith01 = buildJsonObject {
-        put(VERSION_KEY, testVersion)
-        putJsonObject(ELEMENTS_KEY) {
-            put(ID_0, element0)
-            put(ID_1, element1)
-        }
-    }
-
     @Test
     fun `Merge no mods`() {
-        assertEquals(emptyMod, mergeMods(testVersion, emptyList()))
+        assertEquals(emptyMod, mergeMods(TEST_VERSION, emptyList()))
     }
 
     @Test
     fun `Merge empty mod`() {
         val mods = listOf(ModFile("A", emptyMod))
 
-        assertEquals(emptyMod, mergeMods(testVersion, mods))
+        assertEquals(emptyMod, mergeMods(TEST_VERSION, mods))
     }
 
     @Test
     fun `Merge a mod with 1 element`() {
         val mods = listOf(ModFile("A", modWith0))
 
-        assertEquals(modWith0, mergeMods(testVersion, mods))
+        assertEquals(modWith0, mergeMods(TEST_VERSION, mods))
     }
 
     @Test
@@ -64,44 +37,23 @@ class MergeModsTest {
             ModFile("B", modWith1),
         )
 
-        assertEquals(modWith01, mergeMods(testVersion, mods))
+        assertEquals(modWith01, mergeMods(TEST_VERSION, mods))
     }
 
     @Test
     fun `Merge 2 mods with different versions of the same element`() {
-        val mod0 = buildJsonObject {
-            put(VERSION_KEY, testVersion)
-            putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, element0)
-            }
-        }
-        val mod1 = buildJsonObject {
-            put(VERSION_KEY, testVersion)
-            putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, elementWithOtherKey)
-            }
-        }
         val result = buildJsonObject {
-            put(VERSION_KEY, testVersion)
+            put(VERSION_KEY, TEST_VERSION)
             putJsonObject(ELEMENTS_KEY) {
-                put(ID_0, elementWithBothKeys)
+                put(ID_0, elementWithOtherValue)
             }
         }
         val mods = listOf(
-            ModFile("A", mod0),
-            ModFile("B", mod1),
+            ModFile("A", modWith0),
+            ModFile("B", modWithAlternate0),
         )
 
-        assertEquals(result, mergeMods(testVersion, mods))
-    }
-
-    @Test
-    fun `File is not a json object`() {
-        val data = JsonPrimitive("test")
-
-        assertIllegalArgument("Mod 'A' is not a json object!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
-        }
+        assertEquals(result, mergeMods(TEST_VERSION, mods))
     }
 
     @Test
@@ -112,7 +64,7 @@ class MergeModsTest {
         }
 
         assertIllegalState("Mod 'A' has no version!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
 
@@ -125,39 +77,42 @@ class MergeModsTest {
         }
 
         assertIllegalArgument("Mod 'A' has wrong version '42'!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
 
     @Test
-    fun `Missing elements`() {
-        val data = buildJsonObject {
-            put(VERSION_KEY, testVersion)
-        }
+    fun `No elements`() {
+        val mods = listOf(ModFile("A", noElementsMod))
 
-        assertIllegalState("Mod 'A' has no elements!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
-        }
+        assertEquals(emptyMod, mergeMods(TEST_VERSION, mods))
+    }
+
+    @Test
+    fun `Missing elements`() {
+        val mods = listOf(ModFile("A", emptyMod))
+
+        assertEquals(emptyMod, mergeMods(TEST_VERSION, mods))
     }
 
     @Test
     fun `Element is not a json object`() {
         val data = buildJsonObject {
-            put(VERSION_KEY, testVersion)
+            put(VERSION_KEY, TEST_VERSION)
             putJsonObject(ELEMENTS_KEY) {
                 put(ID_0, 42)
             }
         }
 
         assertIllegalArgument("Element 'i_0' of mod 'A' is not a json object!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
 
     @Test
     fun `Element has no id`() {
         val data = buildJsonObject {
-            put(VERSION_KEY, testVersion)
+            put(VERSION_KEY, TEST_VERSION)
             putJsonObject(ELEMENTS_KEY) {
                 putJsonObject(ID_0) {
                     put("a", 42)
@@ -166,14 +121,14 @@ class MergeModsTest {
         }
 
         assertIllegalState("Element 'i_0' of mod 'A' has no id!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
 
     @Test
     fun `Element has wrong id`() {
         val data = buildJsonObject {
-            put(VERSION_KEY, testVersion)
+            put(VERSION_KEY, TEST_VERSION)
             putJsonObject(ELEMENTS_KEY) {
                 putJsonObject(ID_0) {
                     put(ID_KEY, "test")
@@ -182,7 +137,7 @@ class MergeModsTest {
         }
 
         assertIllegalArgument("Element 'i_0' of mod 'A' has wrong id 'test'!") {
-            mergeMods(testVersion, listOf(ModFile("A", data)))
+            mergeMods(TEST_VERSION, listOf(ModFile("A", data)))
         }
     }
 }
