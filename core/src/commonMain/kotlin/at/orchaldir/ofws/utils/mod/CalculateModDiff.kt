@@ -5,20 +5,20 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-fun calculateModDiff(old: ModFile, new: ModFile): JsonObject {
+fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
     val diff = mutableMapOf<String, JsonElement>()
     val changedElements = mutableMapOf<String, JsonObject>()
     val removedElements = mutableListOf<String>()
 
-    val oldVersion = old.getVersion()
-    val newVersion = new.getVersion()
+    val oldVersion = getVersion1(old, "Old state")
+    val newVersion = getVersion1(new, "New state")
 
     require(oldVersion == newVersion) {
-        "Cannot calculate the difference of 2 mods with different version!"
+        "Cannot calculate the difference with different versions!"
     }
 
-    val oldElements = old.getElements()
-    val newElements = new.getElements()
+    val oldElements = getElements1(old)
+    val newElements = getElements1(new)
 
     newElements.forEach { (id, element) ->
         require(element is JsonObject) {

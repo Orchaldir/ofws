@@ -21,17 +21,6 @@ class CalculateModDiffTest {
     }
 
     @Test
-    fun `Cannot calculate the difference of 2 mods with different version!`() {
-        val otherVersion = buildJsonObject {
-            put(VERSION_KEY, 99)
-            putJsonObject(ELEMENTS_KEY) {
-            }
-        }
-
-        fail(emptyMod, otherVersion, "Cannot calculate the difference of 2 mods with different version!")
-    }
-
-    @Test
     fun `Same element`() {
         assert(modWith0, modWith0, emptyMod)
     }
@@ -68,6 +57,17 @@ class CalculateModDiffTest {
         assert(modWith0, modWithAlternate0, diff)
     }
 
+    @Test
+    fun `Cannot calculate the difference of 2 mods with different version!`() {
+        val otherVersion = buildJsonObject {
+            put(VERSION_KEY, 99)
+            putJsonObject(ELEMENTS_KEY) {
+            }
+        }
+
+        fail(emptyMod, otherVersion, "Cannot calculate the difference with different versions!")
+    }
+
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {
         assertEquals(diff, calculateModDiff(old, new))
     }
@@ -76,13 +76,6 @@ class CalculateModDiffTest {
         assertIllegalArgument(message) {
             calculateModDiff(old, new)
         }
-    }
-
-    private fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
-        val oldFile = ModFile("old", old)
-        val newFile = ModFile("new", new)
-
-        return calculateModDiff(oldFile, newFile)
     }
 
 }
