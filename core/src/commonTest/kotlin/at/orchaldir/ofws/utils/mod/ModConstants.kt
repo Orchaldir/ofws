@@ -48,6 +48,12 @@ val recursiveAdded0 = buildJsonObject {
 val recursiveAdded1 = buildJsonObject {
     put(KEY_0, added1)
 }
+val recursiveRemoved0 = buildJsonObject {
+    put(KEY_0, removed0)
+}
+val recursiveRemoved1 = buildJsonObject {
+    put(KEY_0, removed1)
+}
 
 // elements
 
