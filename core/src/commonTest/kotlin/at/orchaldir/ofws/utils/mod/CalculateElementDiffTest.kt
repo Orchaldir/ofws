@@ -1,6 +1,10 @@
 package at.orchaldir.ofws.utils.mod
 
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.add
+import kotlinx.serialization.json.buildJsonArray
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -31,6 +35,23 @@ class CalculateElementDiffTest {
     @Test
     fun `Change a list`() {
         assert(elementWithList0, elementWithList1, changedList)
+    }
+
+    @Test
+    fun `Partly change a list`() {
+        val list = buildJsonArray {
+            add("a")
+            add("b")
+        }
+        val new = buildJsonObject {
+            put(ID_KEY, ID_0)
+            put(KEY_0, list)
+        }
+        val diff = buildJsonObject {
+            put(KEY_0, list)
+        }
+
+        assert(elementWithList0, new, diff)
     }
 
     @Test
