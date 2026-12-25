@@ -15,31 +15,8 @@ fun calculateElementDiff(
     val removed = mutableListOf<String>()
 
     new.forEach { (key, newField) ->
-        val oldField = old[key]
-
-        changed[key] = when (oldField) {
-            is JsonArray -> newField as? JsonArray
-                ?: error("Field '$path$key' of element '$element' must stay a list!")
-
-            is JsonObject -> if (newField is JsonObject) {
-                calculateElementDiff(element, oldField, newField, "$path$key.")
-                    ?: return@forEach
-            } else {
-                error("Field '$path$key' of element '$element' must stay an object!")
-            }
-
-            is JsonPrimitive -> if (newField is JsonPrimitive) {
-                if (oldField.content != newField.content) {
-                    newField
-                } else {
-                    return@forEach
-                }
-            } else {
-                error("Field '$path$key' of element '$element' must stay a primitive!")
-            }
-
-            null -> newField
-        }
+        changed[key] = calculateChanged(element, path, key, old[key], newField)
+            ?: return@forEach
     }
 
     old.keys.forEach { id ->
@@ -57,4 +34,33 @@ fun calculateElementDiff(
     }
 
     return JsonObject(changed)
+}
+
+private fun calculateChanged(
+    element: String,
+    path: String,
+    key: String,
+    oldField: JsonElement?,
+    newField: JsonElement,
+) = when (oldField) {
+    is JsonArray -> newField as? JsonArray
+        ?: error("Field '$path$key' of element '$element' must stay a list!")
+
+    is JsonObject -> if (newField is JsonObject) {
+        calculateElementDiff(element, oldField, newField, "$path$key.")
+    } else {
+        error("Field '$path$key' of element '$element' must stay an object!")
+    }
+
+    is JsonPrimitive -> if (newField is JsonPrimitive) {
+        if (oldField.content != newField.content) {
+            newField
+        } else {
+            null
+        }
+    } else {
+        error("Field '$path$key' of element '$element' must stay a primitive!")
+    }
+
+    null -> newField
 }
