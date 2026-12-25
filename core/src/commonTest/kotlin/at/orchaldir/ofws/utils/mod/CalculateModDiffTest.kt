@@ -77,7 +77,19 @@ class CalculateModDiffTest {
             }
         }
 
-        fail(emptyMod, invalid, "Element 'i_0' of new state is not a json object!")
+        fail(emptyMod, invalid, "Element 'i_0' of the new state is not a json object!")
+    }
+
+    @Test
+    fun `Old element is not an object`() {
+        val invalid = buildJsonObject {
+            put(VERSION_KEY, TEST_VERSION)
+            putJsonObject(ELEMENTS_KEY) {
+                put(ID_0, "Wrong")
+            }
+        }
+
+        fail(invalid, modWith0, "Element 'i_0' of the old state is not a json object!")
     }
 
     private fun assert(old: JsonObject, new: JsonObject, diff: JsonObject) {

@@ -22,7 +22,7 @@ fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
 
     newElements.forEach { (id, element) ->
         require(element is JsonObject) {
-            "Element '$id' of new state is not a json object!"
+            "Element '$id' of the new state is not a json object!"
         }
         val oldElement = oldElements[id]
 
@@ -31,7 +31,7 @@ fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
         }
         else {
             require(oldElement is JsonObject) {
-                "Element '$id' of old state is not a json object!"
+                "Element '$id' of the old state is not a json object!"
             }
             calculateElementDiff(oldElement, element) ?: return@forEach
         }
