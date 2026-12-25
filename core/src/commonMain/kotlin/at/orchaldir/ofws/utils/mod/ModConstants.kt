@@ -11,7 +11,9 @@ const val ELEMENTS_REMOVED_KEY = "elementsRemoved"
 const val FIELDS_REMOVED_KEY = "fieldsRemoved"
 const val ID_KEY = "id"
 
-fun getVersion1(json: JsonObject, text: String) = json[VERSION_KEY]?.jsonPrimitive?.int ?: error("$text has no version!")
+fun getVersion1(json: JsonObject, text: String) =
+    json[VERSION_KEY]?.jsonPrimitive?.int ?: error("$text has no version!")
+
 fun getElements1(json: JsonObject) = json[ELEMENTS_KEY]?.jsonObject ?: JsonObject(emptyMap())
 
 data class ModFile(

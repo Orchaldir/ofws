@@ -28,8 +28,7 @@ fun calculateModDiff(old: JsonObject, new: JsonObject): JsonObject {
 
         changedElements[id] = if (oldElement == null) {
             element
-        }
-        else {
+        } else {
             require(oldElement is JsonObject) {
                 "Element '$id' of the old state is not a json object!"
             }

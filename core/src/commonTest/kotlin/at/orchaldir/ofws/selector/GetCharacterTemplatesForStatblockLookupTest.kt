@@ -64,7 +64,8 @@ class GetCharacterTemplatesForStatblockLookupTest {
 
     @Test
     fun `Handle a circle`() {
-        val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_1))
+        val template0 =
+            CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_1))
         val template1 =
             CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_2))
         val template2 =

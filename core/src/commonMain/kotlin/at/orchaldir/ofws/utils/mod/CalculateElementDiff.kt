@@ -4,7 +4,6 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlin.collections.set
 
 fun calculateElementDiff(
     element: String,
@@ -21,12 +20,14 @@ fun calculateElementDiff(
         changed[key] = when (oldField) {
             is JsonArray -> newField as? JsonArray
                 ?: error("Field '$path$key' of element '$element' must stay a list!")
+
             is JsonObject -> if (newField is JsonObject) {
                 calculateElementDiff(element, oldField, newField, "$path$key.")
                     ?: return@forEach
             } else {
                 error("Field '$path$key' of element '$element' must stay an object!")
             }
+
             is JsonPrimitive -> if (newField is JsonPrimitive) {
                 if (oldField.content != newField.content) {
                     newField
@@ -36,6 +37,7 @@ fun calculateElementDiff(
             } else {
                 error("Field '$path$key' of element '$element' must stay a primitive!")
             }
+
             null -> newField
         }
     }

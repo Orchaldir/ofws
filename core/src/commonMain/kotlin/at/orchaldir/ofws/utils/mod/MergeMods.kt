@@ -1,6 +1,9 @@
 package at.orchaldir.ofws.utils.mod
 
-import kotlinx.serialization.json.*
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonPrimitive
 
 
 fun mergeMods(version: Int, mods: List<ModFile>): JsonObject {

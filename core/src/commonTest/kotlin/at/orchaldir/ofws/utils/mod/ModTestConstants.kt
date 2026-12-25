@@ -1,10 +1,6 @@
 package at.orchaldir.ofws.utils.mod
 
-import kotlinx.serialization.json.add
-import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
-import kotlinx.serialization.json.putJsonObject
+import kotlinx.serialization.json.*
 
 const val MOD_NAME_0 = "mod0"
 const val ELEMENT_NAME_0 = "e_0"

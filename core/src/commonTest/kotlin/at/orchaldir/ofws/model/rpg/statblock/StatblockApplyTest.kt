@@ -2,9 +2,6 @@ package at.orchaldir.ofws.model.rpg.statblock
 
 import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.STATISTIC_ID_1
-import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.rpg.statistic.*
-import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -15,10 +12,12 @@ class StatblockApplyTest {
     private val otherValue = Statblock(STATISTIC_ID_0, 10)
     private val sum = Statblock(STATISTIC_ID_0, 14)
     private val statblock1 = Statblock(STATISTIC_ID_1, 6)
-    private val statblock01 = Statblock(mapOf(
-        STATISTIC_ID_0 to 4,
-        STATISTIC_ID_1 to 6,
-    ))
+    private val statblock01 = Statblock(
+        mapOf(
+            STATISTIC_ID_0 to 4,
+            STATISTIC_ID_1 to 6,
+        )
+    )
 
     @Test
     fun `Empty + Empty = Empty`() {
