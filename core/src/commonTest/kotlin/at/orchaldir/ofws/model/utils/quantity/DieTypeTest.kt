@@ -3,7 +3,7 @@ package at.orchaldir.ofws.model.utils.quantity
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class DiceTest {
+class DieTypeTest {
 
 
     @Test
