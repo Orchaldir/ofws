@@ -111,6 +111,9 @@ fun BasicNavigation() {
                             else -> error("Unsupported element type '${edit.id.type()}'!")
                         }
                     }
+                    entry<LookupStatisticOverview> {
+                        StatisticLookupOverview(state)
+                    }
                 },
             )
         }
