@@ -4,6 +4,8 @@ import at.orchaldir.ofws.action.Action
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DamageType
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
@@ -20,6 +22,7 @@ fun reduceCreateElement(
 ): Pair<ServerState, List<Action>> {
     val element = when (id) {
         is CharacterTemplateId -> CharacterTemplate(id)
+        is DamageTypeId -> DamageType(id)
         is UserId -> User(id)
         is StatisticId -> {
             val type = state.elements.getStatisticTypeStorage().getAnyOrThrow()

@@ -3,6 +3,9 @@ package at.orchaldir.ofws.utils
 import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DAMAGE_TYPE
+import at.orchaldir.ofws.model.rpg.combat.DamageType
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
 import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.model.user.User
@@ -11,6 +14,7 @@ import at.orchaldir.ofws.model.user.UserId
 val ELEMENTS =
     setOf(
         CHARACTER_TEMPLATE,
+        DAMAGE_TYPE,
         STATISTIC,
         STATISTIC_TYPE,
         USER,
@@ -24,6 +28,7 @@ data class ElementState(
     constructor(storageList: List<Storage<*, *>>) : this(storageList.associateBy { it.getType() })
 
     fun getCharacterTemplateStorage() = getStorage<CharacterTemplateId, CharacterTemplate>(CHARACTER_TEMPLATE)
+    fun getDamageTypeStorage() = getStorage<DamageTypeId, DamageType>(DAMAGE_TYPE)
     fun getStatisticStorage() = getStorage<StatisticId, Statistic>(STATISTIC)
     fun getStatisticTypeStorage() = getStorage<StatisticTypeId, StatisticType>(STATISTIC_TYPE)
     fun getUserStorage() = getStorage<UserId, User>(USER)
@@ -80,6 +85,7 @@ data class ElementState(
 
 fun createStorage(type: String) = when (type) {
     CHARACTER_TEMPLATE -> Storage<CharacterTemplateId, CharacterTemplate>(type)
+    DAMAGE_TYPE -> Storage<DamageTypeId, DamageType>(type)
     STATISTIC -> Storage<StatisticId, Statistic>(type)
     STATISTIC_TYPE -> Storage<StatisticTypeId, StatisticType>(type)
     USER -> Storage<UserId, User>(type)
