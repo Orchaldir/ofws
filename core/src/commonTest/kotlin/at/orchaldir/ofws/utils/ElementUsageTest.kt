@@ -42,7 +42,7 @@ class ElementUsageTest {
 
     @Test
     fun `Validate the element is not deletable`() {
-        assertFailMessage<CannotDeleteException>("Cannot delete StatisticType test_0 because of 1 elements!") {
+        assertFailMessage<CannotDeleteException>("Cannot delete Statistic Type test_0 because of 1 elements!") {
             used.validateDeletable()
         }
     }

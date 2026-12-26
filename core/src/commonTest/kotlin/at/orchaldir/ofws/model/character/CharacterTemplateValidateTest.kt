@@ -47,7 +47,7 @@ class CharacterTemplateValidateTest {
             it.updateStorage(template)
         }
 
-        assertIllegalArgument("CharacterTemplates are based one each other: [test_0, test_0]") {
+        assertIllegalArgument("Character Templates are based one each other: [test_0, test_0]") {
             template.validate(newState)
         }
     }
@@ -61,7 +61,7 @@ class CharacterTemplateValidateTest {
             it.updateStorage(listOf(template0, template1, template2))
         }
 
-        assertIllegalArgument("CharacterTemplates are based one each other: [test_0, test_2, test_1, test_0]") {
+        assertIllegalArgument("Character Templates are based one each other: [test_0, test_2, test_1, test_0]") {
             template0.validate(newState)
         }
     }

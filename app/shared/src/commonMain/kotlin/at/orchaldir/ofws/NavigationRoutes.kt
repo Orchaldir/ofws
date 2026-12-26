@@ -12,10 +12,10 @@ sealed interface ElementNavRoute : NavRoute {
     class All(val type: String) : ElementNavRoute
 
     @Serializable
-    data class Details<ID: Id>(val id: ID) : ElementNavRoute
+    data class Details<ID : Id>(val id: ID) : ElementNavRoute
 
     @Serializable
-    data class Edit<ID: Id>(val id: ID) : ElementNavRoute
+    data class Edit<ID : Id>(val id: ID) : ElementNavRoute
 }
 
 @Serializable

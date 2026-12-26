@@ -2,7 +2,6 @@ package at.orchaldir.ofws.model.rpg.combat
 
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
-import at.orchaldir.ofws.model.utils.name.NotEmptyString
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline

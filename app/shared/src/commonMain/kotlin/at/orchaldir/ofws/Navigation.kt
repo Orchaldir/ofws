@@ -62,15 +62,15 @@ fun BasicNavigation() {
                     navRoutes
                         .sortedBy { it.second }
                         .forEach { (navRoute, text) ->
-                        NavigationDrawerItem(
-                            label = { Text(text) },
-                            selected = backStack == navRoute,
-                            onClick = {
-                                backStack.add(navRoute)
-                            },
-                            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
-                        )
-                    }
+                            NavigationDrawerItem(
+                                label = { Text(text) },
+                                selected = backStack == navRoute,
+                                onClick = {
+                                    backStack.add(navRoute)
+                                },
+                                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+                            )
+                        }
                 }
             }
         },
@@ -80,7 +80,7 @@ fun BasicNavigation() {
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
                     entry<ElementNavRoute.All> { all ->
-                           when (all.type) {
+                        when (all.type) {
                             CHARACTER_TEMPLATE -> CharacterTemplateScreen(state)
                             DAMAGE_TYPE -> DamageTypeScreen(state)
                             STATISTIC -> StatisticScreen(state)

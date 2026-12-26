@@ -1,10 +1,6 @@
 package at.orchaldir.ofws.utils
 
-import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
-import at.orchaldir.ofws.model.DAMAGE_TYPE_ID_0
-import at.orchaldir.ofws.model.STATISTIC_ID_0
-import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
-import at.orchaldir.ofws.model.USER_ID_0
+import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId

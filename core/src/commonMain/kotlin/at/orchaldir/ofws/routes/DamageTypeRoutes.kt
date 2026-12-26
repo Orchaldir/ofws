@@ -2,8 +2,6 @@ package at.orchaldir.ofws.routes
 
 import at.orchaldir.ofws.model.rpg.combat.DAMAGE_TYPE
 import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
-import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import io.ktor.resources.*
 
 @Resource("/$DAMAGE_TYPE")

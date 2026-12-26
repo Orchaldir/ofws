@@ -1,12 +1,7 @@
 package at.orchaldir.ofws.model
 
 
-import at.orchaldir.ofws.model.rpg.combat.DamageType
-import at.orchaldir.ofws.network.CharacterTemplateClient
-import at.orchaldir.ofws.network.DamageTypeClient
-import at.orchaldir.ofws.network.StatisticClient
-import at.orchaldir.ofws.network.StatisticTypeClient
-import at.orchaldir.ofws.network.UserClient
+import at.orchaldir.ofws.network.*
 import io.ktor.client.*
 
 

@@ -1,11 +1,7 @@
 package at.orchaldir.ofws.model
 
-import at.orchaldir.ofws.*
-import at.orchaldir.ofws.model.character.CharacterTemplateId
-import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticId
-import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
-import at.orchaldir.ofws.model.user.UserId
+import at.orchaldir.ofws.ElementNavRoute
+import at.orchaldir.ofws.NavRoute
 import at.orchaldir.ofws.utils.Id
 
 data class Navigator(

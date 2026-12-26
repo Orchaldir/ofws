@@ -14,6 +14,6 @@ val REDUCER: Reducer<Action, ServerState> = { state, action ->
         // elements
         is CreateAction<*> -> reduceCreateElement(state, action.id)
         is DeleteAction<*> -> reduceDeleteElement(state, action.id)
-        is UpdateAction<*,*> -> updateElement(state, action.element)
+        is UpdateAction<*, *> -> updateElement(state, action.element)
     }
 }
