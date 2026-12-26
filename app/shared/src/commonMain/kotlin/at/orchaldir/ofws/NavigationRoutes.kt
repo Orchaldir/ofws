@@ -7,15 +7,15 @@ import kotlinx.serialization.Serializable
 sealed interface NavRoute
 
 @Serializable
-sealed interface ElementNavRoute<ID: Id> : NavRoute {
+sealed interface ElementNavRoute : NavRoute {
     @Serializable
-    class All<ID: Id> : ElementNavRoute<ID>
+    class All(val type: String) : ElementNavRoute
 
     @Serializable
-    data class Details<ID: Id>(val id: ID) : ElementNavRoute<ID>
+    data class Details<ID: Id>(val id: ID) : ElementNavRoute
 
     @Serializable
-    data class Edit<ID: Id>(val id: ID) : ElementNavRoute<ID>
+    data class Edit<ID: Id>(val id: ID) : ElementNavRoute
 }
 
 @Serializable

@@ -1,5 +1,10 @@
 package at.orchaldir.ofws.utils
 
+import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
+import at.orchaldir.ofws.model.DAMAGE_TYPE_ID_0
+import at.orchaldir.ofws.model.STATISTIC_ID_0
+import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
+import at.orchaldir.ofws.model.USER_ID_0
 import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
 import at.orchaldir.ofws.model.character.CharacterTemplate
 import at.orchaldir.ofws.model.character.CharacterTemplateId
@@ -11,14 +16,14 @@ import at.orchaldir.ofws.model.user.USER
 import at.orchaldir.ofws.model.user.User
 import at.orchaldir.ofws.model.user.UserId
 
-val ELEMENTS =
-    setOf(
-        CHARACTER_TEMPLATE,
-        DAMAGE_TYPE,
-        STATISTIC,
-        STATISTIC_TYPE,
-        USER,
-    )
+val IDS = setOf(
+    CHARACTER_TEMPLATE_ID_0,
+    DAMAGE_TYPE_ID_0,
+    STATISTIC_ID_0,
+    STATISTIC_TYPE_ID_0,
+    USER_ID_0,
+)
+val ELEMENTS = IDS.map { it.type() }
 
 data class ElementState(
     val storageMap: Map<String, Storage<*, *>> = emptyMap(),
