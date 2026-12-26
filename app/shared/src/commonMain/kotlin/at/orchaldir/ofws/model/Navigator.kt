@@ -14,7 +14,7 @@ data class Navigator(
 ) {
     fun back() = onBack()
 
-    fun edit(id: CharacterTemplateId) = onUpdate(CharacterTemplateNavRoute.Edit(id))
+    fun edit(id: CharacterTemplateId) = onUpdate(ElementNavRoute.Edit(id))
     fun edit(id: DamageTypeId) = onUpdate(DamageTypeNavRoute.Edit(id))
     fun edit(id: StatisticId) = onUpdate(StatisticNavRoute.Edit(id))
     fun edit(id: StatisticTypeId) = onUpdate(StatisticTypeNavRoute.Edit(id))
@@ -29,7 +29,7 @@ data class Navigator(
         else -> error("Cannot edit unsupported element type ${id.type()}!")
     }
 
-    fun showDetails(id: CharacterTemplateId) = onUpdate(CharacterTemplateNavRoute.Details(id))
+    fun showDetails(id: CharacterTemplateId) = onUpdate(ElementNavRoute.Details(id))
     fun showDetails(id: DamageTypeId) = onUpdate(DamageTypeNavRoute.Details(id))
     fun showDetails(id: StatisticId) = onUpdate(StatisticNavRoute.Details(id))
     fun showDetails(id: StatisticTypeId) = onUpdate(StatisticTypeNavRoute.Details(id))

@@ -5,21 +5,22 @@ import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.UserId
+import at.orchaldir.ofws.utils.Id
 import kotlinx.serialization.Serializable
 
 @Serializable
 sealed interface NavRoute
 
 @Serializable
-sealed interface CharacterTemplateNavRoute : NavRoute {
+sealed interface ElementNavRoute<ID: Id> : NavRoute {
     @Serializable
-    data object All : CharacterTemplateNavRoute
+    class All<ID: Id> : ElementNavRoute<ID>
 
     @Serializable
-    data class Details(val id: CharacterTemplateId) : CharacterTemplateNavRoute
+    data class Details<ID: Id>(val id: ID) : ElementNavRoute<ID>
 
     @Serializable
-    data class Edit(val id: CharacterTemplateId) : CharacterTemplateNavRoute
+    data class Edit<ID: Id>(val id: ID) : ElementNavRoute<ID>
 }
 
 @Serializable

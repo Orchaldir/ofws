@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.Navigator
+import at.orchaldir.ofws.model.character.CharacterTemplateId
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
@@ -28,6 +29,7 @@ import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeEditor
 import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeScreen
 import at.orchaldir.ofws.ui.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
+import at.orchaldir.ofws.utils.Id
 
 @Composable
 fun BasicNavigation() {
@@ -38,7 +40,7 @@ fun BasicNavigation() {
     )
     val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
-        Pair(CharacterTemplateNavRoute.All, "Character Templates"),
+        Pair(ElementNavRoute.All<CharacterTemplateId>(), "Character Templates"),
         Pair(DamageTypeNavRoute.All, "Damage Types"),
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticNavRoute.LookupOverview, "Statistics Lookup Overview"),
@@ -73,7 +75,13 @@ fun BasicNavigation() {
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
-                    addCharacterTemplateNavRoutes(state, backStack)
+                    addElementNavRoutes(
+                        state,
+                        backStack,
+                        ::CharacterTemplateScreen,
+                        ::CharacterTemplateDetails,
+                        ::CharacterTemplateEditor,
+                    )
                     addDamageTypeNavRoutes(state, backStack)
                     addStatisticNavRoutes(state, backStack)
                     addStatisticTypeNavRoutes2(state, backStack)
@@ -85,22 +93,25 @@ fun BasicNavigation() {
 }
 
 @Composable
-private fun EntryProviderScope<NavRoute>.addCharacterTemplateNavRoutes(
+private fun <ID: Id> EntryProviderScope<NavRoute>.addElementNavRoutes(
     state: GuiState,
     backStack: SnapshotStateList<NavRoute>,
+    screen: @Composable (GuiState) -> Unit,
+    details: @Composable (GuiState, ID, () -> Unit) -> Unit,
+    editor: @Composable (GuiState, ID) -> Unit,
 ) {
-    entry<CharacterTemplateNavRoute.All> {
-        CharacterTemplateScreen(state)
+    entry<ElementNavRoute.All<ID>> {
+        screen(state)
     }
-    entry<CharacterTemplateNavRoute.Details> { details ->
-        CharacterTemplateDetails(
+    entry<ElementNavRoute.Details<ID>> { details ->
+        details(
             state,
             details.id,
-            { backStack.add(CharacterTemplateNavRoute.All) },
+            { backStack.add(ElementNavRoute.All<ID>()) },
         )
     }
-    entry<CharacterTemplateNavRoute.Edit> { edit ->
-        CharacterTemplateEditor(state, edit.id)
+    entry<ElementNavRoute.Edit<ID>> { edit ->
+        editor(state, edit.id)
     }
 }
 
