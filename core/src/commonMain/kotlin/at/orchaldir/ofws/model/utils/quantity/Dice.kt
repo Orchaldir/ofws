@@ -24,8 +24,8 @@ enum class DieType {
 
 fun display(
     number: Int,
-    showSign: Boolean,
-) = if (showSign && number > 0) {
+    showPlus: Boolean,
+) = if (showPlus && number > 0) {
     "+$number"
 } else if (number != 0) {
     number.toString()
@@ -36,17 +36,20 @@ fun display(
 fun display(
     dice: Int,
     modifier: Int,
-    showSign: Boolean,
+    showPlus: Boolean,
     dieText: String = "d",
 ): String {
     var string = if (dice != 0) {
-        display(dice, showSign) + dieText
+        display(dice, showPlus) + dieText
     } else {
         ""
     }
 
     if (modifier > 0) {
-        string += "+$modifier"
+        if (showPlus || dice != 0) {
+            string += "+"
+        }
+        string += modifier
     } else if (modifier < 0) {
         string += "$modifier"
     }
