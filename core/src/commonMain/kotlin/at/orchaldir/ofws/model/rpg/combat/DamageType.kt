@@ -23,7 +23,7 @@ value class DamageTypeId(val identifier: String) : Id {
 data class DamageType(
     val id: DamageTypeId,
     val name: Name = Name.init(id),
-    val short: NotEmptyString? = null,
+    //val short: NotEmptyString? = null,
 ) : Element<DamageTypeId> {
 
     override fun id() = id

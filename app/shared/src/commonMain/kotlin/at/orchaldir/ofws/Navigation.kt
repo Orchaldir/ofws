@@ -8,8 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
@@ -21,6 +23,9 @@ import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateDetails
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateEditor
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateScreen
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeDetails
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeEditor
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeScreen
 import at.orchaldir.ofws.ui.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
 
@@ -34,6 +39,7 @@ fun BasicNavigation() {
     val state = GuiState(createHttpClient(), navigator)
     val navRoutes = listOf(
         Pair(CharacterTemplateNavRoute.All, "Character Templates"),
+        Pair(DamageTypeNavRoute.All, "Damage Types"),
         Pair(StatisticNavRoute.All, "Statistics"),
         Pair(StatisticNavRoute.LookupOverview, "Statistics Lookup Overview"),
         Pair(StatisticTypeNavRoute.All, "Statistic Types"),
@@ -67,63 +73,117 @@ fun BasicNavigation() {
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
-                    entry<CharacterTemplateNavRoute.All> {
-                        CharacterTemplateScreen(state)
-                    }
-                    entry<CharacterTemplateNavRoute.Details> { details ->
-                        CharacterTemplateDetails(
-                            state,
-                            details.id,
-                            { backStack.add(CharacterTemplateNavRoute.All) },
-                        )
-                    }
-                    entry<CharacterTemplateNavRoute.Edit> { edit ->
-                        CharacterTemplateEditor(state, edit.id)
-                    }
-                    entry<StatisticNavRoute.All> {
-                        StatisticScreen(state)
-                    }
-                    entry<StatisticNavRoute.Details> { details ->
-                        StatisticDetails(
-                            state,
-                            details.id,
-                            { backStack.add(StatisticNavRoute.All) },
-                        )
-                    }
-                    entry<StatisticNavRoute.Edit> { edit ->
-                        StatisticEditor(state, edit.id)
-                    }
-                    entry<StatisticNavRoute.LookupOverview> {
-                        StatisticLookupOverview(state)
-                    }
-                    entry<StatisticTypeNavRoute.All> {
-                        StatisticTypeScreen(state)
-                    }
-                    entry<StatisticTypeNavRoute.Details> { details ->
-                        StatisticTypeDetails(
-                            state,
-                            details.id,
-                            { backStack.add(StatisticTypeNavRoute.All) },
-                        )
-                    }
-                    entry<StatisticTypeNavRoute.Edit> { edit ->
-                        StatisticTypeEditor(state, edit.id)
-                    }
-                    entry<UserNavRoute.All> {
-                        UserScreen(state)
-                    }
-                    entry<UserNavRoute.Details> { details ->
-                        UserDetails(
-                            state,
-                            details.id,
-                            { backStack.add(UserNavRoute.All) },
-                        )
-                    }
-                    entry<UserNavRoute.Edit> { edit ->
-                        UserEditor(state, edit.id)
-                    }
+                    addCharacterTemplateNavRoutes(state, backStack)
+                    addDamageTypeNavRoutes(state, backStack)
+                    addStatisticNavRoutes(state, backStack)
+                    addStatisticTypeNavRoutes2(state, backStack)
+                    addUserNavRoutes(state, backStack)
                 },
             )
         }
     )
+}
+
+@Composable
+private fun EntryProviderScope<NavRoute>.addCharacterTemplateNavRoutes(
+    state: GuiState,
+    backStack: SnapshotStateList<NavRoute>,
+) {
+    entry<CharacterTemplateNavRoute.All> {
+        CharacterTemplateScreen(state)
+    }
+    entry<CharacterTemplateNavRoute.Details> { details ->
+        CharacterTemplateDetails(
+            state,
+            details.id,
+            { backStack.add(CharacterTemplateNavRoute.All) },
+        )
+    }
+    entry<CharacterTemplateNavRoute.Edit> { edit ->
+        CharacterTemplateEditor(state, edit.id)
+    }
+}
+
+@Composable
+private fun EntryProviderScope<NavRoute>.addDamageTypeNavRoutes(
+    state: GuiState,
+    backStack: SnapshotStateList<NavRoute>,
+) {
+    entry<DamageTypeNavRoute.All> {
+        DamageTypeScreen(state)
+    }
+    entry<DamageTypeNavRoute.Details> { details ->
+        DamageTypeDetails(
+            state,
+            details.id,
+            { backStack.add(DamageTypeNavRoute.All) },
+        )
+    }
+    entry<DamageTypeNavRoute.Edit> { edit ->
+        DamageTypeEditor(state, edit.id)
+    }
+}
+
+@Composable
+private fun EntryProviderScope<NavRoute>.addStatisticNavRoutes(
+    state: GuiState,
+    backStack: SnapshotStateList<NavRoute>,
+) {
+    entry<StatisticNavRoute.All> {
+        StatisticScreen(state)
+    }
+    entry<StatisticNavRoute.Details> { details ->
+        StatisticDetails(
+            state,
+            details.id,
+            { backStack.add(StatisticNavRoute.All) },
+        )
+    }
+    entry<StatisticNavRoute.Edit> { edit ->
+        StatisticEditor(state, edit.id)
+    }
+    entry<StatisticNavRoute.LookupOverview> {
+        StatisticLookupOverview(state)
+    }
+}
+
+
+@Composable
+private fun EntryProviderScope<NavRoute>.addStatisticTypeNavRoutes2(
+    state: GuiState,
+    backStack: SnapshotStateList<NavRoute>,
+) {
+    entry<StatisticTypeNavRoute.All> {
+        StatisticTypeScreen(state)
+    }
+    entry<StatisticTypeNavRoute.Details> { details ->
+        StatisticTypeDetails(
+            state,
+            details.id,
+            { backStack.add(StatisticTypeNavRoute.All) },
+        )
+    }
+    entry<StatisticTypeNavRoute.Edit> { edit ->
+        StatisticTypeEditor(state, edit.id)
+    }
+}
+
+@Composable
+private fun EntryProviderScope<NavRoute>.addUserNavRoutes(
+    state: GuiState,
+    backStack: SnapshotStateList<NavRoute>,
+) {
+    entry<UserNavRoute.All> {
+        UserScreen(state)
+    }
+    entry<UserNavRoute.Details> { details ->
+        UserDetails(
+            state,
+            details.id,
+            { backStack.add(UserNavRoute.All) },
+        )
+    }
+    entry<UserNavRoute.Edit> { edit ->
+        UserEditor(state, edit.id)
+    }
 }

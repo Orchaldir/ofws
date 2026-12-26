@@ -1,6 +1,7 @@
 package at.orchaldir.ofws
 
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.UserId
@@ -19,6 +20,18 @@ sealed interface CharacterTemplateNavRoute : NavRoute {
 
     @Serializable
     data class Edit(val id: CharacterTemplateId) : CharacterTemplateNavRoute
+}
+
+@Serializable
+sealed interface DamageTypeNavRoute : NavRoute {
+    @Serializable
+    data object All : DamageTypeNavRoute
+
+    @Serializable
+    data class Details(val id: DamageTypeId) : DamageTypeNavRoute
+
+    @Serializable
+    data class Edit(val id: DamageTypeId) : DamageTypeNavRoute
 }
 
 @Serializable
@@ -42,7 +55,7 @@ sealed interface StatisticTypeNavRoute : NavRoute {
     data object All : StatisticTypeNavRoute
 
     @Serializable
-    data class Details(val id: StatisticTypeId) : StatisticNavRoute
+    data class Details(val id: StatisticTypeId) : StatisticTypeNavRoute
 
     @Serializable
     data class Edit(val id: StatisticTypeId) : StatisticTypeNavRoute
