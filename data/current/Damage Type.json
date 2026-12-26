@@ -4,6 +4,14 @@
   "app_0": {
    "id": "app_0",
    "name": "Cutting"
+  },
+  "app_1": {
+   "id": "app_1",
+   "name": "Piercing"
+  },
+  "app_2": {
+   "id": "app_2",
+   "name": "Bashing"
   }
  }
 }
