@@ -36,8 +36,8 @@ fun display(
 fun display(
     dice: Int,
     modifier: Int,
+    showSign: Boolean,
     dieText: String = "d",
-    showSign: Boolean = false,
 ): String {
     var string = if (dice != 0) {
         display(dice, showSign) + dieText
