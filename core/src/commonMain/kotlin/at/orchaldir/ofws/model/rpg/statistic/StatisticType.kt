@@ -7,7 +7,7 @@ import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val STATISTIC_TYPE = "StatisticType"
+const val STATISTIC_TYPE = "Statistic Type"
 
 @JvmInline
 @Serializable

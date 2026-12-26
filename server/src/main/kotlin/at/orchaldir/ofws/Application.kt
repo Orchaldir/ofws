@@ -4,10 +4,7 @@ import at.orchaldir.ofws.action.LoadDataAction
 import at.orchaldir.ofws.action.REDUCER
 import at.orchaldir.ofws.model.DEFAULT_PATH
 import at.orchaldir.ofws.model.ServerState
-import at.orchaldir.ofws.routes.configureCharacterTemplateRouting
-import at.orchaldir.ofws.routes.configureStatisticRouting
-import at.orchaldir.ofws.routes.configureStatisticTypeRouting
-import at.orchaldir.ofws.routes.configureUserRouting
+import at.orchaldir.ofws.routes.*
 import at.orchaldir.ofws.utils.redux.DefaultStore
 import at.orchaldir.ofws.utils.redux.middleware.LogAction
 import io.ktor.http.*
@@ -33,6 +30,7 @@ fun Application.module() {
     store.dispatch(LoadDataAction(DEFAULT_PATH))
 
     configureCharacterTemplateRouting(store)
+    configureDamageTypeRouting(store)
     configureStatisticRouting(store)
     configureStatisticTypeRouting(store)
     configureUserRouting(store)

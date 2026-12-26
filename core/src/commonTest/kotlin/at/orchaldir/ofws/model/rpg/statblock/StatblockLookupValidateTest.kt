@@ -29,7 +29,7 @@ class StatblockLookupValidateTest {
     fun `Modifying an unknown character template`() {
         invalid(
             ModifyStatblockOfTemplate(CHARACTER_TEMPLATE_ID_UNKNOWN),
-            "Requires unknown CharacterTemplate test_99!",
+            "Requires unknown Character Template test_99!",
         )
     }
 
@@ -59,7 +59,7 @@ class StatblockLookupValidateTest {
     fun `Using an unknown character template`() {
         invalid(
             UseStatblockOfTemplate(CHARACTER_TEMPLATE_ID_UNKNOWN),
-            "Requires unknown CharacterTemplate test_99!",
+            "Requires unknown Character Template test_99!",
         )
     }
 

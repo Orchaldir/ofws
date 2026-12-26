@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.model
 
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
 import at.orchaldir.ofws.model.user.UserId
@@ -13,6 +14,8 @@ val CHARACTER_TEMPLATE_ID_0 = CharacterTemplateId(TEST_ORIGIN, 0)
 val CHARACTER_TEMPLATE_ID_1 = CharacterTemplateId(TEST_ORIGIN, 1)
 val CHARACTER_TEMPLATE_ID_2 = CharacterTemplateId(TEST_ORIGIN, 2)
 val CHARACTER_TEMPLATE_ID_UNKNOWN = CharacterTemplateId(TEST_ORIGIN, 99)
+val DAMAGE_TYPE_ID_0 = DamageTypeId(TEST_ORIGIN, 0)
+val DAMAGE_TYPE_ID_UNKNOWN = DamageTypeId(TEST_ORIGIN, 99)
 val STATISTIC_ID_0 = StatisticId(TEST_ORIGIN, 0)
 val STATISTIC_ID_1 = StatisticId(TEST_ORIGIN, 1)
 val STATISTIC_ID_2 = StatisticId(TEST_ORIGIN, 2)

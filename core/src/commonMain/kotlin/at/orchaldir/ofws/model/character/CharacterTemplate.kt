@@ -9,7 +9,7 @@ import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
 
-const val CHARACTER_TEMPLATE = "CharacterTemplate"
+const val CHARACTER_TEMPLATE = "Character Template"
 
 @JvmInline
 @Serializable

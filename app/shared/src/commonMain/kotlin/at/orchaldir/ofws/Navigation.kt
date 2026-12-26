@@ -14,6 +14,16 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.Navigator
+import at.orchaldir.ofws.model.character.CHARACTER_TEMPLATE
+import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DAMAGE_TYPE
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC
+import at.orchaldir.ofws.model.rpg.statistic.STATISTIC_TYPE
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
+import at.orchaldir.ofws.model.user.USER
+import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
@@ -21,24 +31,24 @@ import at.orchaldir.ofws.ui.model.UserScreen
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateDetails
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateEditor
 import at.orchaldir.ofws.ui.model.character.CharacterTemplateScreen
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeDetails
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeEditor
+import at.orchaldir.ofws.ui.model.rpg.combat.DamageTypeScreen
 import at.orchaldir.ofws.ui.model.rpg.statistic.*
 import at.orchaldir.ofws.ui.utils.SpacedColumn
+import at.orchaldir.ofws.utils.IDS
 
 @Composable
 fun BasicNavigation() {
-    val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
+    val navRoutes = IDS
+        .map { Pair(ElementNavRoute.All(it.type()), it.plural()) }
+        .toList() + Pair(LookupStatisticOverview, "Statistics Lookup Overview")
+    val backStack = remember { mutableStateListOf(navRoutes[0].first) }
     val navigator = Navigator(
         { backStack.add(it) },
         { backStack.removeLast() },
     )
     val state = GuiState(createHttpClient(), navigator)
-    val navRoutes = listOf(
-        Pair(CharacterTemplateNavRoute.All, "Character Templates"),
-        Pair(StatisticNavRoute.All, "Statistics"),
-        Pair(StatisticNavRoute.LookupOverview, "Statistics Lookup Overview"),
-        Pair(StatisticTypeNavRoute.All, "Statistic Types"),
-        Pair(UserNavRoute.All, "Users"),
-    )
 
     LaunchedEffect(Unit) {
         state.updateAll()
@@ -49,16 +59,18 @@ fun BasicNavigation() {
             PermanentDrawerSheet {
                 SpacedColumn {
                     Spacer(Modifier.height(12.dp))
-                    navRoutes.forEach { (navRoute, text) ->
-                        NavigationDrawerItem(
-                            label = { Text(text) },
-                            selected = backStack == navRoute,
-                            onClick = {
-                                backStack.add(navRoute)
-                            },
-                            modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
-                        )
-                    }
+                    navRoutes
+                        .sortedBy { it.second }
+                        .forEach { (navRoute, text) ->
+                            NavigationDrawerItem(
+                                label = { Text(text) },
+                                selected = backStack == navRoute,
+                                onClick = {
+                                    backStack.add(navRoute)
+                                },
+                                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+                            )
+                        }
                 }
             }
         },
@@ -67,60 +79,40 @@ fun BasicNavigation() {
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
-                    entry<CharacterTemplateNavRoute.All> {
-                        CharacterTemplateScreen(state)
+                    entry<ElementNavRoute.All> { all ->
+                        when (all.type) {
+                            CHARACTER_TEMPLATE -> CharacterTemplateScreen(state)
+                            DAMAGE_TYPE -> DamageTypeScreen(state)
+                            STATISTIC -> StatisticScreen(state)
+                            STATISTIC_TYPE -> StatisticTypeScreen(state)
+                            USER -> UserScreen(state)
+                            else -> error("Unsupported element type '${all.type}'!")
+                        }
                     }
-                    entry<CharacterTemplateNavRoute.Details> { details ->
-                        CharacterTemplateDetails(
-                            state,
-                            details.id,
-                            { backStack.add(CharacterTemplateNavRoute.All) },
-                        )
+                    entry<ElementNavRoute.Details<*>> { details ->
+                        val onDelete: () -> Unit = { backStack.add(ElementNavRoute.All(details.id.type())) }
+
+                        when (details.id) {
+                            is CharacterTemplateId -> CharacterTemplateDetails(state, details.id, onDelete)
+                            is DamageTypeId -> DamageTypeDetails(state, details.id, onDelete)
+                            is StatisticId -> StatisticDetails(state, details.id, onDelete)
+                            is StatisticTypeId -> StatisticTypeDetails(state, details.id, onDelete)
+                            is UserId -> UserDetails(state, details.id, onDelete)
+                            else -> error("Unsupported element type '${details.id.type()}'!")
+                        }
                     }
-                    entry<CharacterTemplateNavRoute.Edit> { edit ->
-                        CharacterTemplateEditor(state, edit.id)
+                    entry<ElementNavRoute.Edit<*>> { edit ->
+                        when (edit.id) {
+                            is CharacterTemplateId -> CharacterTemplateEditor(state, edit.id)
+                            is DamageTypeId -> DamageTypeEditor(state, edit.id)
+                            is StatisticId -> StatisticEditor(state, edit.id)
+                            is StatisticTypeId -> StatisticTypeEditor(state, edit.id)
+                            is UserId -> UserEditor(state, edit.id)
+                            else -> error("Unsupported element type '${edit.id.type()}'!")
+                        }
                     }
-                    entry<StatisticNavRoute.All> {
-                        StatisticScreen(state)
-                    }
-                    entry<StatisticNavRoute.Details> { details ->
-                        StatisticDetails(
-                            state,
-                            details.id,
-                            { backStack.add(StatisticNavRoute.All) },
-                        )
-                    }
-                    entry<StatisticNavRoute.Edit> { edit ->
-                        StatisticEditor(state, edit.id)
-                    }
-                    entry<StatisticNavRoute.LookupOverview> {
+                    entry<LookupStatisticOverview> {
                         StatisticLookupOverview(state)
-                    }
-                    entry<StatisticTypeNavRoute.All> {
-                        StatisticTypeScreen(state)
-                    }
-                    entry<StatisticTypeNavRoute.Details> { details ->
-                        StatisticTypeDetails(
-                            state,
-                            details.id,
-                            { backStack.add(StatisticTypeNavRoute.All) },
-                        )
-                    }
-                    entry<StatisticTypeNavRoute.Edit> { edit ->
-                        StatisticTypeEditor(state, edit.id)
-                    }
-                    entry<UserNavRoute.All> {
-                        UserScreen(state)
-                    }
-                    entry<UserNavRoute.Details> { details ->
-                        UserDetails(
-                            state,
-                            details.id,
-                            { backStack.add(UserNavRoute.All) },
-                        )
-                    }
-                    entry<UserNavRoute.Edit> { edit ->
-                        UserEditor(state, edit.id)
                     }
                 },
             )
