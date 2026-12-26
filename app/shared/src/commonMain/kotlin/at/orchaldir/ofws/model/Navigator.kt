@@ -14,34 +14,8 @@ data class Navigator(
 ) {
     fun back() = onBack()
 
-    fun edit(id: CharacterTemplateId) = onUpdate(ElementNavRoute.Edit(id))
-    fun edit(id: DamageTypeId) = onUpdate(DamageTypeNavRoute.Edit(id))
-    fun edit(id: StatisticId) = onUpdate(StatisticNavRoute.Edit(id))
-    fun edit(id: StatisticTypeId) = onUpdate(StatisticTypeNavRoute.Edit(id))
-    fun edit(id: UserId) = onUpdate(UserNavRoute.Edit(id))
+    fun <ID : Id> editElement(id: ID) = onUpdate(ElementNavRoute.Edit(id))
 
-    fun editElement(id: Id) = when (id) {
-        is CharacterTemplateId -> edit(id)
-        is DamageTypeId -> edit(id)
-        is StatisticId -> edit(id)
-        is StatisticTypeId -> edit(id)
-        is UserId -> edit(id)
-        else -> error("Cannot edit unsupported element type ${id.type()}!")
-    }
-
-    fun showDetails(id: CharacterTemplateId) = onUpdate(ElementNavRoute.Details(id))
-    fun showDetails(id: DamageTypeId) = onUpdate(DamageTypeNavRoute.Details(id))
-    fun showDetails(id: StatisticId) = onUpdate(StatisticNavRoute.Details(id))
-    fun showDetails(id: StatisticTypeId) = onUpdate(StatisticTypeNavRoute.Details(id))
-    fun showDetails(id: UserId) = onUpdate(UserNavRoute.Details(id))
-
-    fun showElementDetails(id: Id) = when (id) {
-        is CharacterTemplateId -> showDetails(id)
-        is DamageTypeId -> showDetails(id)
-        is StatisticId -> showDetails(id)
-        is StatisticTypeId -> showDetails(id)
-        is UserId -> showDetails(id)
-        else -> error("Cannot show details of unsupported element type ${id.type()}!")
-    }
+    fun <ID : Id> showElementDetails(id: ID) = onUpdate(ElementNavRoute.Details(id))
 
 }

@@ -17,6 +17,10 @@ import androidx.navigation3.ui.NavDisplay
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.Navigator
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.model.rpg.combat.DamageTypeId
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.model.rpg.statistic.StatisticTypeId
+import at.orchaldir.ofws.model.user.UserId
 import at.orchaldir.ofws.network.createHttpClient
 import at.orchaldir.ofws.ui.model.UserDetails
 import at.orchaldir.ofws.ui.model.UserEditor
@@ -33,20 +37,20 @@ import at.orchaldir.ofws.utils.Id
 
 @Composable
 fun BasicNavigation() {
-    val backStack = remember { mutableStateListOf<NavRoute>(UserNavRoute.All) }
+    val navRoutes = listOf(
+        Pair(ElementNavRoute.All<CharacterTemplateId>(), "Character Templates"),
+        Pair(ElementNavRoute.All<DamageTypeId>(), "Damage Types"),
+        Pair(ElementNavRoute.All<StatisticId>(), "Statistics"),
+        Pair(LookupStatisticOverview, "Statistics Lookup Overview"),
+        Pair(ElementNavRoute.All<StatisticTypeId>(), "Statistic Types"),
+        Pair(ElementNavRoute.All<UserId>(), "Users"),
+    )
+    val backStack = remember { mutableStateListOf(navRoutes[0].first) }
     val navigator = Navigator(
         { backStack.add(it) },
         { backStack.removeLast() },
     )
     val state = GuiState(createHttpClient(), navigator)
-    val navRoutes = listOf(
-        Pair(ElementNavRoute.All<CharacterTemplateId>(), "Character Templates"),
-        Pair(DamageTypeNavRoute.All, "Damage Types"),
-        Pair(StatisticNavRoute.All, "Statistics"),
-        Pair(StatisticNavRoute.LookupOverview, "Statistics Lookup Overview"),
-        Pair(StatisticTypeNavRoute.All, "Statistic Types"),
-        Pair(UserNavRoute.All, "Users"),
-    )
 
     LaunchedEffect(Unit) {
         state.updateAll()
@@ -82,10 +86,34 @@ fun BasicNavigation() {
                         ::CharacterTemplateDetails,
                         ::CharacterTemplateEditor,
                     )
-                    addDamageTypeNavRoutes(state, backStack)
-                    addStatisticNavRoutes(state, backStack)
-                    addStatisticTypeNavRoutes2(state, backStack)
-                    addUserNavRoutes(state, backStack)
+                    addElementNavRoutes(
+                        state,
+                        backStack,
+                        ::DamageTypeScreen,
+                        ::DamageTypeDetails,
+                        ::DamageTypeEditor,
+                    )
+                    addElementNavRoutes(
+                        state,
+                        backStack,
+                        ::StatisticScreen,
+                        ::StatisticDetails,
+                        ::StatisticEditor,
+                    )
+                    addElementNavRoutes(
+                        state,
+                        backStack,
+                        ::StatisticTypeScreen,
+                        ::StatisticTypeDetails,
+                        ::StatisticTypeEditor,
+                    )
+                    addElementNavRoutes(
+                        state,
+                        backStack,
+                        ::UserScreen,
+                        ::UserDetails,
+                        ::UserEditor,
+                    )
                 },
             )
         }
@@ -112,89 +140,5 @@ private fun <ID: Id> EntryProviderScope<NavRoute>.addElementNavRoutes(
     }
     entry<ElementNavRoute.Edit<ID>> { edit ->
         editor(state, edit.id)
-    }
-}
-
-@Composable
-private fun EntryProviderScope<NavRoute>.addDamageTypeNavRoutes(
-    state: GuiState,
-    backStack: SnapshotStateList<NavRoute>,
-) {
-    entry<DamageTypeNavRoute.All> {
-        DamageTypeScreen(state)
-    }
-    entry<DamageTypeNavRoute.Details> { details ->
-        DamageTypeDetails(
-            state,
-            details.id,
-            { backStack.add(DamageTypeNavRoute.All) },
-        )
-    }
-    entry<DamageTypeNavRoute.Edit> { edit ->
-        DamageTypeEditor(state, edit.id)
-    }
-}
-
-@Composable
-private fun EntryProviderScope<NavRoute>.addStatisticNavRoutes(
-    state: GuiState,
-    backStack: SnapshotStateList<NavRoute>,
-) {
-    entry<StatisticNavRoute.All> {
-        StatisticScreen(state)
-    }
-    entry<StatisticNavRoute.Details> { details ->
-        StatisticDetails(
-            state,
-            details.id,
-            { backStack.add(StatisticNavRoute.All) },
-        )
-    }
-    entry<StatisticNavRoute.Edit> { edit ->
-        StatisticEditor(state, edit.id)
-    }
-    entry<StatisticNavRoute.LookupOverview> {
-        StatisticLookupOverview(state)
-    }
-}
-
-
-@Composable
-private fun EntryProviderScope<NavRoute>.addStatisticTypeNavRoutes2(
-    state: GuiState,
-    backStack: SnapshotStateList<NavRoute>,
-) {
-    entry<StatisticTypeNavRoute.All> {
-        StatisticTypeScreen(state)
-    }
-    entry<StatisticTypeNavRoute.Details> { details ->
-        StatisticTypeDetails(
-            state,
-            details.id,
-            { backStack.add(StatisticTypeNavRoute.All) },
-        )
-    }
-    entry<StatisticTypeNavRoute.Edit> { edit ->
-        StatisticTypeEditor(state, edit.id)
-    }
-}
-
-@Composable
-private fun EntryProviderScope<NavRoute>.addUserNavRoutes(
-    state: GuiState,
-    backStack: SnapshotStateList<NavRoute>,
-) {
-    entry<UserNavRoute.All> {
-        UserScreen(state)
-    }
-    entry<UserNavRoute.Details> { details ->
-        UserDetails(
-            state,
-            details.id,
-            { backStack.add(UserNavRoute.All) },
-        )
-    }
-    entry<UserNavRoute.Edit> { edit ->
-        UserEditor(state, edit.id)
     }
 }
