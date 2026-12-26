@@ -24,7 +24,7 @@ sealed class Quantity {
         is MixedDice -> QuantityType.MixedDice
     }
 
-    fun display(dieSymbol: String = "d", showPlus: Boolean = false): String = when (this) {
+    fun display(showPlus: Boolean, dieSymbol: String = "d"): String = when (this) {
         is FixedNumber -> display(number, showPlus)
         is Dice -> display(dice, modifier, showPlus, type.display(dieSymbol))
         is MixedDice -> displayMixedDice(dieSymbol)

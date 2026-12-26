@@ -1,0 +1,104 @@
+package at.orchaldir.ofws.ui.model.utils.quantity
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.utils.quantity.Dice
+import at.orchaldir.ofws.model.utils.quantity.DieType
+import at.orchaldir.ofws.model.utils.quantity.FixedNumber
+import at.orchaldir.ofws.model.utils.quantity.MixedDice
+import at.orchaldir.ofws.model.utils.quantity.Quantity
+import at.orchaldir.ofws.model.utils.quantity.QuantityRange
+import at.orchaldir.ofws.model.utils.quantity.QuantityType
+import at.orchaldir.ofws.ui.utils.EditDetails
+import at.orchaldir.ofws.ui.utils.SelectInt
+import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
+import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.utils.doNothing
+
+// display
+
+@Composable
+fun DisplayQuantity(
+    quantity: Quantity,
+    showPlus: Boolean,
+) {
+    val text = quantity.display(showPlus)
+
+    Text(text)
+}
+
+// edit
+
+@Composable
+fun EditQuantity(
+    quantity: Quantity,
+    label: String,
+    range: QuantityRange,
+    onChange: (Quantity) -> Unit,
+) {
+    var type by remember { mutableStateOf(quantity.getType()) }
+    var dice by remember {
+        val value = when (quantity) {
+            is Dice -> quantity.dice
+            is FixedNumber -> 0
+            is MixedDice -> 0
+        }
+        mutableStateOf(value)
+    }
+    var dieType by remember {
+        val value = when (quantity) {
+            is Dice -> quantity.type
+            else -> DieType.D6
+        }
+        mutableStateOf(value)
+    }
+    var number by remember {
+        val value = when (quantity) {
+            is Dice -> quantity.modifier
+            is FixedNumber -> quantity.number
+            is MixedDice -> quantity.modifier
+        }
+        mutableStateOf(value)
+    }
+    val update: () -> Unit = {
+        val data = when (type) {
+            QuantityType.Fixed -> FixedNumber(number)
+            QuantityType.Dice -> Dice(dice, dieType, number)
+            QuantityType.MixedDice -> MixedDice(emptyMap(), number)
+        }
+
+        onChange(data)
+    }
+
+    EditDetails(label) {
+        SelectValue(QuantityType.entries, type) {
+            type = it
+            update()
+        }
+
+        when (type) {
+            QuantityType.Fixed -> doNothing()
+            QuantityType.Dice -> {
+                SelectInt(
+                    dice,
+                    "Dice",
+                    range.dice,
+                ) {
+                    dice = it
+                }
+                SelectValue(DieType.entries, dieType) {
+                    dieType = it
+                }
+            }
+            QuantityType.MixedDice -> doNothing()
+        }
+
+        SelectInt(
+            number,
+            "Modifier",
+            range.modifier,
+        ) {
+            number = it
+        }
+    }
+}
