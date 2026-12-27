@@ -116,7 +116,7 @@ data class MixedDice(
                 currentShowPlus = true
             }
 
-        return string + display(0, modifier, showPlus)
+        return string + display(modifier, true)
     }
 
 }
