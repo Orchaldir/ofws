@@ -102,6 +102,14 @@ class QuantityTest {
         display(Dice(-3, DieType.D6, 2), false, "-3d6+2")
     }
 
+    @Test
+    fun `Display mixed dice`() {
+        val dice = MixedDice(mapOf(DieType.D6 to 2, DieType.D10 to 3), -1)
+
+        display(dice, true, "+3d10+2d6-1")
+        display(dice, false, "3d10+2d6-1")
+    }
+
     private fun display(number: Quantity, showPlus: Boolean, result: String) {
         assertEquals(result, number.display(showPlus))
     }

@@ -109,7 +109,7 @@ data class MixedDice(
         var isFirst = !showPlus
 
         dice.entries
-            .sortedBy { it.key }
+            .sortedByDescending { it.key }
             .forEach { (type, number) ->
                 if (isFirst) {
                     isFirst = false
