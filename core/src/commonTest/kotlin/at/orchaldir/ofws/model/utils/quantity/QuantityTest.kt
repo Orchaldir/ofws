@@ -90,7 +90,19 @@ class QuantityTest {
         display(FixedNumber(-5), false, "-5")
     }
 
-    private fun display(number: FixedNumber, showPlus: Boolean, result: String) {
+    @Test
+    fun `Display dice with plus`() {
+        display(Dice(3, DieType.D6, 2), true, "+3d6+2")
+        display(Dice(-3, DieType.D6, 2), true, "-3d6+2")
+    }
+
+    @Test
+    fun `Display dice without plus`() {
+        display(Dice(3, DieType.D6, 2), false, "3d6+2")
+        display(Dice(-3, DieType.D6, 2), false, "-3d6+2")
+    }
+
+    private fun display(number: Quantity, showPlus: Boolean, result: String) {
         assertEquals(result, number.display(showPlus))
     }
 
