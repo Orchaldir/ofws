@@ -27,7 +27,7 @@ sealed class Quantity {
     fun display(showPlus: Boolean, dieSymbol: String = "d"): String = when (this) {
         is FixedNumber -> display(number, showPlus)
         is Dice -> display(dice, modifier, showPlus, type.display(dieSymbol))
-        is MixedDice -> displayMixedDice(dieSymbol)
+        is MixedDice -> displayMixedDice(dieSymbol, showPlus)
     }
 }
 
@@ -106,18 +106,14 @@ data class MixedDice(
 
     fun displayMixedDice(dieSymbol: String = "d", showPlus: Boolean = false): String {
         var string = ""
-        var isFirst = !showPlus
+        var currentShowPlus = showPlus
 
         dice.entries
             .sortedByDescending { it.key }
             .forEach { (type, number) ->
-                if (isFirst) {
-                    isFirst = false
-                } else if (number > 0) {
-                    string += "+"
-                }
+                string += display(number, 0, currentShowPlus, type.display(dieSymbol))
 
-                string += display(number, 0, showPlus, type.display(dieSymbol))
+                currentShowPlus = true
             }
 
         return string + display(0, modifier, showPlus)
