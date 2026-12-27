@@ -79,13 +79,19 @@ class QuantityTest {
     }
 
     @Test
-    fun `Display a fixed number without plus`() {
-        assertDisplay(FixedNumber(6), "6")
-        assertDisplay(FixedNumber(-5), "-5")
+    fun `Display a fixed number with plus`() {
+        display(FixedNumber(6), true, "+6")
+        display(FixedNumber(-5), true, "-5")
     }
 
-    private fun assertDisplay(number: FixedNumber, result: String) {
-        assertEquals(result, number.display(false))
+    @Test
+    fun `Display a fixed number without plus`() {
+        display(FixedNumber(6), false, "6")
+        display(FixedNumber(-5), false, "-5")
+    }
+
+    private fun display(number: FixedNumber, showPlus: Boolean, result: String) {
+        assertEquals(result, number.display(showPlus))
     }
 
 }
