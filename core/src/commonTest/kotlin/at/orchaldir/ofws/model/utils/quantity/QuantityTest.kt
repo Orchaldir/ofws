@@ -78,4 +78,14 @@ class QuantityTest {
         assertEquals(result, mixed.addNumber(input))
     }
 
+    @Test
+    fun `Display a fixed number without plus`() {
+        assertDisplay(FixedNumber(6), "6")
+        assertDisplay(FixedNumber(-5), "-5")
+    }
+
+    private fun assertDisplay(number: FixedNumber, result: String) {
+        assertEquals(result, number.display(false))
+    }
+
 }
