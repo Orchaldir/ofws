@@ -18,15 +18,17 @@ fun <K : Enum<K>, V> EditMap(
 
     SpacedColumn {
         keys.forEach { key ->
+            val value = current[key]
+
             SpacedRow {
-                DeleteIconButton(canDelete) {
+                DeleteIconButton(canDelete && value != null) {
                     current.remove(key)
 
                     update()
                 }
 
                 Field(key.toString()) {
-                    editValue(current[key]) {
+                    editValue(value) {
                         if (it != null) {
                             current[key] = it
                         } else {
