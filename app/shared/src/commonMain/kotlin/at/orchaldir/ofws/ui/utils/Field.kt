@@ -9,6 +9,14 @@ import at.orchaldir.ofws.utils.Element
 import at.orchaldir.ofws.utils.Id
 
 @Composable
+fun FieldText(
+    label: String,
+    text: String,
+) = Field(label) {
+    Text(text)
+}
+
+@Composable
 fun Field(
     label: String,
     content: @Composable () -> Unit,

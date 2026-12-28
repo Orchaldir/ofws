@@ -17,6 +17,14 @@ import at.orchaldir.ofws.utils.doNothing
 // show
 
 @Composable
+fun ShowAttackEffect(
+    state: GuiState,
+    effect: AttackEffect,
+) = Field("Attack Effect") {
+    DisplayAttackEffect(state, effect)
+}
+
+@Composable
 fun DisplayAttackEffect(
     state: GuiState,
     effect: AttackEffect,
@@ -43,7 +51,6 @@ fun DisplayAttackEffect(
 fun EditAttackEffect(
     state: GuiState,
     effect: AttackEffect,
-    label: String = "Effect",
     onChange: (AttackEffect) -> Unit,
 ) {
     var type by remember { mutableStateOf(effect.getType()) }
@@ -70,7 +77,7 @@ fun EditAttackEffect(
         onChange(data)
     }
 
-    EditDetails(label) {
+    EditDetails("Attack Effect") {
         SelectValue(AttackEffectType.entries, type) {
             type = it
             update()
