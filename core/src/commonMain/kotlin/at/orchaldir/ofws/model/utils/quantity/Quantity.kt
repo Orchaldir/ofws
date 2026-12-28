@@ -32,7 +32,7 @@ sealed class Quantity {
 }
 
 @Serializable
-@SerialName("Not")
+@SerialName("Number")
 data class FixedNumber(
     val number: Int,
 ) : Quantity() {

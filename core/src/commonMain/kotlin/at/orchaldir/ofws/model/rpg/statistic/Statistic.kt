@@ -27,7 +27,7 @@ data class Statistic(
     val id: StatisticId,
     val type: StatisticTypeId,
     val name: Name = Name.init(id),
-    val base: StatisticBasedValue = FixedNumber(0),
+    val base: StatisticBasedValue = FixedValue(0),
     val cost: StatisticCost = UndefinedStatisticCost,
     val unit: UnitOfMeasurement = Unitless,
     val limit: StatisticLimit = UndefinedStatisticLimit,

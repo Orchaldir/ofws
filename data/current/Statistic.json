@@ -65,7 +65,7 @@
    "name": "Level",
    "base": {
     "#type": "Fixed",
-    "default": 1
+    "number": 1
    },
    "limit": {
     "#type": "Absolute",
@@ -135,7 +135,7 @@
    "name": "Hold",
    "base": {
     "#type": "Fixed",
-    "default": 14
+    "number": 14
    }
   },
   "app_4": {
@@ -144,7 +144,7 @@
    "name": "Blast",
    "base": {
     "#type": "Fixed",
-    "default": 15
+    "number": 15
    }
   },
   "app_5": {
@@ -153,7 +153,7 @@
    "name": "Spell",
    "base": {
     "#type": "Fixed",
-    "default": 16
+    "number": 16
    }
   },
   "app_6": {
@@ -174,7 +174,7 @@
    "name": "Hit Points",
    "base": {
     "#type": "Fixed",
-    "default": 1
+    "number": 1
    },
    "limit": {
     "#type": "Absolute",
@@ -202,7 +202,7 @@
    "name": "Morale",
    "base": {
     "#type": "Fixed",
-    "default": 1
+    "number": 1
    },
    "limit": {
     "#type": "Absolute",

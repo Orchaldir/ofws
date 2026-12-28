@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 
 class StatblockResolveTest {
 
-    private val attribute0 = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0, base = FixedNumber(10))
+    private val attribute0 = Statistic(STATISTIC_ID_0, STATISTIC_TYPE_ID_0, base = FixedValue(10))
     private val attribute1 = Statistic(STATISTIC_ID_1, STATISTIC_TYPE_ID_0)
     private val state = ElementState(
         Storage(listOf(attribute0, attribute1))
@@ -92,7 +92,7 @@ class StatblockResolveTest {
         val base = SumOfValues(
             listOf(
                 StatisticLookup(STATISTIC_ID_0),
-                FixedNumber(20)
+                FixedValue(20)
             )
         )
 
@@ -104,7 +104,7 @@ class StatblockResolveTest {
         val base = ProductOfValues(
             listOf(
                 StatisticLookup(STATISTIC_ID_0),
-                FixedNumber(20)
+                FixedValue(20)
             )
         )
 
@@ -115,7 +115,7 @@ class StatblockResolveTest {
     fun `Resolve a division`() {
         val base = DivisionOfValues(
             StatisticLookup(STATISTIC_ID_0),
-            FixedNumber(2),
+            FixedValue(2),
         )
 
         assertDerivedStatistic(base, 9, mapOf(STATISTIC_ID_1 to 4))
