@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.rpg.combat.Attacks
+import at.orchaldir.ofws.model.rpg.combat.UndefinedAttacks
 import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
 import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
 import at.orchaldir.ofws.model.utils.name.Name
@@ -26,6 +28,7 @@ data class CharacterTemplate(
     val id: CharacterTemplateId,
     val name: Name = Name.init(id),
     val statblock: StatblockLookup = UndefinedStatblockLookup,
+    val attacks: Attacks = UndefinedAttacks,
 ) : Element<CharacterTemplateId> {
 
     override fun id() = id
