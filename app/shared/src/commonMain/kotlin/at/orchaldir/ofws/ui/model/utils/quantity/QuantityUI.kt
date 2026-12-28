@@ -72,7 +72,7 @@ fun EditQuantity(
         val data = when (type) {
             QuantityType.Constant -> Constant(number)
             QuantityType.Dice -> Dice(dice, dieType, number)
-            QuantityType.MixedDice -> MixedDice(emptyMap(), number)
+            QuantityType.MixedDice -> MixedDice(mixedDies, number)
         }
 
         onChange(data)
@@ -102,17 +102,21 @@ fun EditQuantity(
                     update()
                 }
             }
-            QuantityType.MixedDice -> EditMap(
-                mixedDies,
-                1,
-                {
-                    mixedDies = it
+            QuantityType.MixedDice -> {
+                DisplayQuantity(MixedDice(mixedDies, number), false)
+                EditMap(
+                    DieType.entries,
+                    mixedDies,
+                    1,
+                    {
+                        mixedDies = it
 
-                    update()
-                }
-            ) { dieNumber, updateDieNumber ->
-                SelectOptionalInt(dieNumber, null, range.dice) {
-                    updateDieNumber(it)
+                        update()
+                    }
+                ) { dieNumber, updateDieNumber ->
+                    SelectOptionalInt(dieNumber, null, range.dice) {
+                        updateDieNumber(it)
+                    }
                 }
             }
         }
