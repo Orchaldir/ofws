@@ -52,7 +52,7 @@ data class Statblock(
         }
 
         is FixedQuantity -> error("Fixed Quantity is unsupported by Statblock!")
-        is FixedValue -> base.number
+        is FixedNumber -> base.number
         is NumberLookup -> {
             val lookupIndex = resolve(state, base.statistic) ?: return null
 

@@ -4,7 +4,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.utils.quantity.Dice
 import at.orchaldir.ofws.model.utils.quantity.DieType
-import at.orchaldir.ofws.model.utils.quantity.FixedNumber
+import at.orchaldir.ofws.model.utils.quantity.Constant
 import at.orchaldir.ofws.model.utils.quantity.MixedDice
 import at.orchaldir.ofws.model.utils.quantity.Quantity
 import at.orchaldir.ofws.model.utils.quantity.QuantityRange
@@ -12,7 +12,6 @@ import at.orchaldir.ofws.model.utils.quantity.QuantityType
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.EditMap
 import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
 import at.orchaldir.ofws.ui.utils.SelectOptionalInt
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.utils.doNothing
@@ -42,7 +41,7 @@ fun EditQuantity(
     var dice by remember {
         val value = when (quantity) {
             is Dice -> quantity.dice
-            is FixedNumber -> 0
+            is Constant -> 0
             is MixedDice -> 0
         }
         mutableStateOf(value)
@@ -57,7 +56,7 @@ fun EditQuantity(
     var number by remember {
         val value = when (quantity) {
             is Dice -> quantity.modifier
-            is FixedNumber -> quantity.number
+            is Constant -> quantity.number
             is MixedDice -> quantity.modifier
         }
         mutableStateOf(value)
@@ -71,7 +70,7 @@ fun EditQuantity(
     }
     val update: () -> Unit = {
         val data = when (type) {
-            QuantityType.Fixed -> FixedNumber(number)
+            QuantityType.Constant -> Constant(number)
             QuantityType.Dice -> Dice(dice, dieType, number)
             QuantityType.MixedDice -> MixedDice(emptyMap(), number)
         }
@@ -86,7 +85,7 @@ fun EditQuantity(
         }
 
         when (type) {
-            QuantityType.Fixed -> doNothing()
+            QuantityType.Constant -> doNothing()
             QuantityType.Dice -> {
                 SelectInt(
                     dice,

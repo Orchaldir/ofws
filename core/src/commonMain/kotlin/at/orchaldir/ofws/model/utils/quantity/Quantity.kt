@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 enum class QuantityType {
-    Fixed,
+    Constant,
     Dice,
     MixedDice,
 }
@@ -13,32 +13,32 @@ enum class QuantityType {
 sealed class Quantity {
 
     fun add(other: Quantity): Quantity = when (this) {
-        is FixedNumber -> addNumber(other)
+        is Constant -> addNumber(other)
         is Dice -> addNumber(other)
         is MixedDice -> addNumber(other)
     }
 
     fun getType() = when (this) {
-        is FixedNumber -> QuantityType.Fixed
+        is Constant -> QuantityType.Constant
         is Dice -> QuantityType.Dice
         is MixedDice -> QuantityType.MixedDice
     }
 
     fun display(showPlus: Boolean, dieSymbol: String = "d"): String = when (this) {
-        is FixedNumber -> display(number, showPlus)
+        is Constant -> display(number, showPlus)
         is Dice -> display(dice, modifier, showPlus, type.display(dieSymbol))
         is MixedDice -> displayMixedDice(dieSymbol, showPlus)
     }
 }
 
 @Serializable
-@SerialName("Number")
-data class FixedNumber(
+@SerialName("Constant")
+data class Constant(
     val number: Int,
 ) : Quantity() {
 
     fun addNumber(other: Quantity) = when (other) {
-        is FixedNumber -> FixedNumber(number + other.number)
+        is Constant -> Constant(number + other.number)
         is Dice -> other.copy(modifier = number + other.modifier)
         is MixedDice -> other.copy(modifier = number + other.modifier)
     }
@@ -54,7 +54,7 @@ data class Dice(
 ) : Quantity() {
 
     fun addNumber(other: Quantity) = when (other) {
-        is FixedNumber -> copy(modifier = other.number + modifier)
+        is Constant -> copy(modifier = other.number + modifier)
         is Dice -> if (type == other.type) {
             Dice(dice + other.dice, type, modifier + other.modifier)
         } else {
@@ -79,7 +79,7 @@ data class MixedDice(
 ) : Quantity() {
 
     fun addNumber(other: Quantity) = when (other) {
-        is FixedNumber -> copy(modifier = other.number + modifier)
+        is Constant -> copy(modifier = other.number + modifier)
         is Dice -> add(other.dice, other.type, other.modifier)
         is MixedDice -> {
             val combined = other.dice.toMutableMap()

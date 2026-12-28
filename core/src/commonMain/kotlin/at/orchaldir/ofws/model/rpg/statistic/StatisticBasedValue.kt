@@ -11,8 +11,8 @@ import kotlinx.serialization.Serializable
 
 enum class StatisticBasedValueType {
     Division,
+    FixedNumber,
     FixedQuantity,
-    FixedValue,
     Lookup,
     Product,
     Statistic,
@@ -24,8 +24,8 @@ sealed class StatisticBasedValue {
 
     fun getType() = when (this) {
         is DivisionOfValues -> StatisticBasedValueType.Division
+        is FixedNumber -> StatisticBasedValueType.FixedNumber
         is FixedQuantity -> StatisticBasedValueType.FixedQuantity
-        is FixedValue -> StatisticBasedValueType.FixedValue
         is NumberLookup -> StatisticBasedValueType.Lookup
         is ProductOfValues -> StatisticBasedValueType.Product
         is StatisticLookup -> StatisticBasedValueType.Statistic
@@ -34,8 +34,8 @@ sealed class StatisticBasedValue {
 
     fun isBasedOn(other: StatisticId): Boolean = when (this) {
         is DivisionOfValues -> dividend.isBasedOn(other) || divisor.isBasedOn(other)
+        is FixedNumber -> false
         is FixedQuantity -> false
-        is FixedValue -> false
         is NumberLookup -> statistic == other
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
@@ -48,8 +48,8 @@ sealed class StatisticBasedValue {
             divisor.processStatistics(process)
         }
 
+        is FixedNumber -> doNothing()
         is FixedQuantity -> doNothing()
-        is FixedValue -> doNothing()
         is NumberLookup -> process(statistic)
         is ProductOfValues -> values.forEach { it.processStatistics(process) }
         is StatisticLookup -> process(statistic)
@@ -62,8 +62,8 @@ sealed class StatisticBasedValue {
             divisor.validate(state, usedIds)
         }
 
+        is FixedNumber -> doNothing()
         is FixedQuantity -> doNothing()
-        is FixedValue -> doNothing()
         is NumberLookup -> validateStatistic(state, statistic, usedIds)
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
         is StatisticLookup -> validateStatistic(state, statistic, usedIds)
@@ -97,15 +97,15 @@ data class DivisionOfValues(
 ) : StatisticBasedValue()
 
 @Serializable
-@SerialName("Quantity")
-data class FixedQuantity(
-    val quantity: Quantity,
+@SerialName("Fixed")
+data class FixedNumber(
+    val number: Int,
 ) : StatisticBasedValue()
 
 @Serializable
-@SerialName("Fixed")
-data class FixedValue(
-    val number: Int,
+@SerialName("Quantity")
+data class FixedQuantity(
+    val quantity: Quantity,
 ) : StatisticBasedValue()
 
 @Serializable

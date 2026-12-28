@@ -10,7 +10,7 @@ class QuantityTest {
     private val otherType = DieType.D20
 
     // input
-    private val fixedNumber = FixedNumber(42)
+    private val constant = Constant(42)
     private val diceWithStandardType = Dice(30, standardType, 10)
     private val diceWithOtherType = Dice(300, otherType, 100)
     private val mixed = MixedDice(mapOf(standardType to 4000, otherType to 3000), 1000)
@@ -23,23 +23,23 @@ class QuantityTest {
 
     @Test
     fun `Add a fixed number to a fixed number`() {
-        assertEquals(FixedNumber(84), fixedNumber.addNumber(fixedNumber))
+        assertEquals(Constant(84), constant.addNumber(constant))
     }
 
     @Test
     fun `Add dice to a fixed number`() {
-        assertEquals(notRandomPlusDice, fixedNumber.addNumber(diceWithOtherType))
+        assertEquals(notRandomPlusDice, constant.addNumber(diceWithOtherType))
     }
 
     @Test
     fun `Add mixed dice to a fixed number`() {
-        assertEquals(notRandomPlusMixed, fixedNumber.addNumber(mixed))
+        assertEquals(notRandomPlusMixed, constant.addNumber(mixed))
     }
 
 
     @Test
     fun `Add a fixed number to dice`() {
-        assertEquals(notRandomPlusDice, diceWithOtherType.addNumber(fixedNumber))
+        assertEquals(notRandomPlusDice, diceWithOtherType.addNumber(constant))
     }
 
     @Test
@@ -62,7 +62,7 @@ class QuantityTest {
 
     @Test
     fun `Add a fixed number to mixed dice`() {
-        assertEquals(notRandomPlusMixed, mixed.addNumber(fixedNumber))
+        assertEquals(notRandomPlusMixed, mixed.addNumber(constant))
     }
 
     @Test
@@ -80,14 +80,14 @@ class QuantityTest {
 
     @Test
     fun `Display a fixed number with plus`() {
-        display(FixedNumber(6), true, "+6")
-        display(FixedNumber(-5), true, "-5")
+        display(Constant(6), true, "+6")
+        display(Constant(-5), true, "-5")
     }
 
     @Test
     fun `Display a fixed number without plus`() {
-        display(FixedNumber(6), false, "6")
-        display(FixedNumber(-5), false, "-5")
+        display(Constant(6), false, "6")
+        display(Constant(-5), false, "-5")
     }
 
     @Test

@@ -53,7 +53,7 @@ class StatisticValidateTest {
 
     @Test
     fun `Product requires at least 2 entries`() {
-        val product = ProductOfValues(listOf(FixedValue(2)))
+        val product = ProductOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, product)
 
         invalid(statistic, "Product requires at least 2 entries!")
@@ -61,7 +61,7 @@ class StatisticValidateTest {
 
     @Test
     fun `Sum requires at least 2 entries`() {
-        val sum = SumOfValues(listOf(FixedValue(2)))
+        val sum = SumOfValues(listOf(FixedNumber(2)))
         val statistic = createStatistic(STATISTIC_ID_0, sum)
 
         invalid(statistic, "Sum requires at least 2 entries!")

@@ -9,7 +9,7 @@ import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
-import at.orchaldir.ofws.model.utils.quantity.FixedNumber
+import at.orchaldir.ofws.model.utils.quantity.Constant
 import at.orchaldir.ofws.model.utils.quantity.QuantityRange
 import at.orchaldir.ofws.ui.model.utils.EditLookup
 import at.orchaldir.ofws.ui.model.utils.ShowLookup
@@ -67,7 +67,7 @@ private fun InternalStatisticBasedValue(
             isTopLevel,
         )
 
-        is FixedValue -> Text(value.number.toString())
+        is FixedNumber -> Text(value.number.toString())
         is FixedQuantity -> DisplayQuantity(value.quantity, false)
         is NumberLookup -> SpacedRow {
             Text("Lookup")
@@ -132,12 +132,12 @@ fun EditStatisticBasedValue(
     label: String? = null,
     onChange: (StatisticBasedValue) -> Unit,
 ) {
-    val defaultValue = FixedValue(1)
+    val defaultValue = FixedNumber(1)
     var type by remember { mutableStateOf(value.getType()) }
-    var fixedValue by remember {
+    var fixedNumber by remember {
         mutableStateOf(
             when (value) {
-                is FixedValue -> value.number
+                is FixedNumber -> value.number
                 else -> 0
             }
         )
@@ -146,7 +146,7 @@ fun EditStatisticBasedValue(
         mutableStateOf(
             when (value) {
                 is FixedQuantity -> value.quantity
-                else -> FixedNumber(0)
+                else -> Constant(0)
             }
         )
     }
@@ -195,7 +195,7 @@ fun EditStatisticBasedValue(
     val update: () -> Unit = {
         val data = when (type) {
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
-            StatisticBasedValueType.FixedValue -> FixedValue(fixedValue)
+            StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
             StatisticBasedValueType.FixedQuantity -> FixedQuantity(quantity)
             StatisticBasedValueType.Lookup -> NumberLookup(statisticId, lookup)
             StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
@@ -226,12 +226,12 @@ fun EditStatisticBasedValue(
                 }
             }
 
-            StatisticBasedValueType.FixedValue -> SelectInt(
-                fixedValue,
+            StatisticBasedValueType.FixedNumber -> SelectInt(
+                fixedNumber,
                 "Number",
                 valueRange,
             ) {
-                fixedValue = it
+                fixedNumber = it
                 update()
             }
 
