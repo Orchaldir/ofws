@@ -93,9 +93,13 @@ fun EditQuantity(
                     range.dice,
                 ) {
                     dice = it
+
+                    update()
                 }
                 SelectValue(DieType.entries, dieType) {
                     dieType = it
+
+                    update()
                 }
             }
             QuantityType.MixedDice -> EditMap(
@@ -119,6 +123,8 @@ fun EditQuantity(
             range.modifier,
         ) {
             number = it
+
+            update()
         }
     }
 }
