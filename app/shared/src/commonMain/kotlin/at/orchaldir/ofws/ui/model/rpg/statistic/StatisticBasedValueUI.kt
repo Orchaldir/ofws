@@ -127,6 +127,19 @@ private fun DisplayValues(
 
 @Composable
 fun EditStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+    label: String? = null,
+    onChange: (StatisticBasedValue) -> Unit,
+) = EditStatisticBasedValue(
+    state.elements().getStatisticStorage().getAll().toList(),
+    value,
+    label,
+    onChange,
+)
+
+@Composable
+fun EditStatisticBasedValue(
     statistics: List<Statistic>,
     value: StatisticBasedValue,
     label: String? = null,
