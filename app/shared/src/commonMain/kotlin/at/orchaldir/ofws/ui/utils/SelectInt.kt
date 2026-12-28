@@ -48,7 +48,7 @@ fun SelectOptionalInt(
     val rangeText = displayRangeInt(range)
 
     TextField(
-        value = value.toString(),
+        value = value?.toString() ?: "",
         onValueChange = {
             onChange(formatter.cleanup(it))
         },
