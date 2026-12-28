@@ -23,15 +23,28 @@ fun SelectInt(
     onChange,
 )
 
-
 @Composable
 fun SelectInt(
     value: Int,
     label: String?,
     range: RangeInt,
     onChange: (Int) -> Unit,
+) = SelectOptionalInt(
+    value,
+    label,
+    range,
 ) {
-    val formatter = NumberFormatter(range)
+    onChange(it ?: 0)
+}
+
+@Composable
+fun SelectOptionalInt(
+    value: Int?,
+    label: String?,
+    range: RangeInt,
+    onChange: (Int?) -> Unit,
+) {
+    val formatter = NumberFormatter(range, null)
     val rangeText = displayRangeInt(range)
 
     TextField(

@@ -4,10 +4,10 @@ import at.orchaldir.ofws.model.utils.math.RangeInt
 
 data class NumberFormatter(
     val range: RangeInt,
-    val default: Int = 0,
+    val default: Int? = 0,
 ) {
 
-    fun cleanup(input: String): Int {
+    fun cleanup(input: String): Int? {
         val sb = StringBuilder()
         var isFirst = true
 

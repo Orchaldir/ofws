@@ -10,8 +10,10 @@ import at.orchaldir.ofws.model.utils.quantity.Quantity
 import at.orchaldir.ofws.model.utils.quantity.QuantityRange
 import at.orchaldir.ofws.model.utils.quantity.QuantityType
 import at.orchaldir.ofws.ui.utils.EditDetails
+import at.orchaldir.ofws.ui.utils.EditMap
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.SelectNotEmptyString
+import at.orchaldir.ofws.ui.utils.SelectOptionalInt
 import at.orchaldir.ofws.ui.utils.SelectValue
 import at.orchaldir.ofws.utils.doNothing
 
@@ -60,6 +62,13 @@ fun EditQuantity(
         }
         mutableStateOf(value)
     }
+    var mixedDies by remember {
+        val value = when (quantity) {
+            is MixedDice -> quantity.dice
+            else -> emptyMap()
+        }
+        mutableStateOf(value)
+    }
     val update: () -> Unit = {
         val data = when (type) {
             QuantityType.Fixed -> FixedNumber(number)
@@ -90,7 +99,19 @@ fun EditQuantity(
                     dieType = it
                 }
             }
-            QuantityType.MixedDice -> doNothing()
+            QuantityType.MixedDice -> EditMap(
+                mixedDies,
+                1,
+                {
+                    mixedDies = it
+
+                    update()
+                }
+            ) { dieNumber, updateDieNumber ->
+                SelectOptionalInt(dieNumber, null, range.dice) {
+                    updateDieNumber(it)
+                }
+            }
         }
 
         SelectInt(
