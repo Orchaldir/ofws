@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui.model.rpg.combat
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.combat.MeleeAttack
+import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.FieldText
 import at.orchaldir.ofws.ui.utils.SelectText
@@ -27,7 +28,7 @@ fun EditMeleeAttack(
     attack: MeleeAttack,
     onChange: (MeleeAttack) -> Unit,
 ) {
-    var name by remember { mutableStateOf(attack.name) }
+    var name by remember { mutableStateOf(attack.name.text) }
     var effect by remember { mutableStateOf(attack.effect) }
     val update: () -> Unit = {
         val data = MeleeAttack(name, effect)
