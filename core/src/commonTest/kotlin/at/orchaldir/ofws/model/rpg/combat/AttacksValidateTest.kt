@@ -51,4 +51,18 @@ class AttacksValidateTest {
             attacks.validate(state)
         }
     }
+
+    @Test
+    fun `Count of simple attacks must be greater 0`() {
+        val damage = Damage(StatisticLookup(STATISTIC_ID_0), DAMAGE_TYPE_ID_0)
+        val attack = MeleeAttack(effect = damage)
+
+        (-1..0).forEach { count ->
+            val attacks = SimpleAttack(attack, count)
+
+            assertIllegalArgument("Count of simple attacks must be greater 0!") {
+                attacks.validate(state)
+            }
+        }
+    }
 }

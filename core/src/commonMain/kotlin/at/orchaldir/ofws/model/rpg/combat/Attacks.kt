@@ -35,7 +35,12 @@ sealed class Attacks {
 
     fun validate(state: ServerState): Unit = when (this) {
         is AttackAlternatives -> list.forEach { it.validate(state) }
-        is SimpleAttack -> attack.validate(state)
+        is SimpleAttack -> {
+            attack.validate(state)
+            require(count > 0) {
+                "Count of simple attacks must be greater 0!"
+            }
+        }
         UndefinedAttacks -> doNothing()
     }
 }
