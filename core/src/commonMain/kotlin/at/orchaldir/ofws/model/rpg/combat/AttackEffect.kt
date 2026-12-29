@@ -1,7 +1,9 @@
 package at.orchaldir.ofws.model.rpg.combat
 
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -26,6 +28,11 @@ sealed class AttackEffect {
     fun contains(statistic: StatisticId) = when (this) {
         is Damage -> amount.isBasedOn(statistic)
         is UndefinedAttackEffect -> false
+    }
+
+    fun validate(state: ServerState) = when (this) {
+        is Damage -> amount.validate(state, emptyList())
+        UndefinedAttackEffect -> doNothing()
     }
 }
 

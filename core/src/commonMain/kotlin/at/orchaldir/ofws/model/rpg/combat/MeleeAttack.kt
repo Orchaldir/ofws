@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.model.rpg.combat
 
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import kotlinx.serialization.Serializable
 
@@ -10,4 +11,6 @@ data class MeleeAttack(
 ) {
     fun contains(type: DamageTypeId) = effect.contains(type)
     fun contains(statistic: StatisticId) = effect.contains(statistic)
+
+    fun validate(state: ServerState) = effect.validate(state)
 }

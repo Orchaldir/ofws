@@ -1,6 +1,8 @@
 package at.orchaldir.ofws.model.rpg.combat
 
+import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
+import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -29,6 +31,12 @@ sealed class Attacks {
         is AttackAlternatives -> list.any { it.contains(statistic) }
         is SimpleAttack -> attack.contains(statistic)
         UndefinedAttacks -> false
+    }
+
+    fun validate(state: ServerState): Unit = when (this) {
+        is AttackAlternatives -> list.forEach { it.validate(state) }
+        is SimpleAttack -> attack.validate(state)
+        UndefinedAttacks -> doNothing()
     }
 }
 

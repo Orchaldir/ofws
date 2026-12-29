@@ -46,6 +46,7 @@ data class CharacterTemplate(
     override fun validate(state: ServerState) = validate(state, listOf(id))
 
     fun validate(state: ServerState, usedIds: List<CharacterTemplateId>) {
+        attacks.validate(state)
         statblock.validate(state, usedIds)
     }
 
