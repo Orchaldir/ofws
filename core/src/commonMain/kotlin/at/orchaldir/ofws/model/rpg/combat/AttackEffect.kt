@@ -31,7 +31,10 @@ sealed class AttackEffect {
     }
 
     fun validate(state: ServerState) = when (this) {
-        is Damage -> amount.validate(state, emptyList())
+        is Damage -> {
+            amount.validate(state, emptyList())
+            state.elements.getDamageTypeStorage().require(damageType)
+        }
         UndefinedAttackEffect -> doNothing()
     }
 }

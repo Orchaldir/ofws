@@ -41,4 +41,14 @@ class AttacksValidateTest {
             attacks.validate(state)
         }
     }
+
+    @Test
+    fun `Cannot use an unknown damage type`() {
+        val damage = Damage(StatisticLookup(STATISTIC_ID_0), DAMAGE_TYPE_ID_UNKNOWN)
+        val attacks = SimpleAttack(MeleeAttack(effect = damage))
+
+        assertIllegalArgument("Requires unknown Damage Type test_99!") {
+            attacks.validate(state)
+        }
+    }
 }
