@@ -297,7 +297,7 @@ fun EditStatisticBasedValue(
                     {
                         defaultValue
                     },
-                ) { entry, updateEntry ->
+                ) { _, entry, updateEntry ->
                     EditStatisticBasedValue(statistics, entry) { updatedEntry ->
                         updateEntry(updatedEntry)
                     }

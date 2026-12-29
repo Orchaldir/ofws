@@ -10,7 +10,7 @@ fun <T> EditList(
     range: RangeInt,
     onChange: (List<T>) -> Unit,
     addValue: (Int) -> T,
-    editValue: @Composable (T, (T) -> Unit) -> Unit,
+    editValue: @Composable (Int, T, (T) -> Unit) -> Unit,
 ) = EditList(
     values,
     range.min,
@@ -27,7 +27,7 @@ fun <T> EditList(
     maxSize: Int,
     onChange: (List<T>) -> Unit,
     addValue: (Int) -> T,
-    editValue: @Composable (T, (T) -> Unit) -> Unit,
+    editValue: @Composable (Int, T, (T) -> Unit) -> Unit,
 ) {
     val current = remember { values.withIndex().toList().toMutableStateList() }
     var next by remember { mutableStateOf(values.size) }
@@ -48,7 +48,7 @@ fun <T> EditList(
                     update()
                 }
 
-                editValue(entry.value) {
+                editValue(index, entry.value) {
                     current[index] = IndexedValue(entry.index, it)
 
                     update()

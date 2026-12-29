@@ -8,23 +8,26 @@ import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.doNothing
 
+fun alternativeLabel(index: Int) = "${index+1}.Alternative"
+
 // show
 
 @Composable
 fun ShowAttacks(
     state: GuiState,
     attacks: Attacks,
-): Unit = ShowDetails("Attacks") {
+    label: String = "Attacks",
+): Unit = ShowDetails(label) {
     Field("Type", attacks.getType())
 
     when (attacks) {
         is AttackAlternatives -> {
-            attacks.list.forEach {
-                ShowAttacks(state, it)
+            attacks.list.withIndex().forEach { (index, alternative) ->
+                ShowAttacks(state, alternative, alternativeLabel(index))
             }
         }
         is SimpleAttack -> SpacedRow {
-            Text(attacks.count.toString())
+            Text("${attacks.count} x ")
             ShowMeleeAttack(state, attacks.attack)
         }
         UndefinedAttacks -> doNothing()
@@ -37,6 +40,7 @@ fun ShowAttacks(
 fun EditAttacks(
     state: GuiState,
     attacks: Attacks,
+    label: String = "Attacks",
     onChange: (Attacks) -> Unit,
 ) {
     var type by remember { mutableStateOf(attacks.getType()) }
@@ -72,7 +76,7 @@ fun EditAttacks(
     }
     val countRange = RangeInt(1, 100)
 
-    EditDetails("Attacks") {
+    EditDetails(label) {
         SelectValue(AttacksType.entries, type) {
             type = it
             update()
@@ -89,9 +93,9 @@ fun EditAttacks(
                 {
                     SimpleAttack()
                 },
-            ) { a, updateAttack ->
-                EditAttacks(state, a) {
-                    updateAttack(it)
+            ) { index, alternative, updateAlternative ->
+                EditAttacks(state, alternative, alternativeLabel(index)) {
+                    updateAlternative(it)
                 }
             }
             AttacksType.Simple -> {
