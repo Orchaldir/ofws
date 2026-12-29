@@ -205,8 +205,8 @@ fun EditStatisticBasedValue(
 
         onChange(data)
     }
-    val valueRange = RangeInt(100)
-    val quantityRange = QuantityRange(valueRange, valueRange)
+    val numberRange = RangeInt(100)
+    val quantityRange = QuantityRange(numberRange, numberRange)
 
     EditDetails(label) {
         SelectValue(allowedTypes, type) {
@@ -229,7 +229,7 @@ fun EditStatisticBasedValue(
             StatisticBasedValueType.FixedNumber -> SelectInt(
                 fixedNumber,
                 "Number",
-                valueRange,
+                numberRange,
             ) {
                 fixedNumber = it
                 update()
@@ -256,7 +256,7 @@ fun EditStatisticBasedValue(
                     SelectInt(
                         entry.value,
                         null,
-                        valueRange,
+                        numberRange,
                     ) {
                         lookup = lookup.updateValue(entry.until, it)
                         update()
