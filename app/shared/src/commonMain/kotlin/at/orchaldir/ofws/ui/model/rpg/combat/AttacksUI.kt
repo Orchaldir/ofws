@@ -8,7 +8,7 @@ import at.orchaldir.ofws.model.utils.math.RangeInt
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.doNothing
 
-fun alternativeLabel(index: Int) = "${index+1}.Alternative"
+fun alternativeLabel(index: Int) = "${index + 1}.Alternative"
 
 // show
 
@@ -26,6 +26,7 @@ fun ShowAttacks(
                 ShowAttacks(state, alternative, alternativeLabel(index))
             }
         }
+
         is SimpleAttack -> if (attacks.count > 1) {
             SpacedRow {
                 Text("${attacks.count} x ")
@@ -34,6 +35,7 @@ fun ShowAttacks(
         } else {
             ShowMeleeAttack(state, attacks.attack)
         }
+
         UndefinedAttacks -> doNothing()
     }
 }
@@ -50,13 +52,14 @@ fun DisplayAttacks(
 private fun InternalAttacks(
     state: GuiState,
     attacks: Attacks,
-): Unit = when ( attacks) {
+): Unit = when (attacks) {
     is AttackAlternatives -> attacks.list.withIndex().forEach { (index, alternate) ->
         if (index > 0) {
             Text("or")
         }
         InternalAttacks(state, alternate)
     }
+
     is SimpleAttack -> if (attacks.count > 1) {
         ShowInt(attacks.count)
         Text("x")
@@ -64,6 +67,7 @@ private fun InternalAttacks(
     } else {
         DisplayMeleeAttack(state, attacks.attack)
     }
+
     UndefinedAttacks -> doNothing()
 }
 
@@ -87,7 +91,7 @@ fun EditAttacks(
     var attack by remember {
         val value = when (attacks) {
             is SimpleAttack -> attacks.attack
-            else -> MeleeAttack("Attack")
+            else -> MeleeAttack.init("Attack")
         }
         mutableStateOf(value)
     }
@@ -132,6 +136,7 @@ fun EditAttacks(
                     updateAlternative(it)
                 }
             }
+
             AttacksType.Simple -> {
                 SelectInt(count, "Count", countRange) {
                     count = it
@@ -142,6 +147,7 @@ fun EditAttacks(
                     update()
                 }
             }
+
             AttacksType.Undefined -> doNothing()
         }
     }

@@ -3,11 +3,8 @@ package at.orchaldir.ofws.model.character
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.combat.Attacks
 import at.orchaldir.ofws.model.rpg.combat.UndefinedAttacks
-import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
 import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
-import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
-import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getCharacterTemplatesBasedOn

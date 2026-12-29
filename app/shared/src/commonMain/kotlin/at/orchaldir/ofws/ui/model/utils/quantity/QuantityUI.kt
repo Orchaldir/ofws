@@ -2,18 +2,8 @@ package at.orchaldir.ofws.ui.model.utils.quantity
 
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import at.orchaldir.ofws.model.utils.quantity.Dice
-import at.orchaldir.ofws.model.utils.quantity.DieType
-import at.orchaldir.ofws.model.utils.quantity.Constant
-import at.orchaldir.ofws.model.utils.quantity.MixedDice
-import at.orchaldir.ofws.model.utils.quantity.Quantity
-import at.orchaldir.ofws.model.utils.quantity.QuantityRange
-import at.orchaldir.ofws.model.utils.quantity.QuantityType
-import at.orchaldir.ofws.ui.utils.EditDetails
-import at.orchaldir.ofws.ui.utils.EditMap
-import at.orchaldir.ofws.ui.utils.SelectInt
-import at.orchaldir.ofws.ui.utils.SelectOptionalInt
-import at.orchaldir.ofws.ui.utils.SelectValue
+import at.orchaldir.ofws.model.utils.quantity.*
+import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.utils.doNothing
 
 // display
@@ -102,6 +92,7 @@ fun EditQuantity(
                     update()
                 }
             }
+
             QuantityType.MixedDice -> {
                 DisplayQuantity(MixedDice(mixedDies, number), false)
                 EditMap(

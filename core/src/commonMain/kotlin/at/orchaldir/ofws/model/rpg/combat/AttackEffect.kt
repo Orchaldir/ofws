@@ -37,6 +37,7 @@ sealed class AttackEffect {
             amount.validate(state, emptyList())
             state.elements.getDamageTypeStorage().require(damageType)
         }
+
         UndefinedAttackEffect -> doNothing()
     }
 }

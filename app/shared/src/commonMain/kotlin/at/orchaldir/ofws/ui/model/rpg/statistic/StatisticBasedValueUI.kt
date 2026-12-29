@@ -59,36 +59,36 @@ private fun InternalStatisticBasedValue(
     value: StatisticBasedValue,
     isTopLevel: Boolean = true,
 ) = when (value) {
-        is DivisionOfValues -> DisplayValues(
-            state,
-            listOf(value.dividend, value.divisor),
-            "/",
-            isTopLevel,
-        )
+    is DivisionOfValues -> DisplayValues(
+        state,
+        listOf(value.dividend, value.divisor),
+        "/",
+        isTopLevel,
+    )
 
-        is FixedNumber -> Text(value.number.toString())
-        is FixedQuantity -> DisplayQuantity(value.quantity, false)
-        is NumberLookup -> SpacedRow {
-            Text("Lookup")
-            ElementDetailsLink(state, value.statistic)
-        }
-
-        is ProductOfValues -> DisplayValues(
-            state,
-            value.values,
-            "*",
-            isTopLevel,
-        )
-
-        is StatisticLookup -> ElementDetailsLink(state, value.statistic)
-
-        is SumOfValues -> DisplayValues(
-            state,
-            value.values,
-            "+",
-            isTopLevel,
-        )
+    is FixedNumber -> Text(value.number.toString())
+    is FixedQuantity -> DisplayQuantity(value.quantity, false)
+    is NumberLookup -> SpacedRow {
+        Text("Lookup")
+        ElementDetailsLink(state, value.statistic)
     }
+
+    is ProductOfValues -> DisplayValues(
+        state,
+        value.values,
+        "*",
+        isTopLevel,
+    )
+
+    is StatisticLookup -> ElementDetailsLink(state, value.statistic)
+
+    is SumOfValues -> DisplayValues(
+        state,
+        value.values,
+        "+",
+        isTopLevel,
+    )
+}
 
 @Composable
 private fun DisplayValues(

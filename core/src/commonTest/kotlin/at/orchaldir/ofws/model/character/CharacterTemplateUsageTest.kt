@@ -5,9 +5,9 @@ import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_1
 import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
-import at.orchaldir.ofws.utils.*
+import at.orchaldir.ofws.utils.ElementState
+import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
-import kotlin.test.assertEquals
 
 class CharacterTemplateUsageTest {
     private val template0 = CharacterTemplate(CHARACTER_TEMPLATE_ID_0)
