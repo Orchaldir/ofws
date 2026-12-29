@@ -3,14 +3,18 @@ package at.orchaldir.ofws.model.rpg.statistic
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
+import at.orchaldir.ofws.model.utils.quantity.Quantity
 import at.orchaldir.ofws.utils.detectDependencyCircle
 import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+val ONLY_NUMBERS = StatisticBasedValueType.entries - StatisticBasedValueType.FixedQuantity
+
 enum class StatisticBasedValueType {
     Division,
     FixedNumber,
+    FixedQuantity,
     Lookup,
     Product,
     Statistic,
@@ -23,6 +27,7 @@ sealed class StatisticBasedValue {
     fun getType() = when (this) {
         is DivisionOfValues -> StatisticBasedValueType.Division
         is FixedNumber -> StatisticBasedValueType.FixedNumber
+        is FixedQuantity -> StatisticBasedValueType.FixedQuantity
         is NumberLookup -> StatisticBasedValueType.Lookup
         is ProductOfValues -> StatisticBasedValueType.Product
         is StatisticLookup -> StatisticBasedValueType.Statistic
@@ -32,6 +37,7 @@ sealed class StatisticBasedValue {
     fun isBasedOn(other: StatisticId): Boolean = when (this) {
         is DivisionOfValues -> dividend.isBasedOn(other) || divisor.isBasedOn(other)
         is FixedNumber -> false
+        is FixedQuantity -> false
         is NumberLookup -> statistic == other
         is ProductOfValues -> values.any { it.isBasedOn(other) }
         is StatisticLookup -> statistic == other
@@ -45,6 +51,7 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
+        is FixedQuantity -> doNothing()
         is NumberLookup -> process(statistic)
         is ProductOfValues -> values.forEach { it.processStatistics(process) }
         is StatisticLookup -> process(statistic)
@@ -58,6 +65,7 @@ sealed class StatisticBasedValue {
         }
 
         is FixedNumber -> doNothing()
+        is FixedQuantity -> doNothing()
         is NumberLookup -> validateStatistic(state, statistic, usedIds)
         is ProductOfValues -> validateListOfValues("Product", state, values, usedIds)
         is StatisticLookup -> validateStatistic(state, statistic, usedIds)
@@ -93,7 +101,13 @@ data class DivisionOfValues(
 @Serializable
 @SerialName("Fixed")
 data class FixedNumber(
-    val default: Int,
+    val number: Int,
+) : StatisticBasedValue()
+
+@Serializable
+@SerialName("Quantity")
+data class FixedQuantity(
+    val quantity: Quantity,
 ) : StatisticBasedValue()
 
 @Serializable

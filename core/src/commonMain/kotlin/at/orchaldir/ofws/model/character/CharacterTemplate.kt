@@ -1,8 +1,11 @@
 package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.model.ServerState
+import at.orchaldir.ofws.model.rpg.combat.Attacks
+import at.orchaldir.ofws.model.rpg.combat.UndefinedAttacks
 import at.orchaldir.ofws.model.rpg.statblock.StatblockLookup
 import at.orchaldir.ofws.model.rpg.statblock.UndefinedStatblockLookup
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.selector.getCharacterTemplatesBasedOn
 import at.orchaldir.ofws.utils.*
@@ -26,10 +29,13 @@ data class CharacterTemplate(
     val id: CharacterTemplateId,
     val name: Name = Name.init(id),
     val statblock: StatblockLookup = UndefinedStatblockLookup,
+    val attacks: Attacks = UndefinedAttacks,
 ) : Element<CharacterTemplateId> {
 
     override fun id() = id
     override fun name() = name
+
+    fun contains(statistic: StatisticId) = attacks.contains(statistic) || statblock.contains(statistic)
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
         .addElements(state.getCharacterTemplatesBasedOn(id))
@@ -37,6 +43,7 @@ data class CharacterTemplate(
     override fun validate(state: ServerState) = validate(state, listOf(id))
 
     fun validate(state: ServerState, usedIds: List<CharacterTemplateId>) {
+        attacks.validate(state)
         statblock.validate(state, usedIds)
     }
 

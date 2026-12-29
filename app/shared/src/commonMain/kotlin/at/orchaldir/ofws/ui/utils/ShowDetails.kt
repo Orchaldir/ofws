@@ -12,6 +12,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import at.orchaldir.ofws.model.utils.name.Name
+
+@Composable
+fun ShowDetails(
+    name: Name,
+    content: @Composable () -> Unit,
+) = ShowDetails(
+    name.text,
+    content,
+)
 
 @Composable
 fun ShowDetails(

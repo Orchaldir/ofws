@@ -2,6 +2,23 @@ package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.utils.math.RangeInt
+
+@Composable
+fun <T> EditList(
+    values: List<T>,
+    range: RangeInt,
+    onChange: (List<T>) -> Unit,
+    addValue: (Int) -> T,
+    editValue: @Composable (Int, T, (T) -> Unit) -> Unit,
+) = EditList(
+    values,
+    range.min,
+    range.max,
+    onChange,
+    addValue,
+    editValue,
+)
 
 @Composable
 fun <T> EditList(
@@ -10,7 +27,7 @@ fun <T> EditList(
     maxSize: Int,
     onChange: (List<T>) -> Unit,
     addValue: (Int) -> T,
-    editValue: @Composable (T, (T) -> Unit) -> Unit,
+    editValue: @Composable (Int, T, (T) -> Unit) -> Unit,
 ) {
     val current = remember { values.withIndex().toList().toMutableStateList() }
     var next by remember { mutableStateOf(values.size) }
@@ -31,7 +48,7 @@ fun <T> EditList(
                     update()
                 }
 
-                editValue(entry.value) {
+                editValue(index, entry.value) {
                     current[index] = IndexedValue(entry.index, it)
 
                     update()

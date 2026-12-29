@@ -9,8 +9,12 @@ import at.orchaldir.ofws.model.rpg.statistic.*
 import at.orchaldir.ofws.model.utils.Lookup
 import at.orchaldir.ofws.model.utils.LookupEntry
 import at.orchaldir.ofws.model.utils.math.RangeInt
+import at.orchaldir.ofws.model.utils.quantity.Constant
+import at.orchaldir.ofws.model.utils.quantity.QuantityRange
 import at.orchaldir.ofws.ui.model.utils.EditLookup
 import at.orchaldir.ofws.ui.model.utils.ShowLookup
+import at.orchaldir.ofws.ui.model.utils.quantity.DisplayQuantity
+import at.orchaldir.ofws.ui.model.utils.quantity.EditQuantity
 import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 
@@ -54,51 +58,36 @@ private fun InternalStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
     isTopLevel: Boolean = true,
-) {
-    when (value) {
-        is DivisionOfValues -> DisplayValues(
-            state,
-            listOf(value.dividend, value.divisor),
-            "/",
-            isTopLevel,
-        )
+) = when (value) {
+    is DivisionOfValues -> DisplayValues(
+        state,
+        listOf(value.dividend, value.divisor),
+        "/",
+        isTopLevel,
+    )
 
-        is FixedNumber -> Text(value.default.toString())
-        is NumberLookup -> SpacedRow {
-            Text("Lookup")
-            ElementDetailsLink(state, value.statistic)
-        }
-
-        is ProductOfValues -> DisplayValues(
-            state,
-            value.values,
-            "*",
-            isTopLevel,
-        )
-
-        is StatisticLookup -> ElementDetailsLink(state, value.statistic)
-
-        is SumOfValues -> DisplayValues(
-            state,
-            value.values,
-            "+",
-            isTopLevel,
-        )
+    is FixedNumber -> Text(value.number.toString())
+    is FixedQuantity -> DisplayQuantity(value.quantity, false)
+    is NumberLookup -> SpacedRow {
+        Text("Lookup")
+        ElementDetailsLink(state, value.statistic)
     }
-}
 
-@Composable
-private fun Brackets(
-    isTopLevel: Boolean,
-    content: @Composable () -> Unit,
-) {
-    if (isTopLevel) {
-        content()
-    } else {
-        Text("(")
-        content()
-        Text(")")
-    }
+    is ProductOfValues -> DisplayValues(
+        state,
+        value.values,
+        "*",
+        isTopLevel,
+    )
+
+    is StatisticLookup -> ElementDetailsLink(state, value.statistic)
+
+    is SumOfValues -> DisplayValues(
+        state,
+        value.values,
+        "+",
+        isTopLevel,
+    )
 }
 
 @Composable
@@ -108,7 +97,7 @@ private fun DisplayValues(
     symbol: String,
     isTopLevel: Boolean,
 ) {
-    Brackets(isTopLevel) {
+    Brackets(!isTopLevel) {
         values.withIndex().forEach { (i, value) ->
             if (i > 0) {
                 Text(" $symbol ")
@@ -122,9 +111,25 @@ private fun DisplayValues(
 
 @Composable
 fun EditStatisticBasedValue(
+    state: GuiState,
+    value: StatisticBasedValue,
+    label: String? = null,
+    allowedTypes: List<StatisticBasedValueType> = StatisticBasedValueType.entries,
+    onChange: (StatisticBasedValue) -> Unit,
+) = EditStatisticBasedValue(
+    state.elements().getStatisticStorage().getAll().toList(),
+    value,
+    label,
+    allowedTypes,
+    onChange,
+)
+
+@Composable
+fun EditStatisticBasedValue(
     statistics: List<Statistic>,
     value: StatisticBasedValue,
     label: String? = null,
+    allowedTypes: List<StatisticBasedValueType> = StatisticBasedValueType.entries,
     onChange: (StatisticBasedValue) -> Unit,
 ) {
     val defaultValue = FixedNumber(1)
@@ -132,8 +137,16 @@ fun EditStatisticBasedValue(
     var fixedNumber by remember {
         mutableStateOf(
             when (value) {
-                is FixedNumber -> value.default
+                is FixedNumber -> value.number
                 else -> 0
+            }
+        )
+    }
+    var quantity by remember {
+        mutableStateOf(
+            when (value) {
+                is FixedQuantity -> value.quantity
+                else -> Constant(0)
             }
         )
     }
@@ -183,6 +196,7 @@ fun EditStatisticBasedValue(
         val data = when (type) {
             StatisticBasedValueType.Division -> DivisionOfValues(dividend, divisor)
             StatisticBasedValueType.FixedNumber -> FixedNumber(fixedNumber)
+            StatisticBasedValueType.FixedQuantity -> FixedQuantity(quantity)
             StatisticBasedValueType.Lookup -> NumberLookup(statisticId, lookup)
             StatisticBasedValueType.Statistic -> StatisticLookup(statisticId)
             StatisticBasedValueType.Product -> ProductOfValues(values)
@@ -191,10 +205,11 @@ fun EditStatisticBasedValue(
 
         onChange(data)
     }
-    val valueRange = RangeInt(100)
+    val numberRange = RangeInt(100)
+    val quantityRange = QuantityRange(numberRange, numberRange)
 
     EditDetails(label) {
-        SelectValue(StatisticBasedValueType.entries, type) {
+        SelectValue(allowedTypes, type) {
             type = it
             update()
         }
@@ -213,10 +228,19 @@ fun EditStatisticBasedValue(
 
             StatisticBasedValueType.FixedNumber -> SelectInt(
                 fixedNumber,
-                "Default",
-                valueRange,
+                "Number",
+                numberRange,
             ) {
                 fixedNumber = it
+                update()
+            }
+
+            StatisticBasedValueType.FixedQuantity -> EditQuantity(
+                quantity,
+                "Quantity",
+                quantityRange,
+            ) {
+                quantity = it
                 update()
             }
 
@@ -232,7 +256,7 @@ fun EditStatisticBasedValue(
                     SelectInt(
                         entry.value,
                         null,
-                        valueRange,
+                        numberRange,
                     ) {
                         lookup = lookup.updateValue(entry.until, it)
                         update()
@@ -260,7 +284,7 @@ fun EditStatisticBasedValue(
                     {
                         defaultValue
                     },
-                ) { entry, updateEntry ->
+                ) { _, entry, updateEntry ->
                     EditStatisticBasedValue(statistics, entry) { updatedEntry ->
                         updateEntry(updatedEntry)
                     }

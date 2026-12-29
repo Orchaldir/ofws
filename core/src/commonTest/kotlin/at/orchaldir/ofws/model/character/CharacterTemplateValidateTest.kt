@@ -2,11 +2,15 @@ package at.orchaldir.ofws.model.character
 
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.*
+import at.orchaldir.ofws.model.rpg.combat.Damage
+import at.orchaldir.ofws.model.rpg.combat.MeleeAttack
+import at.orchaldir.ofws.model.rpg.combat.SimpleAttack
 import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statblock.Statblock
 import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
 import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
@@ -28,6 +32,20 @@ class CharacterTemplateValidateTest {
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
 
         template.validate(state)
+    }
+
+    @Test
+    fun `Validate the attacks`() {
+        val damage = Damage(StatisticLookup(STATISTIC_ID_UNKNOWN), DAMAGE_TYPE_ID_0)
+        val attacks = SimpleAttack(MeleeAttack(effect = damage))
+        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, attacks = attacks)
+        val newState = state.update {
+            it.updateStorage(template)
+        }
+
+        assertIllegalArgument("Requires unknown Statistic test_99!") {
+            template.validate(newState)
+        }
     }
 
     @Test
