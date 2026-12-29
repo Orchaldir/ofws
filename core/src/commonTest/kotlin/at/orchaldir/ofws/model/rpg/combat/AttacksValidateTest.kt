@@ -2,15 +2,8 @@ package at.orchaldir.ofws.model.rpg.combat
 
 import at.orchaldir.ofws.assertIllegalArgument
 import at.orchaldir.ofws.model.*
-import at.orchaldir.ofws.model.character.CharacterTemplate
-import at.orchaldir.ofws.model.character.CharacterTemplateId
-import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
-import at.orchaldir.ofws.model.rpg.statblock.Statblock
-import at.orchaldir.ofws.model.rpg.statblock.UniqueStatblock
-import at.orchaldir.ofws.model.rpg.statblock.UseStatblockOfTemplate
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticLookup
-import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.utils.Storage
 import kotlin.test.Test
 
@@ -49,6 +42,20 @@ class AttacksValidateTest {
 
         assertIllegalArgument("Requires unknown Damage Type test_99!") {
             attacks.validate(state)
+        }
+    }
+
+    @Test
+    fun `Count of alternative attacks must be greater 1`() {
+        val damage = Damage(StatisticLookup(STATISTIC_ID_0), DAMAGE_TYPE_ID_0)
+        val attack = SimpleAttack(MeleeAttack(effect = damage))
+
+        (0..1).forEach { count ->
+            val attacks = AttackAlternatives(List(count) { attack })
+
+            assertIllegalArgument("Count of alternative attacks must be greater 1!") {
+                attacks.validate(state)
+            }
         }
     }
 
