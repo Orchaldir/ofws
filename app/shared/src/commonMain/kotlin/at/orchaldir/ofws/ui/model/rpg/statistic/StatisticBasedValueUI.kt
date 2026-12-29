@@ -58,8 +58,7 @@ private fun InternalStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
     isTopLevel: Boolean = true,
-) {
-    when (value) {
+) = when (value) {
         is DivisionOfValues -> DisplayValues(
             state,
             listOf(value.dividend, value.divisor),
@@ -90,21 +89,6 @@ private fun InternalStatisticBasedValue(
             isTopLevel,
         )
     }
-}
-
-@Composable
-private fun Brackets(
-    isTopLevel: Boolean,
-    content: @Composable () -> Unit,
-) {
-    if (isTopLevel) {
-        content()
-    } else {
-        Text("(")
-        content()
-        Text(")")
-    }
-}
 
 @Composable
 private fun DisplayValues(
@@ -113,7 +97,7 @@ private fun DisplayValues(
     symbol: String,
     isTopLevel: Boolean,
 ) {
-    Brackets(isTopLevel) {
+    Brackets(!isTopLevel) {
         values.withIndex().forEach { (i, value) ->
             if (i > 0) {
                 Text(" $symbol ")

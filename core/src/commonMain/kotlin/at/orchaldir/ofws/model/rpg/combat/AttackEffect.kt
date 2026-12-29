@@ -30,6 +30,8 @@ sealed class AttackEffect {
         is UndefinedAttackEffect -> false
     }
 
+    fun isEmpty() = this is UndefinedAttackEffect
+
     fun validate(state: ServerState) = when (this) {
         is Damage -> {
             amount.validate(state, emptyList())

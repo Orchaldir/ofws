@@ -7,6 +7,7 @@ import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.combat.AttackEffect
 import at.orchaldir.ofws.model.rpg.combat.AttackEffectType
 import at.orchaldir.ofws.model.rpg.combat.Damage
+import at.orchaldir.ofws.model.rpg.combat.MeleeAttack
 import at.orchaldir.ofws.model.rpg.combat.UndefinedAttackEffect
 import at.orchaldir.ofws.model.rpg.statistic.FixedNumber
 import at.orchaldir.ofws.ui.model.rpg.statistic.DisplayStatisticBasedValue

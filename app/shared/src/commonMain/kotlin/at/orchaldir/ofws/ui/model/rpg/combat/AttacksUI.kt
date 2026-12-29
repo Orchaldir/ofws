@@ -38,6 +38,34 @@ fun ShowAttacks(
     }
 }
 
+@Composable
+fun DisplayAttacks(
+    state: GuiState,
+    attacks: Attacks,
+) = SpacedRow {
+    InternalAttacks(state, attacks)
+}
+
+@Composable
+private fun InternalAttacks(
+    state: GuiState,
+    attacks: Attacks,
+): Unit = when ( attacks) {
+    is AttackAlternatives -> attacks.list.withIndex().forEach { (index, alternate) ->
+        if (index > 0) {
+            Text("or")
+        }
+        InternalAttacks(state, alternate)
+    }
+    is SimpleAttack -> if (attacks.count > 1) {
+        Text("${attacks.count} x ")
+        DisplayMeleeAttack(state, attacks.attack)
+    } else {
+        DisplayMeleeAttack(state, attacks.attack)
+    }
+    UndefinedAttacks -> doNothing()
+}
+
 // edit
 
 @Composable
