@@ -1,5 +1,7 @@
 package at.orchaldir.ofws.model.rpg.statistic
 
+import at.orchaldir.ofws.assertElementUsage
+import at.orchaldir.ofws.assertNoElementUsage
 import at.orchaldir.ofws.createStatistic
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
 import at.orchaldir.ofws.model.STATISTIC_ID_0
@@ -19,7 +21,7 @@ class StatisticUsageTest {
     fun `Test an unused statistic`() {
         val state = ElementState(Storage(statistic))
 
-        assertUsage<StatisticId, Statistic>(state, statistic)
+        assertNoElementUsage(state, statistic)
     }
 
     @Test
@@ -27,7 +29,7 @@ class StatisticUsageTest {
         val other = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_0))
         val state = ElementState(Storage(listOf(statistic, other)))
 
-        assertUsage(state, statistic, other)
+        assertElementUsage(state, statistic, other)
     }
 
     @Test
@@ -35,7 +37,7 @@ class StatisticUsageTest {
         val other = createStatistic(STATISTIC_ID_1, NumberLookup(STATISTIC_ID_0))
         val state = ElementState(Storage(listOf(statistic, other)))
 
-        assertUsage(state, statistic, other)
+        assertElementUsage(state, statistic, other)
     }
 
     @Test
@@ -45,18 +47,7 @@ class StatisticUsageTest {
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
         val state = ElementState(listOf(Storage(template), Storage(statistic)))
 
-        assertUsage(state, statistic, template)
-    }
-
-    private fun <ID : Id, ELEMENT : Element<ID>> assertUsage(
-        state: ElementState,
-        statistic: Statistic,
-        blockingElement: ELEMENT? = null,
-    ) {
-        assertEquals(
-            ElementUsage(STATISTIC_ID_0).addElement(blockingElement),
-            statistic.getUsage(state),
-        )
+        assertElementUsage(state, statistic, template)
     }
 
 }

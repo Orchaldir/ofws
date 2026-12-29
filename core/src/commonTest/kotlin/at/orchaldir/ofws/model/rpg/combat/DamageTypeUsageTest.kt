@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.model.rpg.combat
 
 import at.orchaldir.ofws.assertElementUsage
+import at.orchaldir.ofws.assertNoElementUsage
 import at.orchaldir.ofws.model.DAMAGE_TYPE_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
@@ -17,13 +18,7 @@ class DamageTypeUsageTest {
     fun `Test an unused damage type`() {
         val state = ElementState(Storage(damageType))
 
-        assertUsage<StatisticId, Statistic>(state, damageType)
+        assertNoElementUsage(state, damageType)
     }
-
-    private fun <ID : Id, ELEMENT : Element<ID>> assertUsage(
-        state: ElementState,
-        damageType: DamageType,
-        blockingElement: ELEMENT? = null,
-    ) = assertElementUsage(state, damageType, blockingElement)
 
 }

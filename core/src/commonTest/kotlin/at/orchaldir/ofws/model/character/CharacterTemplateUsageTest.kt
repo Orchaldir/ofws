@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.model.character
 
+import at.orchaldir.ofws.assertElementUsage
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_0
 import at.orchaldir.ofws.model.CHARACTER_TEMPLATE_ID_1
 import at.orchaldir.ofws.model.rpg.statblock.ModifyStatblockOfTemplate
@@ -17,7 +18,7 @@ class CharacterTemplateUsageTest {
         val template1 = CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = lookup)
         val state = ElementState(Storage(listOf(template0, template1)))
 
-        assertUsage(state, template0, template1)
+        assertElementUsage(state, template0, template1)
     }
 
     @Test
@@ -26,17 +27,6 @@ class CharacterTemplateUsageTest {
         val template1 = CharacterTemplate(CHARACTER_TEMPLATE_ID_1, statblock = lookup)
         val state = ElementState(Storage(listOf(template0, template1)))
 
-        assertUsage(state, template0, template1)
-    }
-
-    private fun <ID : Id, ELEMENT : Element<ID>> assertUsage(
-        state: ElementState,
-        template: CharacterTemplate,
-        blockingElement: ELEMENT? = null,
-    ) {
-        assertEquals(
-            ElementUsage(CHARACTER_TEMPLATE_ID_0).addElement(blockingElement),
-            template.getUsage(state),
-        )
+        assertElementUsage(state, template0, template1)
     }
 }

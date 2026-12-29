@@ -1,6 +1,5 @@
 package at.orchaldir.ofws
 
-import at.orchaldir.ofws.model.STATISTIC_ID_0
 import at.orchaldir.ofws.model.STATISTIC_TYPE_ID_0
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValue
@@ -34,10 +33,20 @@ fun createStatistic(id: StatisticId, base: StatisticBasedValue) = Statistic(
 
 // usage
 
+fun <ID : Id, ELEMENT : Element<ID>> assertNoElementUsage(
+    state: ElementState,
+    element: ELEMENT,
+) {
+    assertEquals(
+        ElementUsage(element.id()),
+        element.getUsage(state),
+    )
+}
+
 fun <ID0 : Id, ELEMENT0 : Element<ID0>, ID1 : Id, ELEMENT1 : Element<ID1>> assertElementUsage(
     state: ElementState,
     element: ELEMENT0,
-    blockingElement: ELEMENT1? = null,
+    blockingElement: ELEMENT1,
 ) {
     assertEquals(
         ElementUsage(element.id()).addElement(blockingElement),
