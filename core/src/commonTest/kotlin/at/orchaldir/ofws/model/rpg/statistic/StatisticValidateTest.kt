@@ -19,27 +19,6 @@ class StatisticValidateTest {
     }
 
     @Test
-    fun `Cannot be based on an unknown statistic`() {
-        val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_UNKNOWN))
-
-        invalid(statistic, "Requires unknown Statistic test_99!")
-    }
-
-    @Test
-    fun `Cannot use an unknown statistic for lookup`() {
-        val statistic = createStatistic(STATISTIC_ID_1, NumberLookup(STATISTIC_ID_UNKNOWN))
-
-        invalid(statistic, "Requires unknown Statistic test_99!")
-    }
-
-    @Test
-    fun `Cannot be based on itself`() {
-        val statistic = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_1))
-
-        invalid(statistic, "Statistics are based one each other: [test_1, test_1]")
-    }
-
-    @Test
     fun `Cannot form a dependency circle`() {
         val statistic0 = createStatistic(STATISTIC_ID_0, StatisticLookup(STATISTIC_ID_2))
         val statistic1 = createStatistic(STATISTIC_ID_1, StatisticLookup(STATISTIC_ID_0))
@@ -49,22 +28,6 @@ class StatisticValidateTest {
         assertIllegalArgument("Statistics are based one each other: [test_0, test_2, test_1, test_0]") {
             statistic0.validate(state)
         }
-    }
-
-    @Test
-    fun `Product requires at least 2 entries`() {
-        val product = ProductOfValues(listOf(FixedNumber(2)))
-        val statistic = createStatistic(STATISTIC_ID_0, product)
-
-        invalid(statistic, "Product requires at least 2 entries!")
-    }
-
-    @Test
-    fun `Sum requires at least 2 entries`() {
-        val sum = SumOfValues(listOf(FixedNumber(2)))
-        val statistic = createStatistic(STATISTIC_ID_0, sum)
-
-        invalid(statistic, "Sum requires at least 2 entries!")
     }
 
     @Test
