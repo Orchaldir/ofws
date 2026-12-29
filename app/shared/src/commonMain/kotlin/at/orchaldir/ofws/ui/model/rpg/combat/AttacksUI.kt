@@ -61,7 +61,7 @@ fun EditAttacks(
     var alternatives by remember {
         val value = when (attacks) {
             is AttackAlternatives -> attacks.list
-            else -> emptyList()
+            else -> listOf(SimpleAttack(), SimpleAttack())
         }
         mutableStateOf(value)
     }
@@ -75,6 +75,7 @@ fun EditAttacks(
         onChange(data)
     }
     val countRange = RangeInt(1, 100)
+    val alternateRange = RangeInt(2, 10)
 
     EditDetails(label) {
         SelectValue(AttacksType.entries, type) {
@@ -85,7 +86,7 @@ fun EditAttacks(
         when (type) {
             AttacksType.Alternatives -> EditList(
                 alternatives,
-                countRange,
+                alternateRange,
                 {
                     alternatives = it
                     update()
