@@ -15,6 +15,23 @@
       "app_0": 7
      }
     }
+   },
+   "attacks": {
+    "#type": "Simple",
+    "attack": {
+     "name": "Bite",
+     "effect": {
+      "#type": "Damage",
+      "amount": {
+       "#type": "Quantity",
+       "quantity": {
+        "#type": "Dice",
+        "dice": 1
+       }
+      },
+      "damageType": "app_1"
+     }
+    }
    }
   },
   "app_1": {

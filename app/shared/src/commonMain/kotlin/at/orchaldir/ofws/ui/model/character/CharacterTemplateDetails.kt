@@ -3,6 +3,7 @@ package at.orchaldir.ofws.ui.model.character
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.character.CharacterTemplateId
+import at.orchaldir.ofws.ui.model.rpg.combat.ShowAttacks
 import at.orchaldir.ofws.ui.model.rpg.statblock.ShowStatblockLookup
 import at.orchaldir.ofws.ui.utils.ElementDetails
 
@@ -25,5 +26,6 @@ fun CharacterTemplateDetails(
         onDelete = onDelete,
     ) {
         ShowStatblockLookup(state, template.statblock)
+        ShowAttacks(state, template.attacks)
     }
 }

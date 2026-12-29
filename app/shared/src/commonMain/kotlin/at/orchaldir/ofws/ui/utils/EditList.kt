@@ -2,6 +2,23 @@ package at.orchaldir.ofws.ui.utils
 
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.*
+import at.orchaldir.ofws.model.utils.math.RangeInt
+
+@Composable
+fun <T> EditList(
+    values: List<T>,
+    range: RangeInt,
+    onChange: (List<T>) -> Unit,
+    addValue: (Int) -> T,
+    editValue: @Composable (T, (T) -> Unit) -> Unit,
+) = EditList(
+    values,
+    range.min,
+    range.max,
+    onChange,
+    addValue,
+    editValue,
+)
 
 @Composable
 fun <T> EditList(

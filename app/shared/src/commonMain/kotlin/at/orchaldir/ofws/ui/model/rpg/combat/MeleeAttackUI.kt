@@ -25,7 +25,6 @@ fun ShowMeleeAttack(
 fun EditMeleeAttack(
     state: GuiState,
     attack: MeleeAttack,
-    label: String = "Effect",
     onChange: (MeleeAttack) -> Unit,
 ) {
     var name by remember { mutableStateOf(attack.name) }

@@ -28,7 +28,7 @@ data class AttackAlternatives(
 @Serializable
 @SerialName("Simple")
 data class SimpleAttack(
-    val attack: MeleeAttack,
+    val attack: MeleeAttack = MeleeAttack(),
     val count: Int = 1,
 ) : Attacks()
 
