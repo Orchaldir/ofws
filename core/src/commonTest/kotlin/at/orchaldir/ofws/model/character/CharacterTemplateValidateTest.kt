@@ -35,16 +35,7 @@ class CharacterTemplateValidateTest {
     }
 
     @Test
-    fun `Validate the statblock`() {
-        val statblock = Statblock(mapOf(STATISTIC_ID_UNKNOWN to 5))
-        val lookup = UniqueStatblock(statblock)
-        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
-
-        assertIllegalArgument("Requires unknown Statistic test_99!") { template.validate(state) }
-    }
-
-    @Test
-    fun `Cannot use an unknown statistic in an attack`() {
+    fun `Validate the attacks`() {
         val damage = Damage(StatisticLookup(STATISTIC_ID_UNKNOWN), DAMAGE_TYPE_ID_0)
         val attacks = SimpleAttack(MeleeAttack(effect = damage))
         val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, attacks = attacks)
@@ -55,6 +46,15 @@ class CharacterTemplateValidateTest {
         assertIllegalArgument("Requires unknown Statistic test_99!") {
             template.validate(newState)
         }
+    }
+
+    @Test
+    fun `Validate the statblock`() {
+        val statblock = Statblock(mapOf(STATISTIC_ID_UNKNOWN to 5))
+        val lookup = UniqueStatblock(statblock)
+        val template = CharacterTemplate(CHARACTER_TEMPLATE_ID_0, statblock = lookup)
+
+        assertIllegalArgument("Requires unknown Statistic test_99!") { template.validate(state) }
     }
 
     @Test
