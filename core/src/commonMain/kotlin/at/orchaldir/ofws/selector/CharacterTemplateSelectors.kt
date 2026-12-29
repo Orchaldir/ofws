@@ -9,7 +9,7 @@ import at.orchaldir.ofws.utils.getDependencies
 
 fun ElementState.getCharacterTemplatesWith(statistic: StatisticId) = getCharacterTemplateStorage()
     .getAll()
-    .filter { it.statblock.contains(statistic) }
+    .filter { it.contains(statistic) }
 
 fun ElementState.getCharacterTemplatesBasedOn(template: CharacterTemplateId) = getCharacterTemplateStorage()
     .getAll()
