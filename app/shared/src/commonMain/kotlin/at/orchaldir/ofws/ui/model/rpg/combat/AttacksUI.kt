@@ -26,8 +26,12 @@ fun ShowAttacks(
                 ShowAttacks(state, alternative, alternativeLabel(index))
             }
         }
-        is SimpleAttack -> SpacedRow {
-            Text("${attacks.count} x ")
+        is SimpleAttack -> if (attacks.count > 1) {
+            SpacedRow {
+                Text("${attacks.count} x ")
+                ShowMeleeAttack(state, attacks.attack)
+            }
+        } else {
             ShowMeleeAttack(state, attacks.attack)
         }
         UndefinedAttacks -> doNothing()
