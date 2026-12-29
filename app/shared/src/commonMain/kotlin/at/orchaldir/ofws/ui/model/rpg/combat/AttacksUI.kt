@@ -58,7 +58,8 @@ private fun InternalAttacks(
         InternalAttacks(state, alternate)
     }
     is SimpleAttack -> if (attacks.count > 1) {
-        Text("${attacks.count} x ")
+        ShowInt(attacks.count)
+        Text("x")
         DisplayMeleeAttack(state, attacks.attack)
     } else {
         DisplayMeleeAttack(state, attacks.attack)
