@@ -2,6 +2,8 @@ package at.orchaldir.ofws.model.rpg.combat
 
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.selector.getCharacterTemplatesUsing
+import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.utils.*
 import kotlinx.serialization.Serializable
 import kotlin.jvm.JvmInline
@@ -29,6 +31,7 @@ data class DamageType(
     override fun name() = name
 
     override fun getUsage(state: ElementState) = ElementUsage(id)
+        .addElements(state.getCharacterTemplatesUsing(id))
 
     override fun validate(state: ServerState) = doNothing()
 

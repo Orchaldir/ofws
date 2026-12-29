@@ -1,5 +1,6 @@
 package at.orchaldir.ofws.model.rpg.combat
 
+import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -16,6 +17,18 @@ sealed class Attacks {
         is AttackAlternatives -> AttacksType.Alternatives
         is SimpleAttack -> AttacksType.Simple
         is UndefinedAttacks -> AttacksType.Undefined
+    }
+
+    fun contains(type: DamageTypeId): Boolean = when (this) {
+        is AttackAlternatives -> list.any { it.contains(type) }
+        is SimpleAttack -> attack.contains(type)
+        UndefinedAttacks -> false
+    }
+
+    fun contains(statistic: StatisticId): Boolean = when (this) {
+        is AttackAlternatives -> list.any { it.contains(statistic) }
+        is SimpleAttack -> attack.contains(statistic)
+        UndefinedAttacks -> false
     }
 }
 
