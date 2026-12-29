@@ -9,6 +9,8 @@ import at.orchaldir.ofws.utils.doNothing
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+val ONLY_NUMBERS = StatisticBasedValueType.entries - StatisticBasedValueType.FixedQuantity
+
 enum class StatisticBasedValueType {
     Division,
     FixedNumber,

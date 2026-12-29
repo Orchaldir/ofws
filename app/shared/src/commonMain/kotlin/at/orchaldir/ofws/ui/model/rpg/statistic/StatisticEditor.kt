@@ -2,7 +2,9 @@ package at.orchaldir.ofws.ui.model.rpg.statistic
 
 import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.rpg.statistic.ONLY_NUMBERS
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
+import at.orchaldir.ofws.model.rpg.statistic.StatisticBasedValueType
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.rpg.statistic.StatisticType
 import at.orchaldir.ofws.selector.getStatisticsForBase
@@ -64,7 +66,12 @@ private fun StatisticEditor(
         SelectElement(types, type) {
             type = it
         }
-        EditStatisticBasedValue(others, baseValue, "Base Value") {
+        EditStatisticBasedValue(
+            others,
+            baseValue,
+            "Base Value",
+            ONLY_NUMBERS,
+        ) {
             baseValue = it
         }
         EditStatisticCost("Cost", cost) {

@@ -130,11 +130,13 @@ fun EditStatisticBasedValue(
     state: GuiState,
     value: StatisticBasedValue,
     label: String? = null,
+    allowedTypes: List<StatisticBasedValueType> = StatisticBasedValueType.entries,
     onChange: (StatisticBasedValue) -> Unit,
 ) = EditStatisticBasedValue(
     state.elements().getStatisticStorage().getAll().toList(),
     value,
     label,
+    allowedTypes,
     onChange,
 )
 
@@ -143,6 +145,7 @@ fun EditStatisticBasedValue(
     statistics: List<Statistic>,
     value: StatisticBasedValue,
     label: String? = null,
+    allowedTypes: List<StatisticBasedValueType> = StatisticBasedValueType.entries,
     onChange: (StatisticBasedValue) -> Unit,
 ) {
     val defaultValue = FixedNumber(1)
@@ -222,7 +225,7 @@ fun EditStatisticBasedValue(
     val quantityRange = QuantityRange(valueRange, valueRange)
 
     EditDetails(label) {
-        SelectValue(StatisticBasedValueType.entries, type) {
+        SelectValue(allowedTypes, type) {
             type = it
             update()
         }
