@@ -11,7 +11,7 @@ import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.ShowDetails
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
-import at.orchaldir.ofws.ui.utils.table.NameTableColumn
+import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
 
 // show
@@ -49,7 +49,7 @@ private fun ShowStatistics(
 ) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
-        NameTableColumn(state, statisticType.name.text),
+        ElementNameTableColumn(state, statisticType.name.text),
         IntTableColumn("Base") { base.resolve(state.elements(), it) },
         IntTableColumn("Modifier") { update.statistics[it.id] },
         IntTableColumn("Result") { result.resolve(state.elements(), it) },
@@ -116,7 +116,7 @@ private fun EditStatistics(
 ) = Table(
     state.elements().getStatisticsOfType(statisticType),
     listOf(
-        NameTableColumn(state, statisticType.name.text),
+        ElementNameTableColumn(state, statisticType.name.text),
         IntTableColumn("Base") { base.resolve(state.elements(), it) },
         GenericTableColumn("Modifier") { statistic ->
             val baseValue = base.resolve(state.elements(), statistic) ?: 0

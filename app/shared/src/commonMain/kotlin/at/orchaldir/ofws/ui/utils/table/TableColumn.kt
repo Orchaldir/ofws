@@ -3,6 +3,8 @@ package at.orchaldir.ofws.ui.utils.table
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.GuiState
+import at.orchaldir.ofws.model.utils.name.Name
+import at.orchaldir.ofws.model.utils.name.NotEmptyString
 import at.orchaldir.ofws.ui.utils.ElementLink
 import at.orchaldir.ofws.ui.utils.ShowEnum
 import at.orchaldir.ofws.ui.utils.ShowInt
@@ -19,6 +21,23 @@ sealed class TableColumn<T> {
     abstract fun composable(item: T)
     open fun sort(items: List<T>): List<T> = items
 
+}
+
+data class ElementNameTableColumn<ID : Id, ELEMENT : Element<ID>>(
+    val state: GuiState,
+    val name: String = "Name",
+    val weight: Float = 1f,
+) : TableColumn<ELEMENT>() {
+
+    override fun name() = name
+    override fun weight() = weight
+    override fun isSortable() = true
+
+    @Composable
+    override fun composable(item: ELEMENT) = ElementLink(item, state.navigator::showElementDetails)
+
+    override fun sort(items: List<ELEMENT>): List<ELEMENT> = items
+        .sortedBy { it.name().text }
 }
 
 data class EnumTableColumn<T, E : Enum<E>>(
@@ -106,21 +125,38 @@ data class LinkTableColumn<ID : Id, T>(
         }
 }
 
-data class NameTableColumn<ID : Id, ELEMENT : Element<ID>>(
-    val state: GuiState,
-    val name: String = "Name",
+data class NameTableColumn<T>(
+    val name: String,
     val weight: Float = 1f,
-) : TableColumn<ELEMENT>() {
+    val content: (item: T) -> Name,
+) : TableColumn<T>() {
 
     override fun name() = name
     override fun weight() = weight
     override fun isSortable() = true
 
     @Composable
-    override fun composable(item: ELEMENT) = ElementLink(item, state.navigator::showElementDetails)
+    override fun composable(item: T) = Text(content(item).text)
 
-    override fun sort(items: List<ELEMENT>): List<ELEMENT> = items
-        .sortedBy { it.name().text }
+    override fun sort(items: List<T>): List<T> = items
+        .sortedBy { content(it).text }
+}
+
+data class NotEmptyStringTableColumn<T>(
+    val name: String,
+    val weight: Float = 1f,
+    val content: (item: T) -> NotEmptyString,
+) : TableColumn<T>() {
+
+    override fun name() = name
+    override fun weight() = weight
+    override fun isSortable() = true
+
+    @Composable
+    override fun composable(item: T) = Text(content(item).text)
+
+    override fun sort(items: List<T>): List<T> = items
+        .sortedBy { content(it).text }
 }
 
 data class StringTableColumn<T>(

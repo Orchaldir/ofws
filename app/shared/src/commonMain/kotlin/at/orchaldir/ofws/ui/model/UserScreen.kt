@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.ui.utils.ElementScreen
 import at.orchaldir.ofws.ui.utils.table.EnumTableColumn
-import at.orchaldir.ofws.ui.utils.table.NameTableColumn
+import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 
 @Composable
 fun UserScreen(
@@ -15,7 +15,7 @@ fun UserScreen(
         state.clients.user,
     ) {
         listOf(
-            NameTableColumn(state),
+            ElementNameTableColumn(state),
             EnumTableColumn("Role") { it.role },
         )
     }

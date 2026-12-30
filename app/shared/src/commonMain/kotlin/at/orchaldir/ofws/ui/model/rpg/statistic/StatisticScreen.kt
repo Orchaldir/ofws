@@ -6,7 +6,7 @@ import at.orchaldir.ofws.ui.model.utils.DisplayUnitOfMeasurement
 import at.orchaldir.ofws.ui.utils.ElementScreen
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.LinkTableColumn
-import at.orchaldir.ofws.ui.utils.table.NameTableColumn
+import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 
 
 @Composable
@@ -18,7 +18,7 @@ fun StatisticScreen(
         state.clients.statistic,
     ) {
         listOf(
-            NameTableColumn(state),
+            ElementNameTableColumn(state),
             LinkTableColumn("Type", state) { it.type },
             GenericTableColumn("Cost") {
                 DisplayStatisticCost(it.cost, false)
