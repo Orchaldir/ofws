@@ -1,7 +1,6 @@
 package at.orchaldir.ofws
 
 import androidx.compose.material.MaterialTheme
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.Window
@@ -29,7 +28,7 @@ fun main() = application {
                     mods,
                     listOf(
                         NameTableColumn("Mod") { it.name },
-                        NotEmptyStringTableColumn("Mod") { it.short },
+                        NotEmptyStringTableColumn("Short") { it.short },
                     ),
                 )
             }
