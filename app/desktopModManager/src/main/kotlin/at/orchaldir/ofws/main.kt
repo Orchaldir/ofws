@@ -5,7 +5,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import at.orchaldir.ofws.model.mod.ModMetaData
+import at.orchaldir.ofws.mod.ModMetaData
 import at.orchaldir.ofws.model.utils.name.Name
 import at.orchaldir.ofws.model.utils.name.NotEmptyString
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
