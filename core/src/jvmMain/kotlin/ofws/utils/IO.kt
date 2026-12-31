@@ -52,9 +52,10 @@ inline fun <reified ID : Id, reified ELEMENT : Element<ID>> loadStorage(
 inline fun <reified T> load(
     path: String,
     name: String,
-): T {
-    logger.info { "load(): $name" }
+) = load<T>(File("$path/$name.json"))
 
-    val string = File("$path/$name.json").readText()
-    return prettyJson.decodeFromString<T>(string)
+inline fun <reified T> load(file: File, ): T {
+    logger.info { "load(): ${file.absolutePath}" }
+
+    return prettyJson.decodeFromString<T>(file.readText())
 }

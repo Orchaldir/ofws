@@ -10,6 +10,7 @@ const val MODEL_VERSION = 1
 
 const val CURRENT_DATA_FOLDER = "mods"
 const val MODS_FOLDER = "mods"
+const val MOD_FILE = "mod.json"
 
 const val TEST_ORIGIN = "test"
 
