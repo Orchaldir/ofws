@@ -9,6 +9,7 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import at.orchaldir.ofws.model.ModMetaData
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
+import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.NotEmptyStringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
@@ -37,6 +38,7 @@ fun main(args: Array<String>) = application {
                     listOf(
                         NameTableColumn("Mod") { it.name },
                         NotEmptyStringTableColumn("Short") { it.short },
+                        IntTableColumn("Model Version") { it.modelVersion },
                     ),
                 )
             }
