@@ -9,15 +9,18 @@ import at.orchaldir.ofws.ui.utils.table.NotEmptyStringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
 
 @Composable
-fun ShowModList(mods: List<ModMetaData>) {
+fun ModListUI(mods: List<ModMetaData>) {
     SpacedMainColumn {
-        Table(
-            mods,
-            listOf(
-                NameTableColumn("Mod") { it.name },
-                NotEmptyStringTableColumn("Short") { it.short },
-                IntTableColumn("Model Version") { it.modelVersion },
-            ),
-        )
+        ShowModListUI(mods)
     }
 }
+
+@Composable
+fun ShowModListUI(mods: List<ModMetaData>) = Table(
+    mods,
+    listOf(
+        NameTableColumn("Mod") { it.name },
+        NotEmptyStringTableColumn("Short") { it.short },
+        IntTableColumn("Model Version") { it.modelVersion },
+    ),
+)

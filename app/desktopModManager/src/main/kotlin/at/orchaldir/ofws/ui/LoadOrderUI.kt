@@ -1,0 +1,29 @@
+package at.orchaldir.ofws.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.toMutableStateList
+import at.orchaldir.ofws.model.ModMetaData
+import at.orchaldir.ofws.ui.utils.SpacedMainColumn
+import at.orchaldir.ofws.ui.utils.table.IntTableColumn
+import at.orchaldir.ofws.ui.utils.table.NameTableColumn
+import at.orchaldir.ofws.ui.utils.table.NotEmptyStringTableColumn
+import at.orchaldir.ofws.ui.utils.table.StringTableColumn
+import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.utils.loadMods
+
+@Composable
+fun LoadOrderUI(mods: List<ModMetaData>, loadOrder: List<String>) {
+    val currentLoadOrder = remember { loadOrder.toMutableStateList() }
+
+    SpacedMainColumn {
+        Table(
+            currentLoadOrder.withIndex().toList(),
+            listOf(
+                StringTableColumn("Mod") { it.value },
+            ),
+        )
+    }
+
+    ShowModListUI(mods.filter { !currentLoadOrder.contains(it.name.text) })
+}
