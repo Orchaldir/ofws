@@ -8,6 +8,9 @@ import at.orchaldir.ofws.model.user.UserId
 
 const val MODEL_VERSION = 1
 
+fun getCurrentDataPath(dataPath: String) = "$dataPath/current"
+fun getModsPath(dataPath: String) = "$dataPath/mods"
+
 const val TEST_ORIGIN = "test"
 
 val CHARACTER_TEMPLATE_ID_0 = CharacterTemplateId(TEST_ORIGIN, 0)

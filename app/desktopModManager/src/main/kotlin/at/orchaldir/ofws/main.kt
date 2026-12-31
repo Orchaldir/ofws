@@ -29,11 +29,7 @@ fun main(args: Array<String>) = application {
         title = "Mod Manager",
     ) {
         MaterialTheme {
-            var mods = remember { mutableStateListOf<ModMetaData>() }
-
-            LaunchedEffect(Unit) {
-                mods = loadMods(dataPath).toMutableStateList()
-            }
+            val mods = remember { loadMods(dataPath).toMutableStateList() }
 
             SpacedMainColumn {
                 Table(
