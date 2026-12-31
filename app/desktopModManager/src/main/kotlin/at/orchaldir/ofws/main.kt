@@ -8,6 +8,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import at.orchaldir.ofws.model.ModMetaData
+import at.orchaldir.ofws.ui.ShowModList
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
@@ -25,23 +26,14 @@ fun main(args: Array<String>) = application {
 
     logger.info { "dataPath=$dataPath" }
 
+    val mods = loadMods(dataPath)
+
     Window(
         onCloseRequest = ::exitApplication,
         title = "Mod Manager",
     ) {
         MaterialTheme {
-            val mods = remember { loadMods(dataPath).toMutableStateList() }
-
-            SpacedMainColumn {
-                Table(
-                    mods,
-                    listOf(
-                        NameTableColumn("Mod") { it.name },
-                        NotEmptyStringTableColumn("Short") { it.short },
-                        IntTableColumn("Model Version") { it.modelVersion },
-                    ),
-                )
-            }
+            ShowModList(mods)
         }
     }
 }
