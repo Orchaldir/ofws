@@ -32,7 +32,7 @@ data object ModListRoute : ModManagerRoute
 @Serializable
 data object LoadOrderRoute : ModManagerRoute
 
-private enum class ModManagerTab(val label: String, val root: ModManagerRoute) {
+private enum class ModManagerTab(val label: String, val route: ModManagerRoute) {
     ModList("Mod List", ModListRoute),
     LoadOrder("Load Order", LoadOrderRoute),
 }
@@ -64,6 +64,7 @@ fun main(args: Array<String>) = application {
                                 selected = selectedTab.value == tab,
                                 onClick = {
                                     selectedTab.value = tab
+                                    backStack.add(tab.route)
                                 },
                                 icon = {},
                                 label = { Text(tab.label) },
