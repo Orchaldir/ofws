@@ -13,7 +13,8 @@ import at.orchaldir.ofws.ui.utils.table.Table
 import at.orchaldir.ofws.utils.loadMods
 
 @Composable
-fun LoadOrderUI(mods: List<ModMetaData>, loadOrder: List<String>) {
+fun LoadOrderUI(mods: List<ModMetaData>) {
+    val loadOrder: List<String> = emptyList()
     val currentLoadOrder = remember { loadOrder.toMutableStateList() }
 
     SpacedMainColumn {

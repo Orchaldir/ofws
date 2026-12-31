@@ -12,6 +12,7 @@ dependencies {
 
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.material3)
+    implementation(libs.compose.navigation3)
 
     implementation(libs.kotlin.logging)
     implementation(libs.logback)
