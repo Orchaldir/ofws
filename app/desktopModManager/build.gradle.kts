@@ -11,6 +11,8 @@ dependencies {
 
     implementation(compose.desktop.currentOs)
 
+    implementation(libs.kotlin.logging)
+    implementation(libs.logback)
     implementation(libs.compose.ui)
     implementation(libs.kotlinx.coroutinesSwing)
 
