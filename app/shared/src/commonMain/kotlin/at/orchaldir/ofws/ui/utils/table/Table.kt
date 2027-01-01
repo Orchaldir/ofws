@@ -17,12 +17,17 @@ import at.orchaldir.ofws.ui.utils.SpacedRow
 fun <T> Table(
     items: List<T>,
     columns: List<TableColumn<T>>,
+    isSortable: Boolean = true,
     config: TableConfig = TableConfig(),
 ) {
     var sortIndex by remember {
-        val firstIndex = columns.withIndex()
-            .firstOrNull { it.value.isSortable() }
-            ?.index
+        val firstIndex = if (isSortable) {
+            columns.withIndex()
+                .firstOrNull { it.value.isSortable() }
+                ?.index
+        } else {
+            null
+        }
 
         mutableStateOf(firstIndex)
     }
@@ -46,7 +51,7 @@ fun <T> Table(
         },
     ) {
         columns.withIndex().forEach { (index, column) ->
-            if (column.isSortable()) {
+            if (isSortable && column.isSortable()) {
                 SpacedRow(header) {
                     Text(column.name(), fontWeight = FontWeight.Bold)
 

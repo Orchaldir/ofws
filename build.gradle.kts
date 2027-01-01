@@ -26,5 +26,6 @@ tasks.named("sonar") {
         ":core:koverXmlReport",
         ":server:koverXmlReport",
         ":app:shared:koverXmlReport",
+        ":app:desktopModManager:koverXmlReport",
     )
 }

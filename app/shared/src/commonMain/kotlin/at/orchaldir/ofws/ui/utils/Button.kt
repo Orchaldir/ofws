@@ -3,7 +3,10 @@ package at.orchaldir.ofws.ui.utils
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -17,22 +20,20 @@ import at.orchaldir.ofws.utils.Id
 fun AddButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Add")
-}
+) = SimpleButton("Add", enabled, onClick)
 
 @Composable
 fun AddIconButton(
     enabled: Boolean = true,
+    tooltip: String? = null,
     onClick: () -> Unit,
-) = IconButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Icon(rememberVectorPainter(Icons.Rounded.Add), "Add")
+) = SimpleTooltip(tooltip) {
+    IconButton(
+        enabled = enabled,
+        onClick = onClick,
+    ) {
+        Icon(rememberVectorPainter(Icons.Rounded.Add), "Add")
+    }
 }
 
 @Composable
@@ -57,12 +58,7 @@ fun DeleteButton(
 fun DeleteButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Delete")
-}
+) = SimpleButton("Delete", enabled, onClick)
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> DeleteIconButton(
@@ -100,55 +96,31 @@ fun DeleteTooltip(
     state: GuiState,
     usage: ElementUsage,
     content: @Composable (Boolean) -> Unit,
-) {
-    if (usage.canDelete()) {
-        content(true)
-    } else {
-        TooltipBox(
-            positionProvider = TooltipDefaults
-                .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = {
-                RichTooltip(
-                    title = { Text("Cannot delete because it is used by:") }
-                ) {
-                    ShowUsage(state, usage)
-                }
-            },
-            state = rememberTooltipState()
-        ) {
-            content(false)
-        }
-    }
-}
+) = ComplexTooltip(
+    "Cannot delete because it is used by:",
+    usage.canDelete(),
+    {
+        ShowUsage(state, usage)
+    },
+    content,
+)
 
 @Composable
 fun BackButton(
     onClick: () -> Unit,
-) = OutlinedButton(onClick = onClick) {
-    Text("Back")
-}
+) = SimpleButton("Back", true, onClick)
 
 @Composable
 fun CancelButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Cancel")
-}
+) = SimpleButton("Cancel", enabled, onClick)
 
 @Composable
 fun EditButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Edit")
-}
+) = SimpleButton("Edit", enabled, onClick)
 
 @Composable
 fun EditIconButton(
@@ -159,6 +131,28 @@ fun EditIconButton(
     onClick = onClick,
 ) {
     Icon(rememberVectorPainter(Icons.Rounded.Edit), "Edit")
+}
+
+@Composable
+fun MoveDownIconButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = IconButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.MoveDown), "Move Down")
+}
+
+@Composable
+fun MoveUpIconButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = IconButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.MoveUp), "Move Up")
 }
 
 @Composable
@@ -196,9 +190,16 @@ fun SortableDescendingIconButton(
 fun UpdateButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
+) = SimpleButton("Update", enabled, onClick)
+
+@Composable
+fun SimpleButton(
+    text: String,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
 ) = OutlinedButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Text("Update")
+    Text(text)
 }

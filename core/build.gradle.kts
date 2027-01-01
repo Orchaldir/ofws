@@ -24,6 +24,9 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
+        jvmMain.dependencies {
+            implementation(libs.kotlin.logging)
+        }
     }
 }
 
