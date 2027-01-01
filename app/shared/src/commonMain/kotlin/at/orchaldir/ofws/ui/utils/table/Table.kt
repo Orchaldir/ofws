@@ -21,9 +21,13 @@ fun <T> Table(
     config: TableConfig = TableConfig(),
 ) {
     var sortIndex by remember {
-        val firstIndex = columns.withIndex()
-            .firstOrNull { it.value.isSortable() }
-            ?.index
+        val firstIndex = if (isSortable) {
+            columns.withIndex()
+                .firstOrNull { it.value.isSortable() }
+                ?.index
+        } else {
+            null
+        }
 
         mutableStateOf(firstIndex)
     }
