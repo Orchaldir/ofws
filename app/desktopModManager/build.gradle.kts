@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
 }
 
 dependencies {
@@ -13,14 +14,12 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.material3)
     implementation(libs.compose.navigation3)
-
+    implementation(libs.compose.ui)
+    implementation(libs.compose.uiToolingPreview)
     implementation(libs.kotlin.logging)
+    implementation(libs.kotlinx.coroutinesSwing)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.logback)
-    implementation(libs.compose.ui)
-    implementation(libs.kotlinx.coroutinesSwing)
-
-    implementation(libs.compose.uiToolingPreview)
 
     testImplementation(libs.kotlin.test)
 }
