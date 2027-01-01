@@ -26,13 +26,7 @@ private val logger = KotlinLogging.logger {}
 
 @Composable
 fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
-    var currentLoadOrder = remember { emptyList<String>().toMutableStateList() }
-
-    LaunchedEffect(Unit) {
-        currentLoadOrder = loadLoadOrder(dataPath).toMutableStateList()
-
-        logger.info { "LoadOrderUI(): currentLoadOrder=$currentLoadOrder" }
-    }
+    val currentLoadOrder = remember { loadLoadOrder(dataPath).toMutableStateList() }
 
     SpacedMainColumn {
         SimpleButton("Apply Load Order") {
