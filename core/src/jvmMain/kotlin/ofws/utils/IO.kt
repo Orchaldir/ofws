@@ -54,7 +54,7 @@ inline fun <reified T> load(
     name: String,
 ) = load<T>(File("$path/$name.json"))
 
-inline fun <reified T> load(file: File, ): T {
+inline fun <reified T> load(file: File): T {
     logger.info { "load(): ${file.absolutePath}" }
 
     return prettyJson.decodeFromString<T>(file.readText())

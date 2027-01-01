@@ -11,7 +11,7 @@ const val MODEL_VERSION = 1
 const val CURRENT_DATA_FOLDER = "current"
 const val MODS_FOLDER = "mods"
 const val MOD_FILE = "mod.json"
-const val LOAD_ORDER_FILE = "Load Order.json"
+const val LOAD_ORDER_FILE_NAME = "Load Order"
 
 const val TEST_ORIGIN = "test"
 
