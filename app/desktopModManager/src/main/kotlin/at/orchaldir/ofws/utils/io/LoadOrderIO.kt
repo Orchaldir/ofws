@@ -1,9 +1,5 @@
 package at.orchaldir.ofws.utils.io
-import at.orchaldir.ofws.model.JSON_FILE_TYPE
-import at.orchaldir.ofws.model.LOAD_ORDER_FILE_NAME
-import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
-import at.orchaldir.ofws.model.MODEL_VERSION
-import at.orchaldir.ofws.model.MODS_FOLDER
+import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.utils.ELEMENTS
 import at.orchaldir.ofws.utils.load
 import at.orchaldir.ofws.utils.mod.ModFile
@@ -86,7 +82,12 @@ fun saveElementData(
 fun loadLoadOrder(dataPath: String): List<String> {
     logger.info { "loadLoadOrder(): path=$dataPath" }
 
-    return load(dataPath, LOAD_ORDER_FILE_NAME)
+    return try {
+        load(dataPath, LOAD_ORDER_FILE_NAME)
+    }
+    catch (_: Exception) {
+        emptyList()
+    }
 }
 
 // save
