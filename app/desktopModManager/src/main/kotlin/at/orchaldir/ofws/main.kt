@@ -72,7 +72,7 @@ fun main(args: Array<String>) = application {
                         }
                     }
                 }
-            ) { padding ->
+            ) {
                 NavDisplay(
                     modifier = Modifier.fillMaxSize(),
                     backStack = backStack,

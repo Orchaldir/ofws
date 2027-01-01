@@ -23,6 +23,7 @@ fun LoadOrderUI(mods: List<ModMetaData>) {
             listOf(
                 StringTableColumn("Mod") { it.value },
             ),
+            false,
         )
 
         ShowModListUI(mods.filter { !currentLoadOrder.contains(it.name.text) })

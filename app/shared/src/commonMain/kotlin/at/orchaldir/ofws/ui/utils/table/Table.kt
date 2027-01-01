@@ -17,6 +17,7 @@ import at.orchaldir.ofws.ui.utils.SpacedRow
 fun <T> Table(
     items: List<T>,
     columns: List<TableColumn<T>>,
+    isSortable: Boolean = true,
     config: TableConfig = TableConfig(),
 ) {
     var sortIndex by remember {
@@ -46,7 +47,7 @@ fun <T> Table(
         },
     ) {
         columns.withIndex().forEach { (index, column) ->
-            if (column.isSortable()) {
+            if (isSortable && column.isSortable()) {
                 SpacedRow(header) {
                     Text(column.name(), fontWeight = FontWeight.Bold)
 
