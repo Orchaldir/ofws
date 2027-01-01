@@ -19,7 +19,11 @@ private val logger = KotlinLogging.logger {}
 
 // apply
 
-fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
+fun applyLoadOrder(
+    dataPath: String,
+    loadOrder: List<String>,
+    elementTypes: Set<String> = ELEMENTS.toSet(),
+): Boolean {
     val mergedDataPath = Path(dataPath) / MERGED_DATA_FOLDER
 
     if (mergedDataPath.exists()) {
@@ -36,7 +40,7 @@ fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
 
     logger.info { "applyLoadOrder(): mods=$modsPath merged=$mergedDataPath loadOrder=$loadOrder" }
 
-    ELEMENTS.forEach { elementType ->
+    elementTypes.forEach { elementType ->
         val mods = loadElementData(modsPath, elementType, loadOrder)
 
         val mergedElementData = mergeMods(MODEL_VERSION, mods)
