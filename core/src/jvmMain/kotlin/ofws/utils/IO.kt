@@ -79,11 +79,13 @@ fun deleteDirectory(directory: File) {
         directory.listFiles()?.forEach { file ->
             if (file.isDirectory) {
                 deleteDirectory(file)
-            } else {
-                file.delete()
+            } else if (!file.delete()) {
+                logger.warn { "deleteDirectory(): Couldn't file directory ${file.absolutePath}!" }
             }
         }
-        directory.delete()
+        if (!directory.delete()) {
+            logger.warn { "deleteDirectory(): Couldn't delete directory ${directory.absolutePath}!" }
+        }
     } else {
         logger.warn { "deleteDirectory(): ${directory.absolutePath} is not a directory!" }
     }
