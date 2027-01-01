@@ -1,19 +1,8 @@
 package at.orchaldir.ofws.ui
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.toMutableStateList
+import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.ModMetaData
-import at.orchaldir.ofws.ui.utils.AddIconButton
-import at.orchaldir.ofws.ui.utils.DeleteIconButton
-import at.orchaldir.ofws.ui.utils.MoveDownIconButton
-import at.orchaldir.ofws.ui.utils.MoveUpIconButton
-import at.orchaldir.ofws.ui.utils.SimpleButton
-import at.orchaldir.ofws.ui.utils.SpacedMainColumn
-import at.orchaldir.ofws.ui.utils.SpacedRow
+import at.orchaldir.ofws.ui.utils.*
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
@@ -23,7 +12,7 @@ import at.orchaldir.ofws.utils.io.clearMergedData
 import at.orchaldir.ofws.utils.io.loadLoadOrder
 import at.orchaldir.ofws.utils.io.saveLoadOrder
 import mu.KotlinLogging
-import java.util.Collections
+import java.util.*
 
 private val logger = KotlinLogging.logger {}
 
@@ -58,8 +47,7 @@ fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
                 try {
                     applyLoadOrder(dataPath, currentLoadOrder)
                     hasAppliedLoadOrder = true
-                }
-                catch (e: Exception) {
+                } catch (e: Exception) {
                     logger.warn { "Failed to apply the load order: ${e.message}" }
                 }
             }

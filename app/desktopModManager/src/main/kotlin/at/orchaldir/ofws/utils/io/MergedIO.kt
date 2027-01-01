@@ -1,4 +1,5 @@
 package at.orchaldir.ofws.utils.io
+
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
 import at.orchaldir.ofws.utils.deleteDirectory
 import mu.KotlinLogging

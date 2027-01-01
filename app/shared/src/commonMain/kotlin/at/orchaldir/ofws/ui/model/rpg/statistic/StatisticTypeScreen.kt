@@ -4,9 +4,9 @@ import androidx.compose.runtime.*
 import at.orchaldir.ofws.model.GuiState
 import at.orchaldir.ofws.model.rpg.statistic.Statistic
 import at.orchaldir.ofws.ui.utils.ElementScreen
+import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
-import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 
 @Composable
 fun StatisticTypeScreen(

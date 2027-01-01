@@ -2,8 +2,8 @@ package at.orchaldir.ofws
 
 import kotlin.test.ExperimentalKotlinTestApi
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 
 inline fun <reified T : Throwable> assertFailMessage(message: String, block: () -> Unit) {

@@ -9,9 +9,9 @@ import at.orchaldir.ofws.selector.getStatisticsOfType
 import at.orchaldir.ofws.ui.utils.EditDetails
 import at.orchaldir.ofws.ui.utils.SelectInt
 import at.orchaldir.ofws.ui.utils.ShowDetails
+import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.IntTableColumn
-import at.orchaldir.ofws.ui.utils.table.ElementNameTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
 
 // show

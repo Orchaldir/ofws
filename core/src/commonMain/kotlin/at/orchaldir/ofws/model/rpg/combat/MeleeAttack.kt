@@ -3,8 +3,6 @@ package at.orchaldir.ofws.model.rpg.combat
 import at.orchaldir.ofws.model.ServerState
 import at.orchaldir.ofws.model.rpg.statistic.StatisticId
 import at.orchaldir.ofws.model.utils.name.Name
-import at.orchaldir.ofws.utils.Id
-import at.orchaldir.ofws.utils.titlecaseFirstChar
 import kotlinx.serialization.Serializable
 
 @Serializable
