@@ -4,15 +4,36 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 
 @Composable
+fun SimpleTooltip(
+    text: String,
+    showTooltip: Boolean = true,
+    content: @Composable (enabled: Boolean) -> Unit,
+) {
+    if (showTooltip) {
+        TooltipBox(
+            positionProvider = TooltipDefaults
+                .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+            tooltip = {
+                PlainTooltip { Text(text) }
+            },
+            state = rememberTooltipState()
+        ) {
+            content(true)
+        }
+    } else {
+        content(false)
+    }
+}
+
+
+@Composable
 fun ComplexTooltip(
     title: String,
-    showTooltip: Boolean,
+    showTooltip: Boolean = true,
     tooltip: @Composable () -> Unit,
     content: @Composable (enabled: Boolean) -> Unit,
 ) {
     if (showTooltip) {
-        content(true)
-    } else {
         TooltipBox(
             positionProvider = TooltipDefaults
                 .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
@@ -25,7 +46,9 @@ fun ComplexTooltip(
             },
             state = rememberTooltipState()
         ) {
-            content(false)
+            content(true)
         }
+    } else {
+        content(false)
     }
 }
