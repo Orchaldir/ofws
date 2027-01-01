@@ -153,6 +153,28 @@ fun EditIconButton(
 }
 
 @Composable
+fun MoveDownIconButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = IconButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.MoveDown), "Move Down")
+}
+
+@Composable
+fun MoveUpIconButton(
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) = IconButton(
+    enabled = enabled,
+    onClick = onClick,
+) {
+    Icon(rememberVectorPainter(Icons.Rounded.MoveUp), "Move Up")
+}
+
+@Composable
 fun SortableIconButton(
     onClick: () -> Unit,
 ) = IconButton(
