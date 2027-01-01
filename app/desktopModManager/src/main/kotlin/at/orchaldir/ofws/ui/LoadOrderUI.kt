@@ -31,7 +31,7 @@ private val logger = KotlinLogging.logger {}
 @Composable
 fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
     val loadOrder = loadLoadOrder(dataPath)
-    var lastLoadOrder = remember { loadOrder.toMutableStateList() }
+    val lastLoadOrder = remember { loadOrder.toMutableStateList() }
     val currentLoadOrder = remember { loadOrder.toMutableStateList() }
 
     SpacedMainColumn {
@@ -40,7 +40,8 @@ fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
         SimpleButton("Apply Load Order", changed) {
             saveLoadOrder(dataPath, currentLoadOrder)
             clearMergedData(dataPath)
-            lastLoadOrder = currentLoadOrder
+            lastLoadOrder.clear()
+            lastLoadOrder.addAll(currentLoadOrder)
         }
 
         Table(
