@@ -1,7 +1,6 @@
 package at.orchaldir.ofws.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,9 +18,9 @@ import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.utils.applyLoadOrder
 import at.orchaldir.ofws.utils.clearMergedData
 import at.orchaldir.ofws.utils.loadLoadOrder
-import at.orchaldir.ofws.utils.logger
 import at.orchaldir.ofws.utils.saveLoadOrder
 import mu.KotlinLogging
 import java.util.Collections
@@ -33,15 +32,33 @@ fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
     val loadOrder = loadLoadOrder(dataPath)
     val lastLoadOrder = remember { loadOrder.toMutableStateList() }
     val currentLoadOrder = remember { loadOrder.toMutableStateList() }
+    var hasAppliedLoadOrder by remember { mutableStateOf(false) }
 
     SpacedMainColumn {
-        val changed = lastLoadOrder.toList() != currentLoadOrder.toList()
+        SpacedRow {
+            val hasLoadOrderChanged = lastLoadOrder.toList() != currentLoadOrder.toList()
 
-        SimpleButton("Apply Load Order", changed) {
-            saveLoadOrder(dataPath, currentLoadOrder)
-            clearMergedData(dataPath)
-            lastLoadOrder.clear()
-            lastLoadOrder.addAll(currentLoadOrder)
+            SimpleButton(
+                "Save Load Order",
+                hasLoadOrderChanged,
+            ) {
+                saveLoadOrder(dataPath, currentLoadOrder)
+
+                lastLoadOrder.clear()
+                lastLoadOrder.addAll(currentLoadOrder)
+                hasAppliedLoadOrder = false
+            }
+
+            SimpleButton(
+                "Apply Load Order",
+                !hasLoadOrderChanged && !hasAppliedLoadOrder,
+            ) {
+                clearMergedData(dataPath)
+
+                if (applyLoadOrder(dataPath, currentLoadOrder)) {
+                    hasAppliedLoadOrder = true
+                }
+            }
         }
 
         Table(

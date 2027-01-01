@@ -1,8 +1,26 @@
 package at.orchaldir.ofws.utils
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import at.orchaldir.ofws.model.LOAD_ORDER_FILE_NAME
+import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
 import mu.KotlinLogging
+import kotlin.io.path.Path
+import kotlin.io.path.div
+import kotlin.io.path.exists
 
 private val logger = KotlinLogging.logger {}
+
+fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
+    val mergedDataPath = Path(dataPath) / MERGED_DATA_FOLDER
+
+    if (mergedDataPath.exists()) {
+        logger.warn { "applyLoadOrder(): $mergedDataPath already exists!" }
+        return false
+    }
+
+    logger.info { "applyLoadOrder(): path=$mergedDataPath loadOrder=$loadOrder" }
+
+    return true
+}
 
 fun loadLoadOrder(dataPath: String): List<String> {
 
