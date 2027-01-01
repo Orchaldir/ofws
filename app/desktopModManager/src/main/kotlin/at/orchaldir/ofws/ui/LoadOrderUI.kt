@@ -19,6 +19,7 @@ import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.utils.clearMergedData
 import at.orchaldir.ofws.utils.loadLoadOrder
 import at.orchaldir.ofws.utils.logger
 import at.orchaldir.ofws.utils.saveLoadOrder
@@ -38,6 +39,7 @@ fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
 
         SimpleButton("Apply Load Order", changed) {
             saveLoadOrder(dataPath, currentLoadOrder)
+            clearMergedData(dataPath)
             lastLoadOrder = currentLoadOrder
         }
 

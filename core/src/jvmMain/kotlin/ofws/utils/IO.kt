@@ -17,6 +17,8 @@ val prettyJson = Json {
 @Serializable
 data class StorageIO<I, E>(val version: Int, val elements: Map<I, E>)
 
+// save
+
 inline fun <reified ID : Id, reified ELEMENT : Element<ID>> saveStorage(
     path: String,
     storage: Storage<ID, ELEMENT>,
@@ -35,6 +37,8 @@ inline fun <reified T> save(
 
     File("$path/$name.json").writeText(prettyJson.encodeToString(data))
 }
+
+// load
 
 inline fun <reified ID : Id, reified ELEMENT : Element<ID>> loadStorage(
     path: String,
@@ -58,4 +62,21 @@ inline fun <reified T> load(file: File): T {
     logger.info { "load(): ${file.absolutePath}" }
 
     return prettyJson.decodeFromString<T>(file.readText())
+}
+
+// delete
+
+fun deleteDirectory(directory: File) {
+    if (directory.exists() && directory.isDirectory) {
+        directory.listFiles()?.forEach { file ->
+            if (file.isDirectory) {
+                deleteDirectory(file)
+            } else {
+                file.delete()
+            }
+        }
+        directory.delete()
+    } else {
+        logger.warn { "deleteDirectory(): ${directory.absolutePath} is not a directory!" }
+    }
 }
