@@ -1,7 +1,8 @@
-package at.orchaldir.ofws.utils
-import androidx.compose.runtime.snapshots.SnapshotStateList
+package at.orchaldir.ofws.utils.io
 import at.orchaldir.ofws.model.LOAD_ORDER_FILE_NAME
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
+import at.orchaldir.ofws.utils.load
+import at.orchaldir.ofws.utils.save
 import mu.KotlinLogging
 import kotlin.io.path.Path
 import kotlin.io.path.div

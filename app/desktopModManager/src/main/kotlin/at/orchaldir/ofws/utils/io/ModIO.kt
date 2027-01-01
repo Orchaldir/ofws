@@ -1,12 +1,9 @@
-package at.orchaldir.ofws.utils
-import at.orchaldir.ofws.model.MODEL_VERSION
+package at.orchaldir.ofws.utils.io
 import at.orchaldir.ofws.model.MODS_FOLDER
 import at.orchaldir.ofws.model.MOD_FILE
 import at.orchaldir.ofws.model.ModMetaData
-import at.orchaldir.ofws.model.utils.name.Name
-import at.orchaldir.ofws.model.utils.name.NotEmptyString
+import at.orchaldir.ofws.utils.load
 import mu.KotlinLogging
-import java.io.File
 import java.nio.file.Files
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString

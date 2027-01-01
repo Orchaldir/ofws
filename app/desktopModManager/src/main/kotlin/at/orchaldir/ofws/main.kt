@@ -10,7 +10,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import at.orchaldir.ofws.utils.loadMods
+import at.orchaldir.ofws.utils.io.loadMods
 import mu.KotlinLogging
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavKey

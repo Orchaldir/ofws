@@ -18,10 +18,10 @@ import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
-import at.orchaldir.ofws.utils.applyLoadOrder
-import at.orchaldir.ofws.utils.clearMergedData
-import at.orchaldir.ofws.utils.loadLoadOrder
-import at.orchaldir.ofws.utils.saveLoadOrder
+import at.orchaldir.ofws.utils.io.applyLoadOrder
+import at.orchaldir.ofws.utils.io.clearMergedData
+import at.orchaldir.ofws.utils.io.loadLoadOrder
+import at.orchaldir.ofws.utils.io.saveLoadOrder
 import mu.KotlinLogging
 import java.util.Collections
 
