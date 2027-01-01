@@ -1,6 +1,7 @@
 package at.orchaldir.ofws.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.toMutableStateList
 import at.orchaldir.ofws.model.ModMetaData
@@ -15,13 +16,23 @@ import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.utils.loadLoadOrder
+import at.orchaldir.ofws.utils.logger
 import at.orchaldir.ofws.utils.saveLoadOrder
+import mu.KotlinLogging
 import java.util.Collections
+
+private val logger = KotlinLogging.logger {}
 
 @Composable
 fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
-    val loadOrder: List<String> = emptyList()
-    val currentLoadOrder = remember { loadOrder.toMutableStateList() }
+    var currentLoadOrder = remember { emptyList<String>().toMutableStateList() }
+
+    LaunchedEffect(Unit) {
+        currentLoadOrder = loadLoadOrder(dataPath).toMutableStateList()
+
+        logger.info { "LoadOrderUI(): currentLoadOrder=$currentLoadOrder" }
+    }
 
     SpacedMainColumn {
         SimpleButton("Apply Load Order") {
