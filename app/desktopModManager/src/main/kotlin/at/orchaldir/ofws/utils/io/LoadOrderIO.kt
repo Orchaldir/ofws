@@ -32,7 +32,7 @@ fun applyLoadOrder(
     }
 
     if (!mergedDataPath.toFile().mkdir()) {
-        logger.warn { "applyLoadOrder(): Could create $mergedDataPath!" }
+        logger.warn { "applyLoadOrder(): Couldn't create $mergedDataPath!" }
         return false
     }
 
