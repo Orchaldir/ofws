@@ -14,6 +14,8 @@ const val MOD_FILE_NAME = "Mod"
 const val LOAD_ORDER_FILE_NAME = "Load Order"
 const val JSON_FILE_TYPE = "json"
 
+fun createJsonFileName(name: String) = "$name.$JSON_FILE_TYPE"
+
 const val TEST_ORIGIN = "test"
 
 val CHARACTER_TEMPLATE_ID_0 = CharacterTemplateId(TEST_ORIGIN, 0)

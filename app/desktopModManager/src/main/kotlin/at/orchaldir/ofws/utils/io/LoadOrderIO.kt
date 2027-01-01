@@ -56,7 +56,7 @@ fun loadElementData(
 
     return loadOrder.map { mod ->
         val data = try {
-            (modsPath / mod / "$elementType.$JSON_FILE_TYPE").toFile().readText()
+            (modsPath / mod / createJsonFileName(elementType)).toFile().readText()
         } catch (_: Exception) {
             error("Couldn't load element type '$elementType' for mod '$mod'!")
         }
@@ -69,13 +69,13 @@ fun loadElementData(
 }
 
 fun saveElementData(
-    modsPath: Path,
+    path: Path,
     elementType: String,
     data: JsonObject,
 ) {
     logger.info { "saveElementData(): elementType=$elementType" }
 
-    val file = (modsPath / "$elementType.$JSON_FILE_TYPE").toFile()
+    val file = (path / "$elementType.$JSON_FILE_TYPE").toFile()
 
     file.createNewFile()
     file.writeText(prettyJson.encodeToString(data))

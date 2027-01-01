@@ -1,23 +1,25 @@
 package at.orchaldir.ofws.utils.io
 
-import at.orchaldir.ofws.assertIllegalArgument
-import at.orchaldir.ofws.assertIllegalState
 import at.orchaldir.ofws.assertIllegalStateRegex
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
-import at.orchaldir.ofws.utils.mod.calculateModDiff
+import at.orchaldir.ofws.model.MODS_FOLDER
+import at.orchaldir.ofws.utils.mod.modWith0
+import at.orchaldir.ofws.utils.mod.modWith1
 import kotlinx.serialization.json.JsonObject
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.div
 import kotlin.test.Test
-import kotlin.test.assertFalse
 
 
 class ApplyLoadOrderTest {
 
     private val testDirectoryName = "testData"
-    private val loadOrder2 = listOf("A", "B")
+    private val testElement = "Element"
+    private val modA = "A"
+    private val modB = "B"
+    private val loadOrder2 = listOf(modA, modB)
 
     @Test
     fun `Fails if data directory doesn't exist`() {
@@ -43,15 +45,33 @@ class ApplyLoadOrderTest {
         fail(
             testDirectory.absolutePathString(),
             loadOrder2,
-            "Couldn't load element type 'Test' for mod 'A'!"
+            "Couldn't load element type 'Element' for mod 'A'!"
         )
+    }
+
+
+    @Test
+    fun `Successfully applied`() {
+        val testDirectory = createTestDirectory()
+        createMod(testDirectory, modA, modWith0)
+        createMod(testDirectory, modB, modWith1)
+
+        applyLoadOrder(testDirectory.absolutePathString(), loadOrder2, setOf(testElement))
+    }
+
+    private fun createMod(path: Path, mod: String, content: JsonObject) {
+        val modPath = (path / MODS_FOLDER / mod)
+
+        modPath.toFile().mkdirs()
+
+        saveElementData(modPath, testElement, content)
     }
 
     private fun createTestDirectory() = Files.createTempDirectory(testDirectoryName)
 
     private fun fail(dataPath: String, loadOrder: List<String>, message: String) {
         assertIllegalStateRegex(message) {
-            applyLoadOrder(dataPath, loadOrder, setOf("Test"))
+            applyLoadOrder(dataPath, loadOrder, setOf(testElement))
         }
     }
 

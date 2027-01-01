@@ -2,6 +2,7 @@ package at.orchaldir.ofws.utils
 
 import at.orchaldir.ofws.model.JSON_FILE_TYPE
 import at.orchaldir.ofws.model.MODEL_VERSION
+import at.orchaldir.ofws.model.createJsonFileName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KotlinLogging
@@ -58,7 +59,7 @@ inline fun <reified ID : Id, reified ELEMENT : Element<ID>> loadStorage(
 inline fun <reified T> load(
     path: Path,
     name: String,
-) = load<T>(File("$path/$name.$JSON_FILE_TYPE"))
+) = load<T>(File(createJsonFileName("$path/$name")))
 
 inline fun <reified T> load(
     path: String,
