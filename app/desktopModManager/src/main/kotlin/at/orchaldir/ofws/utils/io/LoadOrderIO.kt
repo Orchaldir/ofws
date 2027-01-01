@@ -8,6 +8,7 @@ import at.orchaldir.ofws.utils.ELEMENTS
 import at.orchaldir.ofws.utils.load
 import at.orchaldir.ofws.utils.mod.ModFile
 import at.orchaldir.ofws.utils.mod.mergeMods
+import at.orchaldir.ofws.utils.prettyJson
 import at.orchaldir.ofws.utils.save
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -81,7 +82,7 @@ fun saveElementData(
     val file = (modsPath / "$elementType.$JSON_FILE_TYPE").toFile()
 
     file.createNewFile()
-    file.writeText(Json.encodeToString(data))
+    file.writeText(prettyJson.encodeToString(data))
 }
 
 fun saveLoadOrder(dataPath: String, loadOrder: List<String>) {

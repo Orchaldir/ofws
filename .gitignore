@@ -60,3 +60,4 @@ node_modules/
 
 # data
 data/Load Order.json
+data/merged/
