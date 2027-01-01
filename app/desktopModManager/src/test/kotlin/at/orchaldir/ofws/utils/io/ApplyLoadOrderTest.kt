@@ -4,6 +4,7 @@ import at.orchaldir.ofws.assertIllegalStateRegex
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
 import at.orchaldir.ofws.model.MODS_FOLDER
 import at.orchaldir.ofws.utils.mod.modWith0
+import at.orchaldir.ofws.utils.mod.modWith01
 import at.orchaldir.ofws.utils.mod.modWith1
 import kotlinx.serialization.json.JsonObject
 import java.nio.file.Files
@@ -11,6 +12,7 @@ import java.nio.file.Path
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.div
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 
 class ApplyLoadOrderTest {
@@ -49,7 +51,6 @@ class ApplyLoadOrderTest {
         )
     }
 
-
     @Test
     fun `Successfully applied`() {
         val testDirectory = createTestDirectory()
@@ -57,6 +58,10 @@ class ApplyLoadOrderTest {
         createMod(testDirectory, modB, modWith1)
 
         applyLoadOrder(testDirectory.absolutePathString(), loadOrder2, setOf(testElement))
+
+        val result = loadElementData(testDirectory / MERGED_DATA_FOLDER, testElement)
+
+        assertEquals(result, modWith01)
     }
 
     private fun createMod(path: Path, mod: String, content: JsonObject) {

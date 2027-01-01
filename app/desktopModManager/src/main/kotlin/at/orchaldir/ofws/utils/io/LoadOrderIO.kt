@@ -1,4 +1,5 @@
 package at.orchaldir.ofws.utils.io
+
 import at.orchaldir.ofws.model.*
 import at.orchaldir.ofws.utils.ELEMENTS
 import at.orchaldir.ofws.utils.load
@@ -43,7 +44,7 @@ fun applyLoadOrder(
 
         val mergedElementData = mergeMods(MODEL_VERSION, mods)
 
-        saveElementData( mergedDataPath, elementType, mergedElementData)
+        saveElementData(mergedDataPath, elementType, mergedElementData)
     }
 }
 
@@ -55,17 +56,25 @@ fun loadElementData(
     logger.info { "loadElementData(): elementType=$elementType" }
 
     return loadOrder.map { mod ->
-        val data = try {
-            (modsPath / mod / createJsonFileName(elementType)).toFile().readText()
+        val jsonObject = try {
+            loadElementData(modsPath / mod, elementType)
         } catch (_: Exception) {
             error("Couldn't load element type '$elementType' for mod '$mod'!")
         }
 
-        ModFile(
-            mod,
-            Json.parseToJsonElement(data).jsonObject,
-        )
+        ModFile(mod, jsonObject,)
     }
+}
+
+fun loadElementData(
+    path: Path,
+    elementType: String,
+): JsonObject {
+    logger.info { "loadElementData(): elementType=$elementType" }
+
+    val data = (path / createJsonFileName(elementType)).toFile().readText()
+
+    return Json.parseToJsonElement(data).jsonObject
 }
 
 fun saveElementData(
@@ -88,8 +97,7 @@ fun loadLoadOrder(dataPath: String): List<String> {
 
     return try {
         load(dataPath, LOAD_ORDER_FILE_NAME)
-    }
-    catch (_: Exception) {
+    } catch (_: Exception) {
         emptyList()
     }
 }
