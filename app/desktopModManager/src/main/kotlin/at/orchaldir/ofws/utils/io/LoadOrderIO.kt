@@ -28,6 +28,11 @@ fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
         return false
     }
 
+    if (!mergedDataPath.toFile().mkdir()) {
+        logger.warn { "applyLoadOrder(): Could create $mergedDataPath!" }
+        return false
+    }
+
     val modsPath = Path(dataPath) / MODS_FOLDER
 
     logger.info { "applyLoadOrder(): mods=$modsPath merged=$mergedDataPath loadOrder=$loadOrder" }
@@ -51,7 +56,7 @@ fun loadElementData(
     logger.info { "loadElementData(): elementType=$elementType" }
 
     return loadOrder.map { mod ->
-        val data  = (modsPath / "$elementType.$JSON_FILE_TYPE").toFile().readText()
+        val data  = (modsPath / mod / "$elementType.$JSON_FILE_TYPE").toFile().readText()
 
         ModFile(
             mod,
@@ -73,7 +78,10 @@ fun saveElementData(
 ) {
     logger.info { "saveElementData(): elementType=$elementType" }
 
-    (modsPath / "$elementType.$JSON_FILE_TYPE").toFile().writeText(Json.encodeToString(data))
+    val file = (modsPath / "$elementType.$JSON_FILE_TYPE").toFile()
+
+    file.createNewFile()
+    file.writeText(Json.encodeToString(data))
 }
 
 fun saveLoadOrder(dataPath: String, loadOrder: List<String>) {
