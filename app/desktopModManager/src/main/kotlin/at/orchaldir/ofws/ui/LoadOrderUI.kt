@@ -2,7 +2,10 @@ package at.orchaldir.ofws.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import at.orchaldir.ofws.model.ModMetaData
 import at.orchaldir.ofws.ui.utils.AddIconButton
@@ -26,12 +29,18 @@ private val logger = KotlinLogging.logger {}
 
 @Composable
 fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
-    val currentLoadOrder = remember { loadLoadOrder(dataPath).toMutableStateList() }
+    val loadOrder = loadLoadOrder(dataPath)
+    var lastLoadOrder = remember { loadOrder.toMutableStateList() }
+    val currentLoadOrder = remember { loadOrder.toMutableStateList() }
 
     SpacedMainColumn {
-        SimpleButton("Apply Load Order") {
+        val changed = lastLoadOrder.toList() != currentLoadOrder.toList()
+
+        SimpleButton("Apply Load Order", changed) {
             saveLoadOrder(dataPath, currentLoadOrder)
+            lastLoadOrder = currentLoadOrder
         }
+
         Table(
             currentLoadOrder.withIndex().toList(),
             listOf(
