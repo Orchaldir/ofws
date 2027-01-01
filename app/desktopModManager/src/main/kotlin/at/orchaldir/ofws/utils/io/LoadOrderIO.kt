@@ -55,7 +55,11 @@ fun loadElementData(
     logger.info { "loadElementData(): elementType=$elementType" }
 
     return loadOrder.map { mod ->
-        val data  = (modsPath / mod / "$elementType.$JSON_FILE_TYPE").toFile().readText()
+        val data = try {
+            (modsPath / mod / "$elementType.$JSON_FILE_TYPE").toFile().readText()
+        } catch (_: Exception) {
+            error("Couldn't load element type '$elementType' for mod '$mod'!")
+        }
 
         ModFile(
             mod,

@@ -36,6 +36,17 @@ class ApplyLoadOrderTest {
         )
     }
 
+    @Test
+    fun `Fails if the mods don't exist`() {
+        val testDirectory = createTestDirectory()
+
+        fail(
+            testDirectory.absolutePathString(),
+            loadOrder2,
+            "Couldn't load element type 'Test' for mod 'A'!"
+        )
+    }
+
     private fun createTestDirectory() = Files.createTempDirectory(testDirectoryName)
 
     private fun fail(dataPath: String, loadOrder: List<String>, message: String) {
