@@ -30,7 +30,7 @@ fun LoadOrderUI(mods: List<ModMetaData>) {
             listOf(
                 NameTableColumn("Mod") { it.name },
                 GenericTableColumn("Actions") { mod ->
-                    AddIconButton {
+                    AddIconButton(mod.isValid()) {
                         currentLoadOrder.add(mod.name.text)
                     }
                 }

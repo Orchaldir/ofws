@@ -100,26 +100,14 @@ fun DeleteTooltip(
     state: GuiState,
     usage: ElementUsage,
     content: @Composable (Boolean) -> Unit,
-) {
-    if (usage.canDelete()) {
-        content(true)
-    } else {
-        TooltipBox(
-            positionProvider = TooltipDefaults
-                .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
-            tooltip = {
-                RichTooltip(
-                    title = { Text("Cannot delete because it is used by:") }
-                ) {
-                    ShowUsage(state, usage)
-                }
-            },
-            state = rememberTooltipState()
-        ) {
-            content(false)
-        }
-    }
-}
+) = ComplexTooltip(
+    "Cannot delete because it is used by:",
+    usage.canDelete(),
+    {
+        ShowUsage(state, usage)
+    },
+    content,
+)
 
 @Composable
 fun BackButton(
