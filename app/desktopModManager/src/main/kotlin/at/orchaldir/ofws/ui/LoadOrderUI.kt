@@ -8,20 +8,25 @@ import at.orchaldir.ofws.ui.utils.AddIconButton
 import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.MoveDownIconButton
 import at.orchaldir.ofws.ui.utils.MoveUpIconButton
+import at.orchaldir.ofws.ui.utils.SimpleButton
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
 import at.orchaldir.ofws.ui.utils.SpacedRow
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
 import at.orchaldir.ofws.ui.utils.table.StringTableColumn
 import at.orchaldir.ofws.ui.utils.table.Table
+import at.orchaldir.ofws.utils.saveLoadOrder
 import java.util.Collections
 
 @Composable
-fun LoadOrderUI(mods: List<ModMetaData>) {
+fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
     val loadOrder: List<String> = emptyList()
     val currentLoadOrder = remember { loadOrder.toMutableStateList() }
 
     SpacedMainColumn {
+        SimpleButton("Apply Load Order") {
+            saveLoadOrder(dataPath, currentLoadOrder)
+        }
         Table(
             currentLoadOrder.withIndex().toList(),
             listOf(

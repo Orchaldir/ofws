@@ -17,12 +17,7 @@ import at.orchaldir.ofws.utils.Id
 fun AddButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Add")
-}
+) = SimpleButton("Add", enabled, onClick)
 
 @Composable
 fun AddIconButton(
@@ -60,12 +55,7 @@ fun DeleteButton(
 fun DeleteButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Delete")
-}
+) = SimpleButton("Delete", enabled, onClick)
 
 @Composable
 fun <ID : Id, ELEMENT : Element<ID>> DeleteIconButton(
@@ -115,31 +105,19 @@ fun DeleteTooltip(
 @Composable
 fun BackButton(
     onClick: () -> Unit,
-) = OutlinedButton(onClick = onClick) {
-    Text("Back")
-}
+) = SimpleButton("Back", true, onClick)
 
 @Composable
 fun CancelButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Cancel")
-}
+) = SimpleButton("Cancel", enabled, onClick)
 
 @Composable
 fun EditButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
-) = OutlinedButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Text("Edit")
-}
+) = SimpleButton("Edit", enabled, onClick)
 
 @Composable
 fun EditIconButton(
@@ -209,9 +187,16 @@ fun SortableDescendingIconButton(
 fun UpdateButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
+) = SimpleButton("Update", enabled, onClick)
+
+@Composable
+fun SimpleButton(
+    text: String,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
 ) = OutlinedButton(
     enabled = enabled,
     onClick = onClick,
 ) {
-    Text("Update")
+    Text(text)
 }

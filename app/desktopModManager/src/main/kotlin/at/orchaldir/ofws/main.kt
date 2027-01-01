@@ -1,7 +1,6 @@
 package at.orchaldir.ofws
 
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -37,7 +36,6 @@ private enum class ModManagerTab(val label: String, val route: ModManagerRoute) 
     LoadOrder("Load Order", LoadOrderRoute),
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 fun main(args: Array<String>) = application {
     logger.info { "Command line args: ${args.contentToString()}" }
 
@@ -46,7 +44,7 @@ fun main(args: Array<String>) = application {
     logger.info { "dataPath=$dataPath" }
 
     val mods = loadMods(dataPath)
-    var selectedTab = remember { androidx.compose.runtime.mutableStateOf(ModManagerTab.ModList) }
+    val selectedTab = remember { androidx.compose.runtime.mutableStateOf(ModManagerTab.ModList) }
     val backStack = remember { mutableStateListOf<ModManagerRoute>(ModListRoute) }
 
 
@@ -83,7 +81,7 @@ fun main(args: Array<String>) = application {
                         }
 
                         entry<LoadOrderRoute> {
-                            LoadOrderUI(mods)
+                            LoadOrderUI(dataPath, mods)
                         }
                     }
                 )
