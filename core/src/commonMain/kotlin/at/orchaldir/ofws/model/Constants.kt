@@ -10,8 +10,9 @@ const val MODEL_VERSION = 1
 
 const val MERGED_DATA_FOLDER = "merged"
 const val MODS_FOLDER = "mods"
-const val MOD_FILE = "mod.json"
+const val MOD_FILE_NAME = "Mod"
 const val LOAD_ORDER_FILE_NAME = "Load Order"
+const val JSON_FILE_TYPE = "json"
 
 const val TEST_ORIGIN = "test"
 

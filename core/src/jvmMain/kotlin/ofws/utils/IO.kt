@@ -1,10 +1,12 @@
 package at.orchaldir.ofws.utils
 
+import at.orchaldir.ofws.model.JSON_FILE_TYPE
 import at.orchaldir.ofws.model.MODEL_VERSION
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import mu.KotlinLogging
 import java.io.File
+import java.nio.file.Path
 
 val logger = KotlinLogging.logger {}
 
@@ -35,7 +37,7 @@ inline fun <reified T> save(
 ) {
     logger.info { "save(): $name" }
 
-    File("$path/$name.json").writeText(prettyJson.encodeToString(data))
+    File("$path/$name.$JSON_FILE_TYPE").writeText(prettyJson.encodeToString(data))
 }
 
 // load
@@ -52,6 +54,11 @@ inline fun <reified ID : Id, reified ELEMENT : Element<ID>> loadStorage(
 
     return Storage(data.elements.values.toList(), zero)
 }
+
+inline fun <reified T> load(
+    path: Path,
+    name: String,
+) = load<T>(File("$path/$name.$JSON_FILE_TYPE"))
 
 inline fun <reified T> load(
     path: String,

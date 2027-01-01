@@ -1,8 +1,16 @@
 package at.orchaldir.ofws.utils.io
+import at.orchaldir.ofws.model.JSON_FILE_TYPE
 import at.orchaldir.ofws.model.LOAD_ORDER_FILE_NAME
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
+import at.orchaldir.ofws.model.MODEL_VERSION
+import at.orchaldir.ofws.model.MODS_FOLDER
+import at.orchaldir.ofws.utils.ELEMENTS
 import at.orchaldir.ofws.utils.load
+import at.orchaldir.ofws.utils.mod.ModFile
+import at.orchaldir.ofws.utils.mod.mergeMods
 import at.orchaldir.ofws.utils.save
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import mu.KotlinLogging
 import kotlin.io.path.Path
 import kotlin.io.path.div
@@ -18,13 +26,37 @@ fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
         return false
     }
 
-    logger.info { "applyLoadOrder(): path=$mergedDataPath loadOrder=$loadOrder" }
+    val modsPath = Path(dataPath) / MODS_FOLDER
+
+    logger.info { "applyLoadOrder(): mods=$modsPath merged=$mergedDataPath loadOrder=$loadOrder" }
+
+    ELEMENTS.forEach { elementType ->
+        val mods = loadElementData(modsPath, elementType, loadOrder)
+
+        val mergedElementData = mergeMods(MODEL_VERSION, mods)
+    }
 
     return true
 }
 
-fun loadLoadOrder(dataPath: String): List<String> {
+fun loadElementData(
+    modsPath: Path,
+    elementType: String,
+    loadOrder: List<String>,
+): List<ModFile> {
+    logger.info { "loadElementData(): elementType=$elementType" }
 
+    return loadOrder.map { mod ->
+        val data  = (modsPath / "$elementType.$JSON_FILE_TYPE").toFile().readText()
+
+        ModFile(
+            mod,
+            Json.parseToJsonElement(data).jsonObject,
+        )
+    }
+}
+
+fun loadLoadOrder(dataPath: String): List<String> {
     logger.info { "loadLoadOrder(): path=$dataPath" }
 
     return load(dataPath, LOAD_ORDER_FILE_NAME)
