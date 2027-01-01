@@ -10,8 +10,10 @@ import at.orchaldir.ofws.utils.mod.ModFile
 import at.orchaldir.ofws.utils.mod.mergeMods
 import at.orchaldir.ofws.utils.save
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import mu.KotlinLogging
+import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.div
 import kotlin.io.path.exists
@@ -34,6 +36,8 @@ fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
         val mods = loadElementData(modsPath, elementType, loadOrder)
 
         val mergedElementData = mergeMods(MODEL_VERSION, mods)
+
+        saveElementData( mergedDataPath, elementType, mergedElementData)
     }
 
     return true
@@ -60,6 +64,16 @@ fun loadLoadOrder(dataPath: String): List<String> {
     logger.info { "loadLoadOrder(): path=$dataPath" }
 
     return load(dataPath, LOAD_ORDER_FILE_NAME)
+}
+
+fun saveElementData(
+    modsPath: Path,
+    elementType: String,
+    data: JsonObject,
+) {
+    logger.info { "saveElementData(): elementType=$elementType" }
+
+    (modsPath / "$elementType.$JSON_FILE_TYPE").toFile().writeText(Json.encodeToString(data))
 }
 
 fun saveLoadOrder(dataPath: String, loadOrder: List<String>) {
