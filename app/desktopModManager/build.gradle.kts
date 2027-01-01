@@ -15,11 +15,14 @@ dependencies {
     implementation(libs.compose.navigation3)
 
     implementation(libs.kotlin.logging)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.logback)
     implementation(libs.compose.ui)
     implementation(libs.kotlinx.coroutinesSwing)
 
     implementation(libs.compose.uiToolingPreview)
+
+    testImplementation(libs.kotlin.test)
 }
 
 compose.desktop {
