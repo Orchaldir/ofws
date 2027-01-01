@@ -21,6 +21,8 @@ import kotlin.io.path.exists
 
 private val logger = KotlinLogging.logger {}
 
+// apply
+
 fun applyLoadOrder(dataPath: String, loadOrder: List<String>): Boolean {
     val mergedDataPath = Path(dataPath) / MERGED_DATA_FOLDER
 
@@ -66,12 +68,6 @@ fun loadElementData(
     }
 }
 
-fun loadLoadOrder(dataPath: String): List<String> {
-    logger.info { "loadLoadOrder(): path=$dataPath" }
-
-    return load(dataPath, LOAD_ORDER_FILE_NAME)
-}
-
 fun saveElementData(
     modsPath: Path,
     elementType: String,
@@ -84,6 +80,16 @@ fun saveElementData(
     file.createNewFile()
     file.writeText(prettyJson.encodeToString(data))
 }
+
+// load
+
+fun loadLoadOrder(dataPath: String): List<String> {
+    logger.info { "loadLoadOrder(): path=$dataPath" }
+
+    return load(dataPath, LOAD_ORDER_FILE_NAME)
+}
+
+// save
 
 fun saveLoadOrder(dataPath: String, loadOrder: List<String>) {
 
