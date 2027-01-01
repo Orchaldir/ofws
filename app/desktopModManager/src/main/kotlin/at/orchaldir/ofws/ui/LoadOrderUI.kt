@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.toMutableStateList
 import at.orchaldir.ofws.model.ModMetaData
 import at.orchaldir.ofws.ui.utils.AddIconButton
+import at.orchaldir.ofws.ui.utils.DeleteIconButton
 import at.orchaldir.ofws.ui.utils.SpacedMainColumn
 import at.orchaldir.ofws.ui.utils.table.GenericTableColumn
 import at.orchaldir.ofws.ui.utils.table.NameTableColumn
@@ -20,7 +21,12 @@ fun LoadOrderUI(mods: List<ModMetaData>) {
         Table(
             currentLoadOrder.withIndex().toList(),
             listOf(
-                StringTableColumn("Mod") { it.value },
+                StringTableColumn("Load Order") { it.value },
+                GenericTableColumn("Actions") {
+                    DeleteIconButton {
+                        currentLoadOrder.removeAt(it.index)
+                    }
+                }
             ),
             false,
         )
@@ -28,7 +34,7 @@ fun LoadOrderUI(mods: List<ModMetaData>) {
         Table(
             mods.filter { !currentLoadOrder.contains(it.name.text) },
             listOf(
-                NameTableColumn("Mod") { it.name },
+                NameTableColumn("Available Mods") { it.name },
                 GenericTableColumn("Actions") { mod ->
                     AddIconButton(
                         mod.isValid(),
