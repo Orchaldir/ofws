@@ -23,17 +23,15 @@ fun applyLoadOrder(
     dataPath: String,
     loadOrder: List<String>,
     elementTypes: Set<String> = ELEMENTS.toSet(),
-): Boolean {
+) {
     val mergedDataPath = Path(dataPath) / MERGED_DATA_FOLDER
 
     if (mergedDataPath.exists()) {
-        logger.warn { "applyLoadOrder(): $mergedDataPath already exists!" }
-        return false
+        error("Merged directory $mergedDataPath already exists!")
     }
 
     if (!mergedDataPath.toFile().mkdir()) {
-        logger.warn { "applyLoadOrder(): Couldn't create $mergedDataPath!" }
-        return false
+        error("Couldn't create merged directory $mergedDataPath!")
     }
 
     val modsPath = Path(dataPath) / MODS_FOLDER
@@ -47,8 +45,6 @@ fun applyLoadOrder(
 
         saveElementData( mergedDataPath, elementType, mergedElementData)
     }
-
-    return true
 }
 
 fun loadElementData(

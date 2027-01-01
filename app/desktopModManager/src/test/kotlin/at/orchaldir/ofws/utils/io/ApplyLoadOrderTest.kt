@@ -1,6 +1,11 @@
 package at.orchaldir.ofws.utils.io
 
+import at.orchaldir.ofws.assertIllegalArgument
+import at.orchaldir.ofws.assertIllegalState
+import at.orchaldir.ofws.assertIllegalStateRegex
 import at.orchaldir.ofws.model.MERGED_DATA_FOLDER
+import at.orchaldir.ofws.utils.mod.calculateModDiff
+import kotlinx.serialization.json.JsonObject
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.io.path.absolutePathString
@@ -16,7 +21,7 @@ class ApplyLoadOrderTest {
 
     @Test
     fun `Fails if data directory doesn't exist`() {
-        fail(testDirectoryName, loadOrder2)
+        fail(testDirectoryName, loadOrder2, "Couldn't create merged directory (.*?)merged!")
     }
 
     @Test
@@ -24,13 +29,19 @@ class ApplyLoadOrderTest {
         val testDirectory = createTestDirectory()
         (testDirectory / MERGED_DATA_FOLDER).toFile().mkdir()
 
-        fail(testDirectory.absolutePathString(), loadOrder2)
+        fail(
+            testDirectory.absolutePathString(),
+            loadOrder2,
+            "Merged directory (.*?)merged already exists!"
+        )
     }
 
     private fun createTestDirectory() = Files.createTempDirectory(testDirectoryName)
 
-    private fun fail(dataPath: String, loadOrder: List<String>) {
-        assertFalse(applyLoadOrder(dataPath, loadOrder, setOf("Test")))
+    private fun fail(dataPath: String, loadOrder: List<String>, message: String) {
+        assertIllegalStateRegex(message) {
+            applyLoadOrder(dataPath, loadOrder, setOf("Test"))
+        }
     }
 
 }

@@ -55,8 +55,12 @@ fun LoadOrderUI(dataPath: String, mods: List<ModMetaData>) {
             ) {
                 clearMergedData(dataPath)
 
-                if (applyLoadOrder(dataPath, currentLoadOrder)) {
+                try {
+                    applyLoadOrder(dataPath, currentLoadOrder)
                     hasAppliedLoadOrder = true
+                }
+                catch (e: Exception) {
+                    logger.warn { "Failed to apply the load order: ${e.message}" }
                 }
             }
         }
