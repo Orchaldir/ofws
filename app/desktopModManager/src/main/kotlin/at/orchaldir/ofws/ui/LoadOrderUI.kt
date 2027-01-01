@@ -30,7 +30,14 @@ fun LoadOrderUI(mods: List<ModMetaData>) {
             listOf(
                 NameTableColumn("Mod") { it.name },
                 GenericTableColumn("Actions") { mod ->
-                    AddIconButton(mod.isValid()) {
+                    AddIconButton(
+                        mod.isValid(),
+                        if (mod.isValid()) {
+                            null
+                        } else {
+                            "Invalid model version!"
+                        }
+                    ) {
                         currentLoadOrder.add(mod.name.text)
                     }
                 }

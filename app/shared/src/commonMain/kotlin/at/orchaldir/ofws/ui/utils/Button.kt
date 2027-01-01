@@ -27,12 +27,15 @@ fun AddButton(
 @Composable
 fun AddIconButton(
     enabled: Boolean = true,
+    tooltip: String? = null,
     onClick: () -> Unit,
-) = IconButton(
-    enabled = enabled,
-    onClick = onClick,
-) {
-    Icon(rememberVectorPainter(Icons.Rounded.Add), "Add")
+) = SimpleTooltip(tooltip) {
+    IconButton(
+        enabled = enabled,
+        onClick = onClick,
+    ) {
+        Icon(rememberVectorPainter(Icons.Rounded.Add), "Add")
+    }
 }
 
 @Composable

@@ -5,16 +5,15 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun SimpleTooltip(
-    text: String,
-    showTooltip: Boolean = true,
+    tooltip: String?,
     content: @Composable (enabled: Boolean) -> Unit,
 ) {
-    if (showTooltip) {
+    if (tooltip != null) {
         TooltipBox(
             positionProvider = TooltipDefaults
                 .rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
             tooltip = {
-                PlainTooltip { Text(text) }
+                PlainTooltip { Text(tooltip) }
             },
             state = rememberTooltipState()
         ) {
